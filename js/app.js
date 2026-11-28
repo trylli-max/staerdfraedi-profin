@@ -499,6 +499,56 @@
     });
   })();
 
+  // Glósur: myndir af handskrifuðum glósum (myndir/glosur-01.jpg ... glosur-NN.jpg)
+  var GLOSUR_N = 40;
+  function glosaSrc(i) { return 'myndir/glosur-' + (i < 10 ? '0' : '') + i + '.jpg'; }
+  function renderNotes() {
+    var h = '<div class="examhead"><a class="back" href="#/">← Forsíða</a><h1>Glósur</h1>' +
+      '<p class="meta">Handskrifaðar glósur, ' + GLOSUR_N + ' blaðsíður. Smelltu á mynd til að stækka hana.</p></div><div class="notegrid">';
+    for (var i = 1; i <= GLOSUR_N; i++) {
+      h += '<button type="button" class="notethumb" data-i="' + i + '" aria-label="Opna blaðsíðu ' + i + '">' +
+        '<img src="' + glosaSrc(i) + '" alt="Handskrifuð glósa, blaðsíða ' + i + '" loading="lazy" width="300" height="400"><span>' + i + '</span></button>';
+    }
+    h += '</div>';
+    app.innerHTML = h;
+    document.title = 'Glósur – Stærðfræðiprófin';
+    Array.prototype.forEach.call(app.querySelectorAll('.notethumb'), function (b) {
+      b.addEventListener('click', function () { openLightbox(parseInt(b.getAttribute('data-i'), 10)); });
+    });
+  }
+  function openLightbox(i) {
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Glósa');
+    box.innerHTML = '<button type="button" class="lbclose" aria-label="Loka">×</button>' +
+      '<button type="button" class="lbnav prev" aria-label="Fyrri blaðsíða">‹</button>' +
+      '<img alt=""><button type="button" class="lbnav next" aria-label="Næsta blaðsíða">›</button>' +
+      '<div class="lbcount"></div>';
+    document.body.appendChild(box);
+    var img = box.querySelector('img'), cnt = box.querySelector('.lbcount');
+    function show(n) {
+      i = (n - 1 + GLOSUR_N) % GLOSUR_N + 1;
+      img.src = glosaSrc(i);
+      img.alt = 'Handskrifuð glósa, blaðsíða ' + i;
+      cnt.textContent = i + ' / ' + GLOSUR_N;
+    }
+    function close() { document.removeEventListener('keydown', key); box.remove(); }
+    function key(ev) {
+      if (ev.key === 'Escape') close();
+      else if (ev.key === 'ArrowLeft') show(i - 1);
+      else if (ev.key === 'ArrowRight') show(i + 1);
+    }
+    box.querySelector('.lbclose').addEventListener('click', close);
+    box.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
+    box.querySelector('.next').addEventListener('click', function () { show(i + 1); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
+    document.addEventListener('keydown', key);
+    show(i);
+    box.querySelector('.lbclose').focus();
+  }
+
   function route() {
     var hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     var parts = hash.split('/');
@@ -508,6 +558,7 @@
     if (gs && parts[0] !== 'leit') gs.value = '';
     if (parts[0] === 'leit') { var qq = parts.slice(1).join('/'); if (gs) gs.value = qq; renderSearch(qq); return; }
     if (parts[0] === 'svor') { renderKeys(); return; }
+    if (parts[0] === 'glosur') { renderNotes(); return; }
     if (parts[0] === 'efni') { renderTopic(parts.slice(1).join('/')); return; }
     var exam = findExam(parts[0]);
     var mode = parts[1] || 'prof';
@@ -521,9 +572,9 @@
   }
 
   function markNav() {
-    var onKeys = /^#\/svor/.test(location.hash);
+    var cur = /^#\/svor/.test(location.hash) ? 'svor' : /^#\/glosur/.test(location.hash) ? 'glosur' : 'home';
     Array.prototype.forEach.call(document.querySelectorAll('.topnav a'), function (a) {
-      var on = a.getAttribute('data-nav') === (onKeys ? 'svor' : 'home');
+      var on = a.getAttribute('data-nav') === cur;
       a.classList.toggle('on', on);
     });
   }
