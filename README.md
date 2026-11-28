@@ -30,7 +30,7 @@ og opnaðu svo http://localhost:8765.
 | **Leit** | Reiturinn efst (flýtilyklar `/` eða Ctrl/Cmd+K) leitar í öllum prófum og lausnum, eins og Ctrl+F. |
 | **Efni** | Verkefni flokkuð eftir efni, svo hægt er að æfa t.d. bara fleygboga eða ójöfnur. |
 | **Svarlyklar** | Svör við æfingum 2.2 og 2.3 (ójöfnur með biltáknum) úr kennslubók. |
-| **Glósur** | Myndir af handskrifuðum glósum (`myndir/glosur-01.jpg` o.s.frv.). Smelltu á mynd til að stækka hana og notaðu örvarnar til að fletta. |
+| **Glósur** | Handskrifaðar glósur (bein lína, 2. stigs jöfnur, fleygbogar, margliður, ójöfnur af hærra stigi og sannanir) skrifaðar upp með stærðfræðiletri, með efnisyfirliti efst. |
 
 Verkefni í prófunum eru brotin saman. Smelltu á verkefni til að opna það, eða notaðu „Opna öll“ efst.
 
@@ -57,7 +57,7 @@ data/                      próf og lausnir, ein skrá fyrir hvert próf
   helpers.js               hjálparföll (vennmyndir, bilmerki, afritun verkefna)
   mannamal.js              „útskýring á mannamáli“ (aðferðakaflar)
   svor.js                  svarlyklar
-myndir/                    myndir af glósum (verða að vera í sömu möppu og index.html)
+  glosur.js                uppskrifaðar glósur (hlutar með málsgreinum, formúlum, dæmum og myndum)
 vendor/katex/              KaTeX (stærðfræðiletur), sett upp staðbundið
 .claude/launch.json        stilling til að ræsa þjóninn úr Claude Code
 ```

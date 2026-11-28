@@ -499,54 +499,56 @@
     });
   })();
 
-  // Glósur: myndir af handskrifuðum glósum (myndir/glosur-01.jpg ... glosur-NN.jpg)
-  var GLOSUR_N = 40;
-  function glosaSrc(i) { return 'myndir/glosur-' + (i < 10 ? '0' : '') + i + '.jpg'; }
-  function renderNotes() {
-    var h = '<div class="examhead"><a class="back" href="#/">← Forsíða</a><h1>Glósur</h1>' +
-      '<p class="meta">Handskrifaðar glósur, ' + GLOSUR_N + ' blaðsíður. Smelltu á mynd til að stækka hana.</p></div><div class="notegrid">';
-    for (var i = 1; i <= GLOSUR_N; i++) {
-      h += '<button type="button" class="notethumb" data-i="' + i + '" aria-label="Opna blaðsíðu ' + i + '">' +
-        '<img src="' + glosaSrc(i) + '" alt="Handskrifuð glósa, blaðsíða ' + i + '" loading="lazy" width="300" height="400"><span>' + i + '</span></button>';
+  // Glósur: handskrifaðar glósur skrifaðar upp (data/glosur.js)
+  function noteBlock(b) {
+    if (b.h) return '<h3 class="gh3">' + inline(b.h) + '</h3>';
+    if (b.p) return '<p>' + String(b.p).split('<br>').map(inline).join('<br>') + '</p>';
+    if (b.m) return block(b.m);
+    if (b.box) {
+      return '<div class="gbox">' + (b.label ? '<span class="glbl">' + esc(b.label) + '</span>' : '') +
+        '<div class="gformula">' + katex.renderToString(b.box, { displayMode: true, throwOnError: false }) + '</div></div>';
     }
-    h += '</div>';
+    if (b.note) return '<div class="callout tip">' + inline(b.note) + '</div>';
+    if (b.fig) return fig(b.fig) + (b.caption ? '<p class="figcap">' + inline(b.caption) + '</p>' : '');
+    if (b.ex) {
+      var h = '<div class="gex"><p class="gq"><b class="gn">' + esc(b.ex) + '</b>' + (b.q ? ' ' + inline(b.q) : '') + '</p>';
+      if (b.steps && b.steps.length) {
+        h += '<div class="gsteps">';
+        b.steps.forEach(function (st) {
+          var m = /^\\text\{([^{}]*)\}\s*(.*)$/.exec(st);
+          // Skref sem byrja á texta birtast sem textalína með innfelldri formúlu (brotnar á mjóum skjá)
+          h += m ? '<p class="gline"><b>' + esc(m[1].trim()) + '</b> ' + katex.renderToString(m[2], { throwOnError: false }) + '</p>' : block(st);
+        });
+        h += '</div>';
+      }
+      if (b.ans) {
+        h += '<div class="answer"><span class="albl">Svar</span><span>' +
+          (b.ansText ? inline(b.ans) : katex.renderToString(b.ans, { throwOnError: false })) + '</span></div>';
+      }
+      return h + '</div>';
+    }
+    return '';
+  }
+  function renderNotes() {
+    var G = window.GLOSUR || [];
+    var h = '<div class="examhead"><a class="back" href="#/">← Forsíða</a><h1>Glósur</h1>' +
+      '<p class="meta">Handskrifaðar glósur um beina línu, 2. stigs jöfnur, fleygboga og margliður, skrifaðar upp með stærðfræðiletri.</p></div>' +
+      '<nav class="gtoc" aria-label="Efnisyfirlit">';
+    G.forEach(function (sec) { h += '<button type="button" class="chip" data-g="' + esc(sec.id) + '">' + esc(sec.title) + '</button>'; });
+    h += '</nav>';
+    G.forEach(function (sec) {
+      h += '<section class="card gsec" id="g-' + esc(sec.id) + '"><h2 class="sec">' + esc(sec.title) + '</h2>';
+      sec.blocks.forEach(function (b) { h += noteBlock(b); });
+      h += '</section>';
+    });
     app.innerHTML = h;
     document.title = 'Glósur – Stærðfræðiprófin';
-    Array.prototype.forEach.call(app.querySelectorAll('.notethumb'), function (b) {
-      b.addEventListener('click', function () { openLightbox(parseInt(b.getAttribute('data-i'), 10)); });
+    Array.prototype.forEach.call(app.querySelectorAll('.gtoc [data-g]'), function (b) {
+      b.addEventListener('click', function () {
+        var t = document.getElementById('g-' + b.getAttribute('data-g'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
-  }
-  function openLightbox(i) {
-    var box = document.createElement('div');
-    box.className = 'lightbox';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Glósa');
-    box.innerHTML = '<button type="button" class="lbclose" aria-label="Loka">×</button>' +
-      '<button type="button" class="lbnav prev" aria-label="Fyrri blaðsíða">‹</button>' +
-      '<img alt=""><button type="button" class="lbnav next" aria-label="Næsta blaðsíða">›</button>' +
-      '<div class="lbcount"></div>';
-    document.body.appendChild(box);
-    var img = box.querySelector('img'), cnt = box.querySelector('.lbcount');
-    function show(n) {
-      i = (n - 1 + GLOSUR_N) % GLOSUR_N + 1;
-      img.src = glosaSrc(i);
-      img.alt = 'Handskrifuð glósa, blaðsíða ' + i;
-      cnt.textContent = i + ' / ' + GLOSUR_N;
-    }
-    function close() { document.removeEventListener('keydown', key); box.remove(); }
-    function key(ev) {
-      if (ev.key === 'Escape') close();
-      else if (ev.key === 'ArrowLeft') show(i - 1);
-      else if (ev.key === 'ArrowRight') show(i + 1);
-    }
-    box.querySelector('.lbclose').addEventListener('click', close);
-    box.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
-    box.querySelector('.next').addEventListener('click', function () { show(i + 1); });
-    box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
-    document.addEventListener('keydown', key);
-    show(i);
-    box.querySelector('.lbclose').focus();
   }
 
   function route() {

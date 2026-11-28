@@ -533,19 +533,20 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
 .psec.err li { margin: 3px 0; }
 @media (prefers-color-scheme: dark) { .psec.why .plbl { color: #8fd88a; } .psec.err .plbl { color: #f1c75d; } }
 
-/* Glósur: myndasafn og stækkuð mynd */
-.notegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
-.notethumb { position: relative; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); cursor: pointer; aspect-ratio: 3 / 4; }
-.notethumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.notethumb span { position: absolute; left: 6px; bottom: 6px; min-width: 24px; padding: 1px 7px; border-radius: 99px; background: rgba(0,0,0,.65); color: #fff; font: 700 .75rem system-ui, sans-serif; }
-.notethumb:hover, .notethumb:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
-.lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.88); }
-.lightbox img { max-width: calc(100vw - 110px); max-height: calc(100vh - 70px); object-fit: contain; border-radius: 6px; background: #222; }
-.lbclose, .lbnav { position: absolute; border: 0; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; border-radius: 99px; font-size: 1.8rem; line-height: 1; width: 44px; height: 44px; }
-.lbclose { top: 12px; right: 12px; }
-.lbnav.prev { left: 10px; top: 50%; transform: translateY(-50%); }
-.lbnav.next { right: 10px; top: 50%; transform: translateY(-50%); }
-.lbclose:hover, .lbnav:hover { background: rgba(255,255,255,.3); }
-.lbcount { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: #fff; font: .85rem system-ui, sans-serif; }
-@media (max-width: 640px) { .lightbox img { max-width: 100vw; max-height: calc(100vh - 110px); } .lbnav.prev { left: 4px; } .lbnav.next { right: 4px; } }
-@media print { .lightbox { display: none; } }
+/* Glósur: uppskrifaðar glósur */
+.gtoc { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+.gtoc .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 5px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+.gtoc .chip:hover { border-color: var(--accent); color: var(--accent); }
+.gsec { margin: 16px 0; padding: 14px 18px 8px; scroll-margin-top: 90px; }
+.gsec .sec { margin-top: 0; }
+.gh3 { margin: 18px 0 4px; font-size: 1.1rem; }
+.gbox { display: inline-block; max-width: 100%; margin: 8px 0; padding: 4px 18px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--accent-soft); overflow-x: auto; }
+.gbox .katex-display { margin: .35em 0; }
+.glbl { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--accent); margin-top: 4px; }
+.gex { margin: 12px 0; padding-left: 12px; border-left: 3px solid var(--line); }
+.gq { margin: 4px 0; }
+.gn { color: var(--accent); margin-right: 4px; }
+.gsteps { margin: 2px 0 4px; }
+.gline { margin: 8px 0; line-height: 1.9; }
+.figcap { margin: 2px 0 10px; font-size: .9rem; color: var(--muted); text-align: center; }
+@media print { .gtoc { display: none; } }
