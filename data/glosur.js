@@ -127,6 +127,20 @@
   });
 
   add({
+    id: 'thattun-jofnur', title: '2. stigs jöfnur leystar með þáttun',
+    blocks: [
+      { p: 'Þáttaðu jöfnuna og notaðu að margfeldi er $0$ þegar annar hvor þátturinn er $0$.' },
+      { ex: 'Dæmi 1', q: '$x^2-7x+12=0$', steps: [r`(x-3)(x-4)=0`], ans: r`x_1=3,\quad x_2=4` },
+      { ex: 'Dæmi 2', q: '$x^2+2x=0$', steps: [r`x(x+2)=0`], ans: r`x_1=0,\quad x_2=-2` },
+      { ex: 'Dæmi 3', q: '$2x^2-4x+2=0$', steps: [r`2(x^2-2x+1)=0`, r`2(x-1)(x-1)=0`], ans: r`x=1` },
+      { ex: 'Dæmi 4', q: '$4x^2-2x=6$', steps: [r`4x^2-2x-6=0`, r`2(2x^2-x-3)=0`, r`2(2x-3)(x+1)=0`], ans: r`x_1=1{,}5,\quad x_2=-1` },
+      { ex: 'Dæmi 5', q: '$-x^2-x+6=0$', steps: [r`-1(x^2+x-6)=0`, r`-1(x+3)(x-2)=0`], ans: r`x_1=-3,\quad x_2=2` },
+      { ex: 'Dæmi 6', q: '$\\tfrac12x^2+2x-6=0$',
+        steps: [r`x^2+4x-12=0\quad(\cdot 2)`, r`(x+6)(x-2)=0`], ans: r`x_1=-6,\quad x_2=2` }
+    ]
+  });
+
+  add({
     id: 'fylla-ferninginn', title: 'Að fylla ferninginn',
     blocks: [
       { p: 'Bættu $\\left(\\tfrac{b}{2}\\right)^2$ við báðum megin svo vinstri hliðin verði ferningur.' },
@@ -150,7 +164,11 @@
         ans: r`x=-3\ \text{eða}\ x=\tfrac23` },
       { ex: 'Dæmi 2', q: '$\\dfrac{x-1}{3}=\\dfrac{x}{x+1}$',
         steps: [r`(x-1)(x+1)=3x`, r`x^2-1=3x`, r`x^2-3x-1=0`, r`a=1,\quad b=-3,\quad c=-1`,
-                r`x=\frac{3\pm\sqrt{(-3)^2-4\cdot1\cdot(-1)}}{2\cdot1}`], ans: r`x=\frac{3\pm\sqrt{13}}{2}` }
+                r`x=\frac{3\pm\sqrt{(-3)^2-4\cdot1\cdot(-1)}}{2\cdot1}`], ans: r`x=\frac{3\pm\sqrt{13}}{2}` },
+      { ex: 'Dæmi 3', q: '$x(x+3)=5x-6$',
+        steps: [r`x^2+3x=5x-6`, r`x^2-2x+6=0`, r`a=1,\quad b=-2,\quad c=6`,
+                r`x=\frac{2\pm\sqrt{(-2)^2-4\cdot1\cdot6}}{2\cdot1}=\frac{2\pm\sqrt{-20}}{2}`],
+        ans: 'Engin lausn, því að ekki er hægt að taka rót af neikvæðri tölu.', ansText: true }
     ]
   });
 
@@ -299,7 +317,11 @@
           r`(x-2)(-x^2+2x+8)<0`, r`-(x-2)(x^2-2x-8)<0`, r`-(x-2)(x-4)(x+2)<0`,
           r`\text{Núllstöðvar: } x=2,\ x=4,\ x=-2\quad\text{(prófaðu gildi í hverju bili á formerkjalínu)}`],
         ans: r`-2<x<2\quad\text{eða}\quad x>4\qquad\bigl(\,]-2,2[\ \ ]4,\infty[\,\bigr)` },
-      { ex: 'Dæmi 2: tvöföld núllstöð', q: 'Leystu ójöfnuna $4x^3+8x^2-3x-9<0$. Talan $x=1$ er lausn á samsvarandi jöfnu og því er $(x-1)$ þáttur.',
+      { ex: 'Dæmi 2', q: 'Leystu ójöfnuna $x^4-13x^2+36\ge 0$. Kallaðu $u=x^2$.',
+        steps: [r`u^2-13u+36\ge0`, r`(u-9)(u-4)\ge0`, r`(x^2-9)(x^2-4)\ge0`, r`(x+3)(x-3)(x+2)(x-2)\ge0`,
+                r`\text{Núllstöðvar: } x=\pm3,\ x=\pm2\quad\text{(prófaðu gildi í hverju bili á formerkjalínu)}`],
+        ans: r`x\le-3\ \text{eða}\ -2\le x\le2\ \text{eða}\ x\ge3\qquad\bigl(\,]-\infty,-3]\ \ [-2,2]\ \ [3,\infty[\,\bigr)` },
+      { ex: 'Dæmi 3: tvöföld núllstöð', q: 'Leystu ójöfnuna $4x^3+8x^2-3x-9<0$. Talan $x=1$ er lausn á samsvarandi jöfnu og því er $(x-1)$ þáttur.',
         steps: [
           r`\begin{array}{r|rrrr} 1 & 4 & 8 & -3 & -9 \\ & & 4 & 12 & 9 \\ \hline & 4 & 12 & 9 & 0 \end{array}`,
           r`4x^2+12x+9=(2x+3)(2x+3)=(2x+3)^2`, r`(2x+3)^2(x-1)<0`,
