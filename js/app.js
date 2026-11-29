@@ -938,6 +938,22 @@
   }
 
   /* --- Tímapróf með niðurtalningu og sjálfsmati --- */
+  /* Læsing á meðan tímapróf stendur yfir: ekki hægt að fara í aðra flipa eða leita */
+  var examLock = null;
+  function lockExam(on) {
+    var gs = document.getElementById('gsearch');
+    if (on) {
+      examLock = location.hash;
+      document.body.classList.add('exam-lock');
+      if (gs) gs.disabled = true;
+      window.onbeforeunload = function (e) { e.preventDefault(); e.returnValue = ''; return ''; };
+    } else {
+      examLock = null;
+      document.body.classList.remove('exam-lock');
+      if (gs) gs.disabled = false;
+      window.onbeforeunload = null;
+    }
+  }
   var timedTick = null;
   function clearTimed() { if (timedTick) { clearInterval(timedTick); timedTick = null; } }
   function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
@@ -957,6 +973,7 @@
   }
   function renderTimed(exam) {
     clearTimed();
+    lockExam(false);
     var total = examTotal(exam), ts = timedGet(exam);
     var head = '<div class="examhead"><a class="back" href="#/">← Öll próf</a><h1>' + esc(exam.title) + '</h1>' +
       '<p class="meta">Tímapróf · ' + total + ' stig · ' + exam.questions.length + ' verkefni</p></div>' + tabs(exam, 'timi') + (exam.gen ? genBar(exam) : '');
@@ -983,18 +1000,28 @@
 
     if (phase === 'run') {
       h += '<div class="timerbar" id="timerbar"><span class="tclock" id="tclock">' + fmtClock((ts.end - now) / 1000) + '</span><span class="tlbl">eftir af ' + ts.mins + ' mín</span>' +
-        '<button type="button" class="btn sm primary" id="tm-submit">Skila prófi</button></div>';
+        '<span class="tbtns"><button type="button" class="btn sm" id="tm-cancel">Hætta við</button><button type="button" class="btn sm primary" id="tm-submit">Skila prófi</button></span></div>' +
+        '<p class="muted lockmsg">Flakk á síðunni er læst á meðan prófið stendur yfir. Skilaðu prófinu eða hættu við til að opna síðuna aftur.</p>';
       exam.questions.forEach(function (q) { h += renderQuestion(exam, q, 'prof'); });
       app.innerHTML = h;
       document.title = '⏱ ' + exam.title + ' – Stærðfræðiprófin';
+      lockExam(true);
       function finish(auto) {
         clearTimed();
+        lockExam(false);
         var s = timedGet(exam) || ts;
         s.done = true; s.used = Math.min(s.mins * 60, Math.round((Date.now() - s.start) / 1000));
         timedPut(exam, s);
         renderTimed(exam);
       }
       document.getElementById('tm-submit').addEventListener('click', function () { if (confirm('Skila prófinu núna?')) finish(false); });
+      document.getElementById('tm-cancel').addEventListener('click', function () {
+        if (!confirm('Hætta við prófið? Tilraunin verður ekki vistuð og tíminn er núllstilltur.')) return;
+        clearTimed();
+        lockExam(false);
+        timedPut(exam, null);
+        renderTimed(exam);
+      });
       timedTick = setInterval(function () {
         var left = (ts.end - Date.now()) / 1000;
         var el = document.getElementById('tclock');
@@ -1119,6 +1146,7 @@
   }
 
   function route() {
+    if (examLock) { if (location.hash !== examLock) history.replaceState(null, '', examLock); return; }
     var hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     var parts = hash.split('/');
     window.scrollTo(0, 0);

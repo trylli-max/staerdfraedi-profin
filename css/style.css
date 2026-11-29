@@ -657,7 +657,8 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
 .tclock { font: 700 1.6rem ui-monospace, Menlo, monospace; color: var(--accent); }
 .tclock.low { color: #c2410c; }
 .tlbl { color: var(--muted); font-size: .9rem; }
-.timerbar .btn { margin-left: auto; }
+.tbtns { margin-left: auto; display: flex; gap: 8px; }
+.lockmsg { margin: -4px 0 10px; font-size: .88rem; }
 .scorebox { position: sticky; top: 64px; z-index: 20; padding: 10px 16px; margin: 10px 0; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; }
 .scorebox .sc { font-size: 1.15rem; }
 .rsol { margin: 8px 0; border: 1px dashed var(--line); border-radius: 10px; padding: 4px 12px; }
@@ -703,3 +704,8 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
 
 .gtools { margin: 4px 0 0; }
 .gsec .plain { margin: 6px 0 12px; }
+
+/* Læst flakk meðan tímapróf stendur yfir */
+.exam-lock .topnav, .exam-lock .gsearch, .exam-lock .tabs, .exam-lock .bottomnav, .exam-lock .gennew, .exam-lock .examhead .back { display: none !important; }
+.exam-lock .brand, .exam-lock a.tag, .exam-lock .notelinks a { pointer-events: none; }
+.exam-lock .timerbar { top: 56px; }
