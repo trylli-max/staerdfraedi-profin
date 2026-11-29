@@ -398,14 +398,14 @@
 
   EXAMS.push({
     id: 'aefing-1',
-    title: 'Æfingapróf í stíl STÆR2fj05',
+    title: 'Æfingapróf 1',
     group: 'annad',
     school: 'Æfingapróf í stíl lokaprófa FG',
     kind: 'Æfingapróf',
     teacher: '',
     rules: 'Prófið er 100 stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir og formúlublað FG. Gangi þér vel!',
-    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf', 'STÆR2fj05'],
-    note: 'Þetta er æfingapróf sem er samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
+    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf 1', 'STÆR2fj05'],
+    note: 'Þetta er æfingapróf 1 af 5, samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
     questions: [q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14]
   });
 })();

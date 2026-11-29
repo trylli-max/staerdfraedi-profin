@@ -4042,14 +4042,1628 @@ EXAMS.push({
 
   EXAMS.push({
     id: 'aefing-1',
-    title: 'Æfingapróf í stíl STÆR2fj05',
+    title: 'Æfingapróf 1',
     group: 'annad',
     school: 'Æfingapróf í stíl lokaprófa FG',
     kind: 'Æfingapróf',
     teacher: '',
     rules: 'Prófið er 100 stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir og formúlublað FG. Gangi þér vel!',
-    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf', 'STÆR2fj05'],
-    note: 'Þetta er æfingapróf sem er samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
+    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf 1', 'STÆR2fj05'],
+    note: 'Þetta er æfingapróf 1 af 5, samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
+    questions: [q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14]
+  });
+})();
+
+</script>
+<script>
+(function () {
+  /* Æfingapróf 2 í stíl lokaprófanna STÆR2fj05 í FG. Búið til með forskrift (tölur og svör reiknuð), ekki raunverulegt lokapróf.
+     Engin sönnunarverkefni og engin hornafræði (sin, cos, tan). */
+
+  var q1 = {
+    n: 1, tags: ['Línur'],
+    q: r`Gefnir eru punktarnir $A=(-2,1)$ og $B=(-4,-3)$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Finndu fjarlægðina á milli punktanna $A$ og $B$. Skilaðu svari með einum aukastaf.`,
+        ans: r`$d=2\sqrt{5}\approx 4{,}5$`,
+        steps: [
+          s(r`Fjarlægðarformúlan (úr Pýþagórasi):`, r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`),
+          s(r`Mismunur $x$-gilda: $-4-(-2)=-2$. Mismunur $y$-gilda: $-3-1=-4$. Mínusinn hverfur í öðru veldi.`, r`d=\sqrt{(-2)^2+(-4)^2}=\sqrt{4+16}=\sqrt{20}`),
+          s(r`Reiknum og námundum í einn aukastaf. (Líka má skrifa $\sqrt{20}=2\sqrt{5}$.)`, r`d\approx 4{,}5`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu hallatölu línu sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`$h=2$`,
+        steps: [
+          s(r`Hallatala er breyting í $y$ deilt með breytingu í $x$.`, r`h=\frac{y_2-y_1}{x_2-x_1}`),
+          s(r`Setjum punktana inn í sömu röð í teljara og nefnara.`, r`h=\frac{-3-1}{-4-(-2)}=\frac{-4}{-2}=2`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Finndu jöfnu línunnar og skilaðu henni á skurðhallaformi, þ.e. $y=hx+k$.`,
+        ans: r`$y=2x+5$`,
+        steps: [
+          s(r`Við þekkjum hallatöluna $h=2$ og megum nota annan hvorn punktinn. Notum $A=(-2,1)$ í punkthallajöfnunni.`, r`y-y_1=h(x-x_1)`),
+          s(r`Setjum inn. Gættu að $x-(-2)=x+2$.`, r`y-1=2(x+2)`),
+          s(r`Margföldum inn í svigann og leggjum 1 við báðum megin.`, r`y-1=2x+4 \;\Rightarrow\; y=2x+5`)
+        ],
+        tip: r`Prófaðu með hinum punktinum: $B$: $2\cdot(-4)+5=-3$ ✓.`
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`Teiknaðu línuna sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`Bein lína í gegnum $A(-2,1)$, $B(-4,-3)$ og $y$-skurðinn $(0,5)$`,
+        steps: [
+          s(r`Beina línu þarf aðeins tvo punkta til að teikna og við höfum þá: $A$ og $B$.`, r`A(-2,1),\quad B(-4,-3)`),
+          s(r`Til að sannreyna notum við jöfnuna $y=2x+5$: $y$-skurður er $(0,5)$. Línan hækkar um 2 fyrir hverja einingu til hægri.`, r`y=2x+5`)
+        ],
+        plot: {"type": "graph", "xmin": -6, "xmax": 2, "ymin": -5, "ymax": 7, "xstep": 1, "ystep": 1, "fns": [{"f": "2*x+5"}], "points": [{"x": -2, "y": 1, "label": "A(−2, 1)", "dx": 8, "dy": 4}, {"x": -4, "y": -3, "label": "B(−4, −3)", "dx": 7, "dy": -8}, {"x": 0, "y": 5, "label": "(0, 5)", "dx": 8, "dy": -8}], "alt": "Línan y = 2x+5 í gegnum A og B"}
+      }
+    ]
+  };
+
+  var q2 = {
+    n: 2, tags: ['Línur'],
+    q: r`Gefin er línan $-2x-2y+6=0$.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`Finndu hallatölu línunnar og skurðpunkta hennar við $y$-ás og $x$-ás.`,
+        ans: r`$h=-1$; $y$-skurður $(0,3)$; $x$-skurður $(3,\,0)$`,
+        steps: [
+          s(r`Leysum jöfnuna fyrir $y$ til að fá skurðhallaformið $y=hx+k$. Færum $-2x$ og $6$ yfir.`, r`-2y=2x-6`),
+          s(r`Deilum **hverjum** lið með $-2$ (neikvæð tala, svo formerkin breytast).`, r`y=-x+3`),
+          s(r`Hallatalan er stuðullinn fyrir framan $x$ og $y$-skurðurinn er fastinn.`, r`h=-1,\qquad (0,3)`),
+          s(r`Á $x$-ásnum er $y=0$.`, r`0=-x+3 \;\Rightarrow\; x=3 \;\Rightarrow\; (3,0)`)
+        ],
+        tip: r`Með almennu jöfnunni $Ax+By+C=0$ er $h=-\dfrac{A}{B}=-\dfrac{-2}{-2}=-1$.`
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Finndu jöfnu línu sem er **hornrétt** á línuna og liggur í gegnum punktinn $(-5,0)$.`,
+        ans: r`$y=x+5$`,
+        steps: [
+          s(r`Margfeldi hallatalna hornréttra lína er $-1$. Fyrri línan hefur $h_1=-1$.`, r`-1\cdot h_2=-1 \;\Rightarrow\; h_2=1`),
+          s(r`Notum punkthallajöfnuna með punktinn $(-5,0)$.`, r`y=x+5`),
+          s(r`Margföldum inn í svigann.`, r`y=x+5`)
+        ],
+        tip: r`Prófaðu: $1\cdot(-5)+5=0$ ✓.`
+      }
+    ]
+  };
+
+  var q3 = {
+    n: 3, tags: ['Mengi', 'Ójöfnur'],
+    q: r`Gefin eru mengin $A=\{x\in\mathbb{R}\mid -1\le x<5\}$ og $B=\{x\in\mathbb{R}\mid x<0\}$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Teiknaðu mengin $A$ og $B$ á talnalínur.`,
+        ans: r`$A$: milli $-1$ (með) og $5$ (án). $B$: allt fyrir neðan $0$ (án $0$).`,
+        steps: [
+          s(r`$A$ eru tölurnar frá $-1$ upp í $5$. Fylltur hringur við $-1$ og opinn hringur við $5$.`, r`A=[-1,5[`),
+          s(r`$B$ eru allar tölur minni en $0$. Opinn hringur við $0$ og línan nær til vinstri.`, r`B=]-\infty,0[`)
+        ],
+        plot: {"type": "numline", "min": -3, "max": 7, "rows": [{"label": "A", "segs": [{"a": -1, "ac": true, "b": 5, "bc": false}]}, {"label": "B", "segs": [{"a": null, "ac": false, "b": 0, "bc": false}]}], "alt": "Mengin A og B á talnalínu"}
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Skrifaðu upp $A\cap B$ með biltákni og teiknaðu á talnalínu.`,
+        ans: r`$[-1,0[$`,
+        steps: [
+          s(r`Sniðmengi er það sem er bæði í $A$ **og** $B$. Þá þarf $-1\le x<5$ og $x<0$ í einu.`, r`-1\le x<0`),
+          s(r`Við hvern enda gildir sá endinn sem er „strangari“. Endi er lokaður aðeins ef hann er lokaður í báðum mengjum.`, r`A\cap B=[-1,0[`)
+        ],
+        plot: {"type": "numline", "min": -3, "max": 7, "segs": [{"a": -1, "ac": true, "b": 0, "bc": false}], "alt": "-1≤x<0"}
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Skrifaðu upp $A\cup B$ með biltákni og teiknaðu á talnalínu.`,
+        ans: r`$]-\infty,5[$`,
+        steps: [
+          s(r`Sammengi er allt sem er í $A$ **eða** $B$ (eða báðum). Mengin skarast, svo þau mynda eitt samfellt bil.`, r`x<5`),
+          s(r`Endi er lokaður ef hann er lokaður í öðru hvoru mengjanna.`, r`A\cup B=]-\infty,5[`)
+        ],
+        plot: {"type": "numline", "min": -3, "max": 7, "segs": [{"a": null, "ac": false, "b": 5, "bc": false}], "alt": "x<5"}
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`Skrifaðu upp $A\setminus B$ með biltákni og teiknaðu á talnalínu.`,
+        ans: r`$[0,5[$`,
+        steps: [
+          s(r`$A\setminus B$ eru þau stök í $A$ sem eru **ekki** í $B$. Við tökum því það sem er í $A$ en ekki í $x<0$.`, r`0\le x<5`),
+          s(r`Talan $0$ er með í mismenginu, því hún er ekki í $B$ (endinn er opinn í $B$).`, r`A\setminus B=[0,5[`)
+        ],
+        plot: {"type": "numline", "min": -3, "max": 7, "segs": [{"a": 0, "ac": true, "b": 5, "bc": false}], "alt": "0≤x<5"}
+      }
+    ]
+  };
+
+  var q4 = {
+    n: 4, tags: ['Algildi', 'Ójöfnur'],
+    q: r`Leystu algildisjöfnuna og algildisójöfnuna.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$|4x-4|=12$`,
+        ans: r`$x=4$ eða $x=-2$`,
+        steps: [
+          s(r`Algildi er fjarlægð frá núlli. $|4x-4|=12$ þýðir að $4x-4$ er $12$ **eða** $-12$.`, r`4x-4=12 \quad\text{eða}\quad 4x-4=-12`),
+          s(r`Leysum báðar jöfnurnar.`, r`4x=16\Rightarrow x=4 \qquad 4x=-8\Rightarrow x=-2`),
+          s(r`Athugum: $|4\cdot4-4|=12$ ✓ og $|4\cdot(-2)-4|=12$ ✓.`, r`x\in\{-2,\,4\}`)
+        ],
+        tip: r`Algildisjafna $|f(x)|=c$ með $c>0$ gefur alltaf tvær jöfnur: $f(x)=c$ og $f(x)=-c$.`
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`$|x+3|<5$`,
+        ans: r`$-8<x<2$, þ.e. $]-8,2[$`,
+        steps: [
+          s(r`$|x+3|<5$ þýðir að $x+3$ er í minna en $5$ eininga fjarlægð frá núlli, þ.e. á milli $-5$ og $5$.`, r`-5<x+3<5`),
+          s(r`Drögum $3$ frá öllum þremur hliðunum.`, r`-8<x<2`)
+        ],
+        tip: r`Algildisójafna af gerðinni $|f|<c$ gefur eitt bil. Ójafna $|f|>c$ gefur tvö bil, sitt hvorum megin.`,
+        plot: {"type": "numline", "min": -10, "max": 4, "segs": [{"a": -8, "ac": false, "b": 2, "bc": false}], "alt": "-8 < x < 2"}
+      }
+    ]
+  };
+
+  var q5 = {
+    n: 5, tags: ['Ójöfnur'],
+    q: r`Leystu ójöfnurnar og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$-3(x-5)\le -x+1$`,
+        ans: r`$x\ge 7$, þ.e. $[7,\infty[$`,
+        steps: [
+          s(r`Margföldum inn í svigann.`, r`-3x+15\le -x+1`),
+          s(r`Drögum $-x$ frá báðum megin og $15$ frá báðum megin.`, r`-2x\le -14`),
+          s(r`Deilum með $-2$. **Þegar deilt er með neikvæðri tölu snýst ójafnan við.**`, r`x\ge 7`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`$7-4x<5$`,
+        ans: r`$x>\tfrac{1}{2}$, þ.e. $]\tfrac{1}{2},\infty[$`,
+        steps: [
+          s(r`Drögum $7$ frá báðum megin.`, r`-4x<-2`),
+          s(r`Deilum með $-4$. **Þegar deilt er með neikvæðri tölu snýst ójafnan við.**`, r`x>\tfrac{1}{2}`)
+        ],
+        tip: r`Prófaðu gildi, t.d. $x=\tfrac{3}{2}$: $7-4\cdot\tfrac{3}{2}=1$, sem passar við ójöfnuna.`
+      }
+    ]
+  };
+
+  var q6 = {
+    n: 6, tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnurnar.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2+4x-5=0$`,
+        ans: r`$x=1$ eða $x=-5$`,
+        steps: [
+          s(r`Leitum að tveimur tölum með margfeldi $-5$ og summu $4$. Þær eru $5$ og $-1$.`, r`(x+5)(x-1)=0`),
+          s(r`Margfeldi er $0$ þegar annar þátturinn er $0$.`, r`x=-5 \quad\text{eða}\quad x=1`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`$2x^2-9x+9=0$`,
+        ans: r`$x=3$ eða $x=\tfrac{3}{2}$`,
+        steps: [
+          s(r`Notum lausnarformúluna $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ með $a=2$, $b=-9$, $c=9$.`, r`x=\frac{9\pm\sqrt{(-9)^2-4\cdot2\cdot9}}{2\cdot2}`),
+          s(r`Reiknum það sem er undir rótinni: $81-72=9$.`, r`x=\frac{9\pm\sqrt{9}}{4}=\frac{9\pm 3}{4}`),
+          s(r`Tvær lausnir, ein með plús og ein með mínus.`, r`x=\frac{12}{4}=3 \quad\text{eða}\quad x=\frac{6}{4}=\tfrac{3}{2}`)
+        ],
+        tip: r`Aðgreinirinn $b^2-4ac=9>0$, svo jafnan hefur tvær lausnir.`
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`$3x^2-27=0$`,
+        ans: r`$x=3$ eða $x=-3$`,
+        steps: [
+          s(r`Leggjum $27$ við og deilum með $3$.`, r`3x^2=27 \;\Rightarrow\; x^2=9`),
+          s(r`Tökum ferningsrót. **Munum báðar lausnirnar**, jákvæða og neikvæða.`, r`x=\pm 3`)
+        ]
+      }
+    ]
+  };
+
+  var q7 = {
+    n: 7, pts: '6 stig', tags: ['Rótarjöfnur', 'Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $\sqrt{x+3}=x-3$ og athugaðu hvort lausnirnar passa í upphaflegu jöfnuna.`,
+    parts: [
+      {
+        ans: r`$x=6$ (talan $x=1$ er **ekki** lausn)`,
+        steps: [
+          s(r`Hækkum báðar hliðar í annað veldi til að losna við rótina. Gættu að $(x-3)^2=x^2-6x+9$.`, r`x+3=(x-3)^2=x^2-6x+9`),
+          s(r`Færum allt yfir á aðra hliðina.`, r`x^2-7x+6=0`),
+          s(r`Þáttum: tölur með margfeldi $6$ og summu $-7$ eru $-6$ og $-1$.`, r`(x-6)(x-1)=0 \;\Rightarrow\; x=1 \;\text{ eða }\; x=6`),
+          s(r`**Prófun** er nauðsynleg því að hækkun í annað veldi getur búið til falskar lausnir. $x=1$: vinstri hlið $\sqrt{4}=2$, hægri hlið $1-3=-2$. Þær eru ekki jafnar.`, r`x=1:\; 2\ne -2 \;\Rightarrow\; \text{ekki lausn}`),
+          s(r`$x=6$: vinstri hlið $\sqrt{9}=3$, hægri hlið $6-3=3$.`, r`x=6:\; 3=3 \;\checkmark`)
+        ]
+      }
+    ]
+  };
+
+  var q8 = {
+    n: 8, pts: '6 stig', tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $x^4-29x^2+100=0$.`,
+    parts: [
+      {
+        ans: r`$x=\pm2$ eða $x=\pm5$`,
+        steps: [
+          s(r`Jafnan er „dulbúin“ annars stigs jafna í $x^2$. Köllum $u=x^2$, þá er $x^4=u^2$.`, r`u^2-29u+100=0`),
+          s(r`Þáttum: tölur með margfeldi $100$ og summu $-29$ eru $-4$ og $-25$.`, r`(u-4)(u-25)=0 \;\Rightarrow\; u=4 \;\text{ eða }\; u=25`),
+          s(r`Förum aftur yfir í $x$ með því að setja $x^2=u$ og taka rót (báðar lausnir).`, r`x^2=4 \Rightarrow x=\pm2 \qquad x^2=25\Rightarrow x=\pm5`)
+        ],
+        tip: r`Fjórar lausnir: $-5,\,-2,\,2,\,5$.`
+      }
+    ]
+  };
+
+  var q9 = {
+    n: 9, pts: '12 stig', tags: ['Fleygbogar'],
+    q: r`Teiknaðu fleygbogann $y=-x^2+4x+21$ en finndu fyrst skurðpunkta við ása hnitakerfisins, jöfnu samhverfuáss og topppunkt fleygbogans.`,
+    parts: [
+      {
+        ans: r`$y$-skurður $(0,21)$; núllstöðvar $(-3,0)$ og $(7,0)$; samhverfuás $x=2$; topppunktur $(2,25)$`,
+        steps: [
+          s(r`**Skurður við $y$-ás:** $x=0$. Fastinn í jöfnunni er $y$-gildið.`, r`y=21 \;\Rightarrow\; (0,21)`),
+          s(r`**Skurður við $x$-ás:** $y=0$. Margföldum jöfnuna með $-1$ til að fá jákvæðan fremsta lið.`, r`-x^2+4x+21=0 \;\Rightarrow\; x^2-4x-21=0`),
+          s(r`Tölur með margfeldi $-21$ og summu $-4$ eru $3$ og $-7$.`, r`(x+3)(x-7)=0 \;\Rightarrow\; x=-3 \;\text{ eða }\; x=7 \;\Rightarrow\; (-3,0),\;(7,0)`),
+          s(r`**Samhverfuás:** $x=-\frac{b}{2a}$ með $a=-1$, $b=4$. (Líka má taka meðaltal núllstöðvanna: $\frac{-3+7}{2}=2$.)`, r`x=-\frac{4}{2\cdot(-1)}=2`),
+          s(r`**Topppunktur:** setjum $x=2$ í jöfnuna. Hér er $a=-1<0$, svo fleygboginn opnast niður og punkturinn er **hæsti** punktur ferilsins.`, r`y=-2^2+4\cdot2+21=25 \;\Rightarrow\; (2,25)`),
+          s(r`Spegilmynd $(0,21)$ um ásinn $x=2$ er $(4,21)$. Nú höfum við nóg af punktum til að teikna.`, r`(-3,0),\;(0,21),\;(2,25),\;(4,21),\;(7,0)`)
+        ],
+        plot: {"type": "graph", "xmin": -5, "xmax": 9, "ymin": -2, "ymax": 27, "xstep": 1, "ystep": 2, "fns": [{"f": "-1*x*x+4*x+21"}], "points": [{"x": -3, "y": 0, "label": "(−3, 0)", "dx": -6, "dy": -8, "anchor": "end"}, {"x": 7, "y": 0, "label": "(7, 0)", "dx": 7, "dy": -8}, {"x": 0, "y": 21, "label": "(0, 21)", "dx": -8, "dy": 4, "anchor": "end"}, {"x": 2, "y": 25, "label": "(2, 25)", "dx": 8, "dy": -4}], "alt": "Fleygboginn y = -x²+4x+21", "vlines": [{"x": 2, "label": "x = 2"}]}
+      }
+    ]
+  };
+
+  var q10 = {
+    n: 10, pts: '5 stig', tags: ['Fleygbogar', 'Línur'],
+    q: r`Finndu skurðpunkta fleygbogans $y=x^2-x+3$ og línunnar $y=6x-7$.`,
+    parts: [
+      {
+        ans: r`$(2,5)$ og $(5,23)$`,
+        steps: [
+          s(r`Í skurðpunkti hafa ferillinn og línan sama $y$-gildi. Setjum því jöfnurnar jafnar.`, r`x^2-x+3=6x-7`),
+          s(r`Færum allt yfir á vinstri hlið.`, r`x^2-7x+10=0`),
+          s(r`Tölur með margfeldi $10$ og summu $-7$ eru $-2$ og $-5$.`, r`(x-2)(x-5)=0 \;\Rightarrow\; x=2 \;\text{ eða }\; x=5`),
+          s(r`Finnum $y$-gildin með því að setja inn í línuna $y=6x-7$.`, r`x=2:\; y=5 \qquad x=5:\; y=23`)
+        ],
+        plot: {"type": "graph", "xmin": -2, "xmax": 7, "ymin": 0, "ymax": 25, "xstep": 1, "ystep": 2, "fns": [{"f": "x*x+-1*x+3"}, {"f": "6*x+-7"}], "points": [{"x": 2, "y": 5, "label": "(2, 5)", "dx": -8, "dy": 16, "anchor": "end"}, {"x": 5, "y": 23, "label": "(5, 23)", "dx": -8, "dy": -8, "anchor": "end"}], "alt": "Fleygbogi og lína sem skerast í tveimur punktum"}
+      }
+    ]
+  };
+
+  var q11 = {
+    n: 11, tags: ['Fleygbogar'],
+    q: r`Fleygboginn $y=x^2+bx+c$ hefur núllstöðvarnar $x=3$ og $x=7$.`,
+    parts: [
+      {
+        l: 'a', pts: '4 stig', q: r`Finndu stuðlana $b$ og $c$.`,
+        ans: r`$b=-10$ og $c=21$`,
+        steps: [
+          s(r`Fleygbogi með núllstöðvar $3$ og $7$ og fremsta stuðul $1$ er margfeldi þáttanna $(x-3)$ og $(x-7)$.`, r`y=(x-3)(x-7)`),
+          s(r`Margföldum út.`, r`y=x^2-10x+21`),
+          s(r`Lesum stuðlana beint af jöfnunni.`, r`b=-10,\qquad c=21`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu topppunkt (lágmarkspunkt) fleygbogans.`,
+        ans: r`$(5,-4)$`,
+        steps: [
+          s(r`Samhverfuásinn er miðja núllstöðvanna: $\frac{3+7}{2}=5$. (Líka $x=-\frac{b}{2a}=\frac{10}{2}=5$.)`, r`x=5`),
+          s(r`Setjum $x=5$ í jöfnuna. Fleygboginn opnast upp ($a=1>0$) svo þetta er lægsti punkturinn.`, r`y=5^2-10\cdot5+21=-4 \;\Rightarrow\; (5,-4)`)
+        ]
+      }
+    ]
+  };
+
+  var q12 = {
+    n: 12, tags: ['Margliður'],
+    q: r`Gefin er margliðan $P(x)=x^3+9x^2+26x+24$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Sýndu með leifareglunni að $(x+4)$ sé þáttur í $P(x)$.`,
+        ans: r`$P(-4)=0$, svo afgangurinn er $0$ og $(x+4)$ er þáttur`,
+        steps: [
+          s(r`**Leifareglan**: afgangurinn þegar $P(x)$ er deilt með $(x-k)$ er $P(k)$. Hér er $k=-4$.`, r`P(-4)=(-4)^3+9\cdot(-4)^2+26\cdot(-4)+24`),
+          s(r`Reiknum.`, r`P(-4)=-64+144-104+24=0`),
+          s(r`Afgangur $0$ þýðir að deilingin gengur upp, svo $(x+4)$ er þáttur.`, r`(x+4)\mid P(x)`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`Deildu $(x+4)$ upp í $P(x)$ og þáttaðu $P(x)$ í þrjá fyrsta stigs þætti.`,
+        ans: r`$P(x)=(x+4)(x+3)(x+2)$`,
+        steps: [
+          s(r`Stuðladeiling með $k=-4$. Skrifum stuðlana $1,\,9,\,26,\,24$ í röð.`, r`\begin{array}{r|rrrr} -4 & 1 & 9 & 26 & 24\\ & & -4 & -20 & -24\\ \hline & 1 & 5 & 6 & 0\end{array}`),
+          s(r`Neðsta línan eru stuðlar útkomunnar og síðasta talan $0$ er afgangurinn. Útkoman er annars stigs margliða.`, r`P(x)=(x+4)(x^2+5x+6)`),
+          s(r`Þáttum $x^2+5x+6$: tölur með margfeldi $6$ og summu $5$ eru $3$ og $2$.`, r`x^2+5x+6=(x+3)(x+2)`),
+          s(r`Setjum saman.`, r`P(x)=(x+4)(x+3)(x+2)`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Leystu jöfnuna $P(x)=0$.`,
+        ans: r`$x=-4$, $x=-3$ eða $x=-2$`,
+        steps: [
+          s(r`Notum þáttunina úr lið b. Margfeldi er $0$ þegar einhver þáttur er $0$.`, r`(x+4)(x+3)(x+2)=0`),
+          s(r`Lausnirnar eru núllstöðvar hvers þáttar.`, r`x=-4,\quad x=-3,\quad x=-2`)
+        ]
+      }
+    ]
+  };
+
+  var q13 = {
+    n: 13, tags: ['Ójöfnur', 'Formerkjagreining'],
+    q: r`Leystu ójöfnurnar með formerkjagreiningu og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2+4x+3\ge 0$`,
+        ans: r`$x\le -3$ eða $x\ge -1$, þ.e. $]-\infty,-3]$ og $[-1,\infty[$`,
+        steps: [
+          s(r`Þáttum: tölur með margfeldi $3$ og summu $4$ eru $3$ og $1$.`, r`(x+3)(x+1)\ge 0`),
+          s(r`Núllstöðvarnar $x=-3$ og $x=-1$ skipta talnalínunni í þrjú bil. Fremsti stuðullinn er jákvæður, svo formerkin eru $+,\,-,\,+$ frá vinstri til hægri.`, r`+\;|\;-\;|\;+`),
+          s(r`Við viljum bilið þar sem margfeldið er **jákvætt**. Endar eru lokaðir því ójafnan er $\le$ eða $\ge$.`, r`]-\infty,-3]\;\cup\;[-1,\infty[`)
+        ],
+        plot: {"type": "sign", "roots": ["−3", "−1"], "signs": ["+", "−", "+"], "sol": [true, false, true], "inc": [true, true], "alt": "Formerkjalína"}
+      },
+      {
+        l: 'b', pts: '5 stig', q: r`$x^3+x^2-20x\ge 0$`,
+        ans: r`$-5\le x\le 0$ eða $x\ge 4$, þ.e. $[-5,0]$ og $[4,\infty[$`,
+        steps: [
+          s(r`Þáttum fyrst út sameiginlegan þátt $x$.`, r`x(x^2+x-20)\ge 0`),
+          s(r`Þáttum svo annars stigs þáttinn: margfeldi $-20$, summa $1$ gefur $-4$ og $5$.`, r`x(x-4)(x+5)\ge 0`),
+          s(r`Núllstöðvar eru $-5,\,0$ og $4$. Margliðan er $x^3+\dots$, svo hún er **jákvæð lengst til hægri** og formerkin víxlast í hverri núllstöð.`, r`-\;|\;+\;|\;-\;|\;+`),
+          s(r`Við viljum bilin þar sem margliðan er **jákvæð** eða núll. Endar eru lokaðir vegna $\le$/$\ge$.`, r`[-5,0]\;\cup\;[4,\infty[`)
+        ],
+        plot: {"type": "sign", "roots": ["−5", "0", "4"], "signs": ["−", "+", "−", "+"], "sol": [false, true, false, true], "inc": [true, true, true], "alt": "Formerkjalína"}
+      }
+    ]
+  };
+
+  var q14 = {
+    n: 14, tags: ['Fleygbogar', 'Verkefnadæmi'],
+    q: r`Flugeldi er skotið upp í loft. Hæð flugeldsins yfir jörðu (í metrum) eftir $t$ sekúndur er gefin með fallinu $h(t)=-5t^2+20t+105$.`,
+    parts: [
+      {
+        l: 'a', pts: '1 stig', q: r`Í hvaða hæð er flugeldurinn þegar honum er skotið (þegar $t=0$)?`,
+        ans: r`$105$ m`,
+        steps: [
+          s(r`Setjum $t=0$.`, r`h(0)=-5\cdot0^2+20\cdot0+105=105`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Hversu hátt fer flugeldurinn og eftir hversu langan tíma nær hann hæstu stöðu?`,
+        ans: r`Eftir 2 sekúndur, í $125$ m hæð`,
+        steps: [
+          s(r`Hæsti punktur fleygbogans er topppunkturinn. Tíminn er $t=-\frac{b}{2a}$ með $a=-5$, $b=20$.`, r`t=-\frac{20}{2\cdot(-5)}=2`),
+          s(r`Setjum $t=2$ í fallið til að finna hæðina.`, r`h(2)=-5\cdot2^2+20\cdot2+105=-20+40+105=125`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Hvenær lendir flugeldurinn á jörðinni?`,
+        ans: r`Eftir 7 sekúndur`,
+        steps: [
+          s(r`Flugeldurinn er á jörðinni þegar hæðin er $0$.`, r`-5t^2+20t+105=0`),
+          s(r`Deilum með $-5$.`, r`t^2-4t-21=0`),
+          s(r`Tölur með margfeldi $-21$ og summu $-4$ eru $-7$ og $3$.`, r`(t-7)(t+3)=0 \;\Rightarrow\; t=7 \;\text{ eða }\; t=-3`),
+          s(r`Tíminn getur ekki verið neikvæður, svo við höfnum $t=-3$.`, r`t=7`)
+        ]
+      }
+    ]
+  };
+
+  EXAMS.push({
+    id: 'aefing-2',
+    title: 'Æfingapróf 2',
+    group: 'annad',
+    school: 'Æfingapróf í stíl lokaprófa FG',
+    kind: 'Æfingapróf',
+    teacher: '',
+    rules: 'Prófið er 100 stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir og formúlublað FG. Gangi þér vel!',
+    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf 2', 'STÆR2fj05'],
+    note: 'Þetta er æfingapróf 2 af 5, samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
+    questions: [q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14]
+  });
+})();
+
+</script>
+<script>
+(function () {
+  /* Æfingapróf 3 í stíl lokaprófanna STÆR2fj05 í FG. Búið til með forskrift (tölur og svör reiknuð), ekki raunverulegt lokapróf.
+     Engin sönnunarverkefni og engin hornafræði (sin, cos, tan). */
+
+  var q1 = {
+    n: 1, tags: ['Línur'],
+    q: r`Gefnir eru punktarnir $A=(-1,-7)$ og $B=(-4,2)$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Finndu fjarlægðina á milli punktanna $A$ og $B$. Skilaðu svari með einum aukastaf.`,
+        ans: r`$d=3\sqrt{10}\approx 9{,}5$`,
+        steps: [
+          s(r`Fjarlægðarformúlan (úr Pýþagórasi):`, r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`),
+          s(r`Mismunur $x$-gilda: $-4-(-1)=-3$. Mismunur $y$-gilda: $2-(-7)=9$. Mínusinn hverfur í öðru veldi.`, r`d=\sqrt{(-3)^2+9^2}=\sqrt{9+81}=\sqrt{90}`),
+          s(r`Reiknum og námundum í einn aukastaf. (Líka má skrifa $\sqrt{90}=3\sqrt{10}$.)`, r`d\approx 9{,}5`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu hallatölu línu sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`$h=-3$`,
+        steps: [
+          s(r`Hallatala er breyting í $y$ deilt með breytingu í $x$.`, r`h=\frac{y_2-y_1}{x_2-x_1}`),
+          s(r`Setjum punktana inn í sömu röð í teljara og nefnara.`, r`h=\frac{2-(-7)}{-4-(-1)}=\frac{9}{-3}=-3`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Finndu jöfnu línunnar og skilaðu henni á skurðhallaformi, þ.e. $y=hx+k$.`,
+        ans: r`$y=-3x-10$`,
+        steps: [
+          s(r`Við þekkjum hallatöluna $h=-3$ og megum nota annan hvorn punktinn. Notum $A=(-1,-7)$ í punkthallajöfnunni.`, r`y-y_1=h(x-x_1)`),
+          s(r`Setjum inn. Gættu að $x-(-1)=x+1$.`, r`y+7=-3(x+1)`),
+          s(r`Margföldum inn í svigann og leggjum 7 við báðum megin.`, r`y+7=-3x-3 \;\Rightarrow\; y=-3x-10`)
+        ],
+        tip: r`Prófaðu með hinum punktinum: $B$: $-3\cdot(-4)-10=2$ ✓.`
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`Teiknaðu línuna sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`Bein lína í gegnum $A(-1,-7)$, $B(-4,2)$ og $y$-skurðinn $(0,-10)$`,
+        steps: [
+          s(r`Beina línu þarf aðeins tvo punkta til að teikna og við höfum þá: $A$ og $B$.`, r`A(-1,-7),\quad B(-4,2)`),
+          s(r`Til að sannreyna notum við jöfnuna $y=-3x-10$: $y$-skurður er $(0,-10)$. Línan lækkar um 3 fyrir hverja einingu til hægri.`, r`y=-3x-10`)
+        ],
+        plot: {"type": "graph", "xmin": -6, "xmax": 2, "ymin": -12, "ymax": 4, "xstep": 1, "ystep": 1, "fns": [{"f": "-3*x+-10"}], "points": [{"x": -1, "y": -7, "label": "A(−1, −7)", "dx": 8, "dy": 4}, {"x": -4, "y": 2, "label": "B(−4, 2)", "dx": 7, "dy": -8}, {"x": 0, "y": -10, "label": "(0, −10)", "dx": 8, "dy": -8}], "alt": "Línan y = -3x-10 í gegnum A og B"}
+      }
+    ]
+  };
+
+  var q2 = {
+    n: 2, tags: ['Línur'],
+    q: r`Gefin er línan $-9x-3y-15=0$.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`Finndu hallatölu línunnar og skurðpunkta hennar við $y$-ás og $x$-ás.`,
+        ans: r`$h=-3$; $y$-skurður $(0,-5)$; $x$-skurður $(-\tfrac{5}{3},\,0)$`,
+        steps: [
+          s(r`Leysum jöfnuna fyrir $y$ til að fá skurðhallaformið $y=hx+k$. Færum $-9x$ og $-15$ yfir.`, r`-3y=9x+15`),
+          s(r`Deilum **hverjum** lið með $-3$ (neikvæð tala, svo formerkin breytast).`, r`y=-3x-5`),
+          s(r`Hallatalan er stuðullinn fyrir framan $x$ og $y$-skurðurinn er fastinn.`, r`h=-3,\qquad (0,-5)`),
+          s(r`Á $x$-ásnum er $y=0$.`, r`0=-3x-5 \;\Rightarrow\; x=-\tfrac{5}{3} \;\Rightarrow\; (-\tfrac{5}{3},0)`)
+        ],
+        tip: r`Með almennu jöfnunni $Ax+By+C=0$ er $h=-\dfrac{A}{B}=-\dfrac{-9}{-3}=-3$.`
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Finndu jöfnu línu sem er **samsíða** línunni og liggur í gegnum punktinn $(-5,-5)$.`,
+        ans: r`$y=-3x-20$`,
+        steps: [
+          s(r`Samsíða línur hafa sömu hallatölu, svo $h_2=h_1=-3$.`, r`h_2=-3`),
+          s(r`Notum punkthallajöfnuna með punktinn $(-5,-5)$.`, r`y+5=-3(x+5)`),
+          s(r`Margföldum inn í svigann og færum fastann yfir.`, r`y+5=-3x-15 \;\Rightarrow\; y=-3x-20`)
+        ],
+        tip: r`Prófaðu: $-3\cdot(-5)-20=-5$ ✓.`
+      }
+    ]
+  };
+
+  var q3 = {
+    n: 3, tags: ['Mengi'],
+    q: r`Gefin eru mengin $A=\{-3,3,4,6,7,8\}$, $B=\{-3,-2,0,4,7\}$ og $C=\{-1,0,1,5,6,9\}$ í grunnmenginu $G=\{-3,-2,-1,0,1,2,3,4,5,6,7,8,9\}$. Ritaðu mengin:`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`$B\setminus A$`,
+        ans: r`$\{-2,0\}$`,
+        steps: [
+          s(r`$B\setminus A$ eru þau stök í $B$ sem eru **ekki** í $A$.`, r`B=\{-3,-2,0,4,7\},\quad A=\{-3,3,4,6,7,8\}`),
+          s(r`Strikum út þau stök í $B$ sem eru líka í $A$.`, r`B\setminus A=\{-2,0\}`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`$A\cup(B\cap C)$`,
+        ans: r`$\{-3,0,3,4,6,7,8\}$`,
+        steps: [
+          s(r`Reiknum sviganum fyrst: sniðmengi $B$ og $C$ er það sem er í báðum.`, r`B\cap C=\{0\}`),
+          s(r`Sammengi $A$ og þess er allt sem er í öðru hvoru.`, r`A\cup(B\cap C)=\{-3,0,3,4,6,7,8\}`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`$(A\cup C)'$`,
+        ans: r`$\{-2,2\}$`,
+        steps: [
+          s(r`Fyrst sammengið, síðan fyllimengið miðað við grunnmengið $G$.`, r`A\cup C=\{-3,-1,0,1,3,4,5,6,7,8,9\}`),
+          s(r`Fyllimengið eru öll stök í $G$ sem eru **ekki** í $A\cup C$.`, r`(A\cup C)'=\{-2,2\}`)
+        ]
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`$\{x\in G\mid |x|<3\}$`,
+        ans: r`$\{-2,-1,0,1,2\}$`,
+        steps: [
+          s(r`$|x|<3$ þýðir að $x$ er í minna en $3$ eininga fjarlægð frá núlli, þ.e. $-3<x<3$. Við tökum aðeins stök úr $G$.`, r`-3<x<3`),
+          s(r`Heilu tölurnar í $G$ sem uppfylla þetta:`, r`\{x\in G\mid |x|<3\}=\{-2,-1,0,1,2\}`)
+        ]
+      },
+      {
+        l: 'e', pts: '2 stig', q: r`$(B\cup C)\setminus A$`,
+        ans: r`$\{-2,-1,0,1,5,9\}$`,
+        steps: [
+          s(r`Fyrst sammengi $B$ og $C$.`, r`B\cup C=\{-3,-2,-1,0,1,4,5,6,7,9\}`),
+          s(r`Tökum burt þau stök sem eru í $A$.`, r`(B\cup C)\setminus A=\{-2,-1,0,1,5,9\}`)
+        ]
+      }
+    ]
+  };
+
+  var q4 = {
+    n: 4, pts: '4 stig', tags: ['Algildi'],
+    q: r`Leystu jöfnuna $|4x+8|=12$.`,
+    parts: [
+      {
+        ans: r`$x=1$ eða $x=-5$`,
+        steps: [
+          s(r`Algildi er fjarlægð frá núlli. $|4x+8|=12$ þýðir að $4x+8$ er $12$ **eða** $-12$.`, r`4x+8=12 \quad\text{eða}\quad 4x+8=-12`),
+          s(r`Leysum báðar jöfnurnar.`, r`4x=4\Rightarrow x=1 \qquad 4x=-20\Rightarrow x=-5`),
+          s(r`Athugum: $|4\cdot1+8|=12$ ✓ og $|4\cdot(-5)+8|=12$ ✓.`, r`x\in\{-5,\,1\}`)
+        ],
+        tip: r`Algildisjafna $|f(x)|=c$ með $c>0$ gefur alltaf tvær jöfnur: $f(x)=c$ og $f(x)=-c$.`
+      }
+    ]
+  };
+
+  var q5 = {
+    n: 5, tags: ['Ójöfnur'],
+    q: r`Leystu ójöfnurnar og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$2(x-4)<-4x-6$`,
+        ans: r`$x<\tfrac{1}{3}$, þ.e. $]-\infty,\tfrac{1}{3}[$`,
+        steps: [
+          s(r`Margföldum inn í svigann.`, r`2x-8<-4x-6`),
+          s(r`Drögum $-4x$ frá báðum megin og leggjum $8$ við báðum megin.`, r`6x<2`),
+          s(r`Deilum með $6$ (jákvæð tala, svo merkið snýst ekki).`, r`x<\tfrac{1}{3}`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`$8-5x<1$`,
+        ans: r`$x>\tfrac{7}{5}$, þ.e. $]\tfrac{7}{5},\infty[$`,
+        steps: [
+          s(r`Drögum $8$ frá báðum megin.`, r`-5x<-7`),
+          s(r`Deilum með $-5$. **Þegar deilt er með neikvæðri tölu snýst ójafnan við.**`, r`x>\tfrac{7}{5}`)
+        ],
+        tip: r`Prófaðu gildi, t.d. $x=\tfrac{12}{5}$: $8-5\cdot\tfrac{12}{5}=-4$, sem passar við ójöfnuna.`
+      }
+    ]
+  };
+
+  var q6 = {
+    n: 6, tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnurnar.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2+5x-14=0$`,
+        ans: r`$x=2$ eða $x=-7$`,
+        steps: [
+          s(r`Leitum að tveimur tölum með margfeldi $-14$ og summu $5$. Þær eru $-2$ og $7$.`, r`(x-2)(x+7)=0`),
+          s(r`Margfeldi er $0$ þegar annar þátturinn er $0$.`, r`x=2 \quad\text{eða}\quad x=-7`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`$3x^2+4x-15=0$`,
+        ans: r`$x=\tfrac{5}{3}$ eða $x=-3$`,
+        steps: [
+          s(r`Notum lausnarformúluna $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ með $a=3$, $b=4$, $c=-15$.`, r`x=\frac{-4\pm\sqrt{4^2-4\cdot3\cdot(-15)}}{2\cdot3}`),
+          s(r`Reiknum það sem er undir rótinni: $16+180=196$.`, r`x=\frac{-4\pm\sqrt{196}}{6}=\frac{-4\pm 14}{6}`),
+          s(r`Tvær lausnir, ein með plús og ein með mínus.`, r`x=\frac{10}{6}=\tfrac{5}{3} \quad\text{eða}\quad x=\frac{-18}{6}=-3`)
+        ],
+        tip: r`Aðgreinirinn $b^2-4ac=196>0$, svo jafnan hefur tvær lausnir.`
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`$6x^2-294=0$`,
+        ans: r`$x=7$ eða $x=-7$`,
+        steps: [
+          s(r`Leggjum $294$ við og deilum með $6$.`, r`6x^2=294 \;\Rightarrow\; x^2=49`),
+          s(r`Tökum ferningsrót. **Munum báðar lausnirnar**, jákvæða og neikvæða.`, r`x=\pm 7`)
+        ]
+      }
+    ]
+  };
+
+  var q7 = {
+    n: 7, pts: '6 stig', tags: ['Rótarjöfnur', 'Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $\sqrt{x}=x-6$ og athugaðu hvort lausnirnar passa í upphaflegu jöfnuna.`,
+    parts: [
+      {
+        ans: r`$x=9$ (talan $x=4$ er **ekki** lausn)`,
+        steps: [
+          s(r`Hækkum báðar hliðar í annað veldi til að losna við rótina. Gættu að $(x-6)^2=x^2-12x+36$.`, r`x=(x-6)^2=x^2-12x+36`),
+          s(r`Færum allt yfir á aðra hliðina.`, r`x^2-13x+36=0`),
+          s(r`Þáttum: tölur með margfeldi $36$ og summu $-13$ eru $-9$ og $-4$.`, r`(x-9)(x-4)=0 \;\Rightarrow\; x=4 \;\text{ eða }\; x=9`),
+          s(r`**Prófun** er nauðsynleg því að hækkun í annað veldi getur búið til falskar lausnir. $x=4$: vinstri hlið $\sqrt{4}=2$, hægri hlið $4-6=-2$. Þær eru ekki jafnar.`, r`x=4:\; 2\ne -2 \;\Rightarrow\; \text{ekki lausn}`),
+          s(r`$x=9$: vinstri hlið $\sqrt{9}=3$, hægri hlið $9-6=3$.`, r`x=9:\; 3=3 \;\checkmark`)
+        ]
+      }
+    ]
+  };
+
+  var q8 = {
+    n: 8, pts: '6 stig', tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $x^4+3x^2-18=0$.`,
+    parts: [
+      {
+        ans: r`$x=\pm\sqrt{3}$`,
+        steps: [
+          s(r`Jafnan er „dulbúin“ annars stigs jafna í $x^2$. Köllum $u=x^2$, þá er $x^4=u^2$.`, r`u^2+3u-18=0`),
+          s(r`Þáttum: tölur með margfeldi $-18$ og summu $3$ eru $-3$ og $6$.`, r`(u-3)(u+6)=0 \;\Rightarrow\; u=3 \;\text{ eða }\; u=-6`),
+          s(r`Förum aftur yfir í $x$ með því að setja $x^2=u$. Neikvætt $u$ gefur enga lausn því ferningur er aldrei neikvæður.`, r`x^2=3\Rightarrow x=\pm\sqrt{3} \qquad x^2=-6\Rightarrow \text{engin lausn}`)
+        ],
+        tip: r`Ef $u$ hefði orðið neikvætt væri engin rauntala sem uppfyllir $x^2=u$.`
+      }
+    ]
+  };
+
+  var q9 = {
+    n: 9, pts: '12 stig', tags: ['Fleygbogar'],
+    q: r`Teiknaðu fleygbogann $y=-x^2+10x-24$ en finndu fyrst skurðpunkta við ása hnitakerfisins, jöfnu samhverfuáss og topppunkt fleygbogans.`,
+    parts: [
+      {
+        ans: r`$y$-skurður $(0,-24)$; núllstöðvar $(4,0)$ og $(6,0)$; samhverfuás $x=5$; topppunktur $(5,1)$`,
+        steps: [
+          s(r`**Skurður við $y$-ás:** $x=0$. Fastinn í jöfnunni er $y$-gildið.`, r`y=-24 \;\Rightarrow\; (0,-24)`),
+          s(r`**Skurður við $x$-ás:** $y=0$. Margföldum jöfnuna með $-1$ til að fá jákvæðan fremsta lið.`, r`-x^2+10x-24=0 \;\Rightarrow\; x^2-10x+24=0`),
+          s(r`Tölur með margfeldi $24$ og summu $-10$ eru $-4$ og $-6$.`, r`(x-4)(x-6)=0 \;\Rightarrow\; x=4 \;\text{ eða }\; x=6 \;\Rightarrow\; (4,0),\;(6,0)`),
+          s(r`**Samhverfuás:** $x=-\frac{b}{2a}$ með $a=-1$, $b=10$. (Líka má taka meðaltal núllstöðvanna: $\frac{4+6}{2}=5$.)`, r`x=-\frac{10}{2\cdot(-1)}=5`),
+          s(r`**Topppunktur:** setjum $x=5$ í jöfnuna. Hér er $a=-1<0$, svo fleygboginn opnast niður og punkturinn er **hæsti** punktur ferilsins.`, r`y=-5^2+10\cdot5-24=1 \;\Rightarrow\; (5,1)`),
+          s(r`Spegilmynd $(0,-24)$ um ásinn $x=5$ er $(10,-24)$. Nú höfum við nóg af punktum til að teikna.`, r`(0,-24),\;(4,0),\;(5,1),\;(6,0),\;(10,-24)`)
+        ],
+        plot: {"type": "graph", "xmin": -2, "xmax": 12, "ymin": -26, "ymax": 3, "xstep": 1, "ystep": 2, "fns": [{"f": "-1*x*x+10*x+-24"}], "points": [{"x": 4, "y": 0, "label": "(4, 0)", "dx": -6, "dy": -8, "anchor": "end"}, {"x": 6, "y": 0, "label": "(6, 0)", "dx": 7, "dy": -8}, {"x": 0, "y": -24, "label": "(0, −24)", "dx": -8, "dy": 4, "anchor": "end"}, {"x": 5, "y": 1, "label": "(5, 1)", "dx": 8, "dy": -4}], "alt": "Fleygboginn y = -x²+10x-24", "vlines": [{"x": 5, "label": "x = 5"}]}
+      }
+    ]
+  };
+
+  var q10 = {
+    n: 10, pts: '5 stig', tags: ['Fleygbogar', 'Línur'],
+    q: r`Finndu skurðpunkta fleygbogans $y=x^2-5x+2$ og línunnar $y=-x+7$.`,
+    parts: [
+      {
+        ans: r`$(-1,8)$ og $(5,2)$`,
+        steps: [
+          s(r`Í skurðpunkti hafa ferillinn og línan sama $y$-gildi. Setjum því jöfnurnar jafnar.`, r`x^2-5x+2=-x+7`),
+          s(r`Færum allt yfir á vinstri hlið.`, r`x^2-4x-5=0`),
+          s(r`Tölur með margfeldi $-5$ og summu $-4$ eru $1$ og $-5$.`, r`(x+1)(x-5)=0 \;\Rightarrow\; x=-1 \;\text{ eða }\; x=5`),
+          s(r`Finnum $y$-gildin með því að setja inn í línuna $y=-x+7$.`, r`x=-1:\; y=8 \qquad x=5:\; y=2`)
+        ],
+        plot: {"type": "graph", "xmin": -3, "xmax": 7, "ymin": -7, "ymax": 10, "xstep": 1, "ystep": 2, "fns": [{"f": "x*x+-5*x+2"}, {"f": "-1*x+7"}], "points": [{"x": -1, "y": 8, "label": "(−1, 8)", "dx": -8, "dy": 16, "anchor": "end"}, {"x": 5, "y": 2, "label": "(5, 2)", "dx": -8, "dy": -8, "anchor": "end"}], "alt": "Fleygbogi og lína sem skerast í tveimur punktum"}
+      }
+    ]
+  };
+
+  var q11 = {
+    n: 11, tags: ['Fleygbogar'],
+    q: r`Fleygboginn $y=x^2+bx+c$ hefur botnpunktinn $(4,-25)$.`,
+    parts: [
+      {
+        l: 'a', pts: '4 stig', q: r`Finndu stuðlana $b$ og $c$.`,
+        ans: r`$b=-8$ og $c=-9$`,
+        steps: [
+          s(r`Samhverfuásinn gengur í gegnum botnpunktinn, svo $x=4$. Notum $x=-\frac{b}{2a}$ með $a=1$.`, r`4=-\frac{b}{2} \;\Rightarrow\; b=-8`),
+          s(r`Punkturinn $(4,-25)$ er á ferlinum. Setjum $x=4$, $y=-25$ og $b=-8$ í jöfnuna.`, r`-25=4^2-8\cdot4+c`),
+          s(r`Leysum fyrir $c$.`, r`-25=-16+c \;\Rightarrow\; c=-9`)
+        ],
+        tip: r`Fleygboginn er $y=x^2-8x-9$.`
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu núllstöðvar fleygbogans.`,
+        ans: r`$x=-1$ og $x=9$`,
+        steps: [
+          s(r`Núllstöðvar eru þar sem $y=0$. Setjum $y=0$ og þáttum.`, r`x^2-8x-9=0`),
+          s(r`Tölur með margfeldi $-9$ og summu $-8$ eru $1$ og $-9$.`, r`(x+1)(x-9)=0 \;\Rightarrow\; x=-1 \;\text{ eða }\; x=9`)
+        ]
+      }
+    ]
+  };
+
+  var q12 = {
+    n: 12, tags: ['Margliður'],
+    q: r`Gefin er margliðan $P(x)=x^3+3x^2-x-3$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Sýndu með leifareglunni að $(x-1)$ sé þáttur í $P(x)$.`,
+        ans: r`$P(1)=0$, svo afgangurinn er $0$ og $(x-1)$ er þáttur`,
+        steps: [
+          s(r`**Leifareglan**: afgangurinn þegar $P(x)$ er deilt með $(x-k)$ er $P(k)$. Hér er $k=1$.`, r`P(1)=1^3+3\cdot1^2-\cdot1-3`),
+          s(r`Reiknum.`, r`P(1)=1+3-1-3=0`),
+          s(r`Afgangur $0$ þýðir að deilingin gengur upp, svo $(x-1)$ er þáttur.`, r`(x-1)\mid P(x)`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`Deildu $(x-1)$ upp í $P(x)$ og þáttaðu $P(x)$ í þrjá fyrsta stigs þætti.`,
+        ans: r`$P(x)=(x+3)(x+1)(x-1)$`,
+        steps: [
+          s(r`Stuðladeiling með $k=1$. Skrifum stuðlana $1,\,3,\,-1,\,-3$ í röð.`, r`\begin{array}{r|rrrr} 1 & 1 & 3 & -1 & -3\\ & & 1 & 4 & 3\\ \hline & 1 & 4 & 3 & 0\end{array}`),
+          s(r`Neðsta línan eru stuðlar útkomunnar og síðasta talan $0$ er afgangurinn. Útkoman er annars stigs margliða.`, r`P(x)=(x-1)(x^2+4x+3)`),
+          s(r`Þáttum $x^2+4x+3$: tölur með margfeldi $3$ og summu $4$ eru $3$ og $1$.`, r`x^2+4x+3=(x+3)(x+1)`),
+          s(r`Setjum saman.`, r`P(x)=(x+3)(x+1)(x-1)`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Leystu jöfnuna $P(x)=0$.`,
+        ans: r`$x=-3$, $x=-1$ eða $x=1$`,
+        steps: [
+          s(r`Notum þáttunina úr lið b. Margfeldi er $0$ þegar einhver þáttur er $0$.`, r`(x+3)(x+1)(x-1)=0`),
+          s(r`Lausnirnar eru núllstöðvar hvers þáttar.`, r`x=-3,\quad x=-1,\quad x=1`)
+        ]
+      }
+    ]
+  };
+
+  var q13 = {
+    n: 13, tags: ['Ójöfnur', 'Formerkjagreining'],
+    q: r`Leystu ójöfnurnar með formerkjagreiningu og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2-3x-18>0$`,
+        ans: r`$x<-3$ eða $x>6$, þ.e. $]-\infty,-3[$ og $]6,\infty[$`,
+        steps: [
+          s(r`Þáttum: tölur með margfeldi $-18$ og summu $-3$ eru $3$ og $-6$.`, r`(x+3)(x-6)>0`),
+          s(r`Núllstöðvarnar $x=-3$ og $x=6$ skipta talnalínunni í þrjú bil. Fremsti stuðullinn er jákvæður, svo formerkin eru $+,\,-,\,+$ frá vinstri til hægri.`, r`+\;|\;-\;|\;+`),
+          s(r`Við viljum bilið þar sem margfeldið er **jákvætt**. Endar eru opnir því ójafnan er $<$ eða $>$.`, r`]-\infty,-3[\;\cup\;]6,\infty[`)
+        ],
+        tip: r`Prófun: $x=0$ gefur $-18$, sem er neikvæð tala, svo formerkið í bilinu sem inniheldur $0$ er mínus.`,
+        plot: {"type": "sign", "roots": ["−3", "6"], "signs": ["+", "−", "+"], "sol": [true, false, true], "inc": [false, false], "alt": "Formerkjalína"}
+      },
+      {
+        l: 'b', pts: '5 stig', q: r`$x^3-3x^2-4x\ge 0$`,
+        ans: r`$-1\le x\le 0$ eða $x\ge 4$, þ.e. $[-1,0]$ og $[4,\infty[$`,
+        steps: [
+          s(r`Þáttum fyrst út sameiginlegan þátt $x$.`, r`x(x^2-3x-4)\ge 0`),
+          s(r`Þáttum svo annars stigs þáttinn: margfeldi $-4$, summa $-3$ gefur $-4$ og $1$.`, r`x(x-4)(x+1)\ge 0`),
+          s(r`Núllstöðvar eru $-1,\,0$ og $4$. Margliðan er $x^3+\dots$, svo hún er **jákvæð lengst til hægri** og formerkin víxlast í hverri núllstöð.`, r`-\;|\;+\;|\;-\;|\;+`),
+          s(r`Við viljum bilin þar sem margliðan er **jákvæð** eða núll. Endar eru lokaðir vegna $\le$/$\ge$.`, r`[-1,0]\;\cup\;[4,\infty[`)
+        ],
+        plot: {"type": "sign", "roots": ["−1", "0", "4"], "signs": ["−", "+", "−", "+"], "sol": [false, true, false, true], "inc": [true, true, true], "alt": "Formerkjalína"}
+      }
+    ]
+  };
+
+  var q14 = {
+    n: 14, tags: ['Fleygbogar', 'Verkefnadæmi'],
+    q: r`Steini er kastað upp í loft. Hæð steinsins yfir jörðu (í metrum) eftir $t$ sekúndur er gefin með fallinu $h(t)=-5t^2+20t+160$.`,
+    parts: [
+      {
+        l: 'a', pts: '1 stig', q: r`Í hvaða hæð er steinninn þegar honum er kastað (þegar $t=0$)?`,
+        ans: r`$160$ m`,
+        steps: [
+          s(r`Setjum $t=0$.`, r`h(0)=-5\cdot0^2+20\cdot0+160=160`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Hversu hátt fer steinninn og eftir hversu langan tíma nær hann hæstu stöðu?`,
+        ans: r`Eftir 2 sekúndur, í $180$ m hæð`,
+        steps: [
+          s(r`Hæsti punktur fleygbogans er topppunkturinn. Tíminn er $t=-\frac{b}{2a}$ með $a=-5$, $b=20$.`, r`t=-\frac{20}{2\cdot(-5)}=2`),
+          s(r`Setjum $t=2$ í fallið til að finna hæðina.`, r`h(2)=-5\cdot2^2+20\cdot2+160=-20+40+160=180`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Hvenær lendir steinninn á jörðinni?`,
+        ans: r`Eftir 8 sekúndur`,
+        steps: [
+          s(r`Steinninn er á jörðinni þegar hæðin er $0$.`, r`-5t^2+20t+160=0`),
+          s(r`Deilum með $-5$.`, r`t^2-4t-32=0`),
+          s(r`Tölur með margfeldi $-32$ og summu $-4$ eru $-8$ og $4$.`, r`(t-8)(t+4)=0 \;\Rightarrow\; t=8 \;\text{ eða }\; t=-4`),
+          s(r`Tíminn getur ekki verið neikvæður, svo við höfnum $t=-4$.`, r`t=8`)
+        ]
+      }
+    ]
+  };
+
+  EXAMS.push({
+    id: 'aefing-3',
+    title: 'Æfingapróf 3',
+    group: 'annad',
+    school: 'Æfingapróf í stíl lokaprófa FG',
+    kind: 'Æfingapróf',
+    teacher: '',
+    rules: 'Prófið er 100 stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir og formúlublað FG. Gangi þér vel!',
+    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf 3', 'STÆR2fj05'],
+    note: 'Þetta er æfingapróf 3 af 5, samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
+    questions: [q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14]
+  });
+})();
+
+</script>
+<script>
+(function () {
+  /* Æfingapróf 4 í stíl lokaprófanna STÆR2fj05 í FG. Búið til með forskrift (tölur og svör reiknuð), ekki raunverulegt lokapróf.
+     Engin sönnunarverkefni og engin hornafræði (sin, cos, tan). */
+
+  var q1 = {
+    n: 1, tags: ['Línur'],
+    q: r`Gefnir eru punktarnir $A=(1,3)$ og $B=(-5,-3)$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Finndu fjarlægðina á milli punktanna $A$ og $B$. Skilaðu svari með einum aukastaf.`,
+        ans: r`$d=6\sqrt{2}\approx 8{,}5$`,
+        steps: [
+          s(r`Fjarlægðarformúlan (úr Pýþagórasi):`, r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`),
+          s(r`Mismunur $x$-gilda: $-5-1=-6$. Mismunur $y$-gilda: $-3-3=-6$. Mínusinn hverfur í öðru veldi.`, r`d=\sqrt{(-6)^2+(-6)^2}=\sqrt{36+36}=\sqrt{72}`),
+          s(r`Reiknum og námundum í einn aukastaf. (Líka má skrifa $\sqrt{72}=6\sqrt{2}$.)`, r`d\approx 8{,}5`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu hallatölu línu sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`$h=1$`,
+        steps: [
+          s(r`Hallatala er breyting í $y$ deilt með breytingu í $x$.`, r`h=\frac{y_2-y_1}{x_2-x_1}`),
+          s(r`Setjum punktana inn í sömu röð í teljara og nefnara.`, r`h=\frac{-3-3}{-5-1}=\frac{-6}{-6}=1`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Finndu jöfnu línunnar og skilaðu henni á skurðhallaformi, þ.e. $y=hx+k$.`,
+        ans: r`$y=x+2$`,
+        steps: [
+          s(r`Við þekkjum hallatöluna $h=1$ og megum nota annan hvorn punktinn. Notum $A=(1,3)$ í punkthallajöfnunni.`, r`y-y_1=h(x-x_1)`),
+          s(r`Setjum inn.`, r`y-3=x-1`),
+          s(r`Margföldum inn í svigann og leggjum 3 við báðum megin.`, r`y-3=x-1 \;\Rightarrow\; y=x+2`)
+        ],
+        tip: r`Prófaðu með hinum punktinum: $B$: $1\cdot(-5)+2=-3$ ✓.`
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`Teiknaðu línuna sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`Bein lína í gegnum $A(1,3)$, $B(-5,-3)$ og $y$-skurðinn $(0,2)$`,
+        steps: [
+          s(r`Beina línu þarf aðeins tvo punkta til að teikna og við höfum þá: $A$ og $B$.`, r`A(1,3),\quad B(-5,-3)`),
+          s(r`Til að sannreyna notum við jöfnuna $y=x+2$: $y$-skurður er $(0,2)$. Línan hækkar um 1 fyrir hverja einingu til hægri.`, r`y=x+2`)
+        ],
+        plot: {"type": "graph", "xmin": -7, "xmax": 3, "ymin": -5, "ymax": 5, "xstep": 1, "ystep": 1, "fns": [{"f": "1*x+2"}], "points": [{"x": 1, "y": 3, "label": "A(1, 3)", "dx": 8, "dy": 4}, {"x": -5, "y": -3, "label": "B(−5, −3)", "dx": 7, "dy": -8}, {"x": 0, "y": 2, "label": "(0, 2)", "dx": 8, "dy": -8}], "alt": "Línan y = x+2 í gegnum A og B"}
+      }
+    ]
+  };
+
+  var q2 = {
+    n: 2, tags: ['Línur'],
+    q: r`Gefin er línan $2x-2y-12=0$.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`Finndu hallatölu línunnar og skurðpunkta hennar við $y$-ás og $x$-ás.`,
+        ans: r`$h=1$; $y$-skurður $(0,-6)$; $x$-skurður $(6,\,0)$`,
+        steps: [
+          s(r`Leysum jöfnuna fyrir $y$ til að fá skurðhallaformið $y=hx+k$. Færum $2x$ og $-12$ yfir.`, r`-2y=-2x+12`),
+          s(r`Deilum **hverjum** lið með $-2$ (neikvæð tala, svo formerkin breytast).`, r`y=x-6`),
+          s(r`Hallatalan er stuðullinn fyrir framan $x$ og $y$-skurðurinn er fastinn.`, r`h=1,\qquad (0,-6)`),
+          s(r`Á $x$-ásnum er $y=0$.`, r`0=x-6 \;\Rightarrow\; x=6 \;\Rightarrow\; (6,0)`)
+        ],
+        tip: r`Með almennu jöfnunni $Ax+By+C=0$ er $h=-\dfrac{A}{B}=-\dfrac{2}{-2}=1$.`
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Finndu jöfnu línu sem er **hornrétt** á línuna og liggur í gegnum punktinn $(1,5)$.`,
+        ans: r`$y=-x+6$`,
+        steps: [
+          s(r`Margfeldi hallatalna hornréttra lína er $-1$. Fyrri línan hefur $h_1=1$.`, r`1\cdot h_2=-1 \;\Rightarrow\; h_2=-1`),
+          s(r`Notum punkthallajöfnuna með punktinn $(1,5)$.`, r`y-5=-(x-1)`),
+          s(r`Margföldum inn í svigann og færum fastann yfir.`, r`y-5=-x+1 \;\Rightarrow\; y=-x+6`)
+        ],
+        tip: r`Prófaðu: $-1\cdot1+6=5$ ✓.`
+      }
+    ]
+  };
+
+  var q3 = {
+    n: 3, tags: ['Mengi', 'Ójöfnur'],
+    q: r`Gefin eru mengin $A=\{x\in\mathbb{R}\mid -3<x<2\}$ og $B=\{x\in\mathbb{R}\mid x\le 1\}$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Teiknaðu mengin $A$ og $B$ á talnalínur.`,
+        ans: r`$A$: milli $-3$ (án) og $2$ (án). $B$: allt fyrir neðan $1$ (með $1$).`,
+        steps: [
+          s(r`$A$ eru tölurnar frá $-3$ upp í $2$. Opinn hringur við $-3$ og opinn hringur við $2$.`, r`A=]-3,2[`),
+          s(r`$B$ eru allar tölur minni eða jafnar $1$. Fylltur hringur við $1$ og línan nær til vinstri.`, r`B=]-\infty,1]`)
+        ],
+        plot: {"type": "numline", "min": -5, "max": 4, "rows": [{"label": "A", "segs": [{"a": -3, "ac": false, "b": 2, "bc": false}]}, {"label": "B", "segs": [{"a": null, "ac": false, "b": 1, "bc": true}]}], "alt": "Mengin A og B á talnalínu"}
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Skrifaðu upp $A\cap B$ með biltákni og teiknaðu á talnalínu.`,
+        ans: r`$]-3,1]$`,
+        steps: [
+          s(r`Sniðmengi er það sem er bæði í $A$ **og** $B$. Þá þarf $-3<x<2$ og $x\le 1$ í einu.`, r`-3<x\le 1`),
+          s(r`Við hvern enda gildir sá endinn sem er „strangari“. Endi er lokaður aðeins ef hann er lokaður í báðum mengjum.`, r`A\cap B=]-3,1]`)
+        ],
+        plot: {"type": "numline", "min": -5, "max": 4, "segs": [{"a": -3, "ac": false, "b": 1, "bc": true}], "alt": "-3<x≤1"}
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Skrifaðu upp $A\cup B$ með biltákni og teiknaðu á talnalínu.`,
+        ans: r`$]-\infty,2[$`,
+        steps: [
+          s(r`Sammengi er allt sem er í $A$ **eða** $B$ (eða báðum). Mengin skarast, svo þau mynda eitt samfellt bil.`, r`x<2`),
+          s(r`Endi er lokaður ef hann er lokaður í öðru hvoru mengjanna.`, r`A\cup B=]-\infty,2[`)
+        ],
+        plot: {"type": "numline", "min": -5, "max": 4, "segs": [{"a": null, "ac": false, "b": 2, "bc": false}], "alt": "x<2"}
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`Skrifaðu upp $A\setminus B$ með biltákni og teiknaðu á talnalínu.`,
+        ans: r`$]1,2[$`,
+        steps: [
+          s(r`$A\setminus B$ eru þau stök í $A$ sem eru **ekki** í $B$. Við tökum því það sem er í $A$ en ekki í $x\le 1$.`, r`1<x<2`),
+          s(r`Talan $1$ er ekki með í mismenginu, því hún er í $B$ (endinn er lokaður í $B$).`, r`A\setminus B=]1,2[`)
+        ],
+        plot: {"type": "numline", "min": -5, "max": 4, "segs": [{"a": 1, "ac": false, "b": 2, "bc": false}], "alt": "1<x<2"}
+      }
+    ]
+  };
+
+  var q4 = {
+    n: 4, tags: ['Algildi', 'Ójöfnur'],
+    q: r`Leystu algildisjöfnuna og algildisójöfnuna.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$|2x-8|=2$`,
+        ans: r`$x=5$ eða $x=3$`,
+        steps: [
+          s(r`Algildi er fjarlægð frá núlli. $|2x-8|=2$ þýðir að $2x-8$ er $2$ **eða** $-2$.`, r`2x-8=2 \quad\text{eða}\quad 2x-8=-2`),
+          s(r`Leysum báðar jöfnurnar.`, r`2x=10\Rightarrow x=5 \qquad 2x=6\Rightarrow x=3`),
+          s(r`Athugum: $|2\cdot5-8|=2$ ✓ og $|2\cdot3-8|=2$ ✓.`, r`x\in\{3,\,5\}`)
+        ],
+        tip: r`Algildisjafna $|f(x)|=c$ með $c>0$ gefur alltaf tvær jöfnur: $f(x)=c$ og $f(x)=-c$.`
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`$|x+3|>3$`,
+        ans: r`$x<-6$ eða $x>0$, þ.e. $]-\infty,-6[$ og $]0,\infty[$`,
+        steps: [
+          s(r`$|x+3|>3$ þýðir að $x+3$ er meira en $3$ eininga frá núlli, svo hún er stærri en $3$ **eða** minni en $-3$.`, r`x+3>3 \quad\text{eða}\quad x+3<-3`),
+          s(r`Leysum báðar ójöfnurnar.`, r`x>0 \quad\text{eða}\quad x<-6`)
+        ],
+        tip: r`Ójafna $|f|>c$ gefur tvö bil, sitt hvorum megin við miðjuna. Þau eru ekki skeytt saman í eitt bil.`,
+        plot: {"type": "numline", "min": -8, "max": 2, "segs": [{"a": null, "ac": false, "b": -6, "bc": false}, {"a": 0, "ac": false, "b": null, "bc": false}], "alt": "x < -6 eða x > 0"}
+      }
+    ]
+  };
+
+  var q5 = {
+    n: 5, tags: ['Ójöfnur'],
+    q: r`Leystu ójöfnurnar og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$-3(x-4)>2x+7$`,
+        ans: r`$x<1$, þ.e. $]-\infty,1[$`,
+        steps: [
+          s(r`Margföldum inn í svigann.`, r`-3x+12>2x+7`),
+          s(r`Drögum $2x$ frá báðum megin og $12$ frá báðum megin.`, r`-5x>-5`),
+          s(r`Deilum með $-5$. **Þegar deilt er með neikvæðri tölu snýst ójafnan við.**`, r`x<1`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`$5-5x\le 9$`,
+        ans: r`$x\ge -\tfrac{4}{5}$, þ.e. $[-\tfrac{4}{5},\infty[$`,
+        steps: [
+          s(r`Drögum $5$ frá báðum megin.`, r`-5x\le 4`),
+          s(r`Deilum með $-5$. **Þegar deilt er með neikvæðri tölu snýst ójafnan við.**`, r`x\ge -\tfrac{4}{5}`)
+        ],
+        tip: r`Prófaðu gildi, t.d. $x=\tfrac{1}{5}$: $5-5\cdot\tfrac{1}{5}=4$, sem passar við ójöfnuna.`
+      }
+    ]
+  };
+
+  var q6 = {
+    n: 6, tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnurnar.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2+10x+24=0$`,
+        ans: r`$x=-4$ eða $x=-6$`,
+        steps: [
+          s(r`Leitum að tveimur tölum með margfeldi $24$ og summu $10$. Þær eru $4$ og $6$.`, r`(x+4)(x+6)=0`),
+          s(r`Margfeldi er $0$ þegar annar þátturinn er $0$.`, r`x=-4 \quad\text{eða}\quad x=-6`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`$3x^2+8x+4=0$`,
+        ans: r`$x=-\tfrac{2}{3}$ eða $x=-2$`,
+        steps: [
+          s(r`Notum lausnarformúluna $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ með $a=3$, $b=8$, $c=4$.`, r`x=\frac{-8\pm\sqrt{8^2-4\cdot3\cdot4}}{2\cdot3}`),
+          s(r`Reiknum það sem er undir rótinni: $64-48=16$.`, r`x=\frac{-8\pm\sqrt{16}}{6}=\frac{-8\pm 4}{6}`),
+          s(r`Tvær lausnir, ein með plús og ein með mínus.`, r`x=\frac{-4}{6}=-\tfrac{2}{3} \quad\text{eða}\quad x=\frac{-12}{6}=-2`)
+        ],
+        tip: r`Aðgreinirinn $b^2-4ac=16>0$, svo jafnan hefur tvær lausnir.`
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`$3x^2-75=0$`,
+        ans: r`$x=5$ eða $x=-5$`,
+        steps: [
+          s(r`Leggjum $75$ við og deilum með $3$.`, r`3x^2=75 \;\Rightarrow\; x^2=25`),
+          s(r`Tökum ferningsrót. **Munum báðar lausnirnar**, jákvæða og neikvæða.`, r`x=\pm 5`)
+        ]
+      }
+    ]
+  };
+
+  var q7 = {
+    n: 7, pts: '6 stig', tags: ['Rótarjöfnur', 'Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $\sqrt{x+5}=x+3$ og athugaðu hvort lausnirnar passa í upphaflegu jöfnuna.`,
+    parts: [
+      {
+        ans: r`$x=-1$ (talan $x=-4$ er **ekki** lausn)`,
+        steps: [
+          s(r`Hækkum báðar hliðar í annað veldi til að losna við rótina. Gættu að $(x+3)^2=x^2+6x+9$.`, r`x+5=(x+3)^2=x^2+6x+9`),
+          s(r`Færum allt yfir á aðra hliðina.`, r`x^2+5x+4=0`),
+          s(r`Þáttum: tölur með margfeldi $4$ og summu $5$ eru $1$ og $4$.`, r`(x+1)(x+4)=0 \;\Rightarrow\; x=-4 \;\text{ eða }\; x=-1`),
+          s(r`**Prófun** er nauðsynleg því að hækkun í annað veldi getur búið til falskar lausnir. $x=-4$: vinstri hlið $\sqrt{1}=1$, hægri hlið $-4+3=-1$. Þær eru ekki jafnar.`, r`x=-4:\; 1\ne -1 \;\Rightarrow\; \text{ekki lausn}`),
+          s(r`$x=-1$: vinstri hlið $\sqrt{4}=2$, hægri hlið $-1+3=2$.`, r`x=-1:\; 2=2 \;\checkmark`)
+        ]
+      }
+    ]
+  };
+
+  var q8 = {
+    n: 8, pts: '6 stig', tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $x^4-5x^2-14=0$.`,
+    parts: [
+      {
+        ans: r`$x=\pm\sqrt{7}$`,
+        steps: [
+          s(r`Jafnan er „dulbúin“ annars stigs jafna í $x^2$. Köllum $u=x^2$, þá er $x^4=u^2$.`, r`u^2-5u-14=0`),
+          s(r`Þáttum: tölur með margfeldi $-14$ og summu $-5$ eru $-7$ og $2$.`, r`(u-7)(u+2)=0 \;\Rightarrow\; u=7 \;\text{ eða }\; u=-2`),
+          s(r`Förum aftur yfir í $x$ með því að setja $x^2=u$. Neikvætt $u$ gefur enga lausn því ferningur er aldrei neikvæður.`, r`x^2=7\Rightarrow x=\pm\sqrt{7} \qquad x^2=-2\Rightarrow \text{engin lausn}`)
+        ],
+        tip: r`Ef $u$ hefði orðið neikvætt væri engin rauntala sem uppfyllir $x^2=u$.`
+      }
+    ]
+  };
+
+  var q9 = {
+    n: 9, pts: '12 stig', tags: ['Fleygbogar'],
+    q: r`Teiknaðu fleygbogann $y=x^2-8x+7$ en finndu fyrst skurðpunkta við ása hnitakerfisins, jöfnu samhverfuáss og topppunkt fleygbogans.`,
+    parts: [
+      {
+        ans: r`$y$-skurður $(0,7)$; núllstöðvar $(1,0)$ og $(7,0)$; samhverfuás $x=4$; botnpunktur $(4,-9)$`,
+        steps: [
+          s(r`**Skurður við $y$-ás:** $x=0$. Fastinn í jöfnunni er $y$-gildið.`, r`y=7 \;\Rightarrow\; (0,7)`),
+          s(r`**Skurður við $x$-ás:** $y=0$.`, r`x^2-8x+7=0`),
+          s(r`Tölur með margfeldi $7$ og summu $-8$ eru $-1$ og $-7$.`, r`(x-1)(x-7)=0 \;\Rightarrow\; x=1 \;\text{ eða }\; x=7 \;\Rightarrow\; (1,0),\;(7,0)`),
+          s(r`**Samhverfuás:** $x=-\frac{b}{2a}$ með $a=1$, $b=-8$. (Líka má taka meðaltal núllstöðvanna: $\frac{1+7}{2}=4$.)`, r`x=-\frac{(-8)}{2\cdot1}=4`),
+          s(r`**Topppunktur:** setjum $x=4$ í jöfnuna. Hér er $a=1>0$, svo fleygboginn opnast upp og punkturinn er **lægsti** punktur ferilsins.`, r`y=4^2-8\cdot4+7=-9 \;\Rightarrow\; (4,-9)`),
+          s(r`Spegilmynd $(0,7)$ um ásinn $x=4$ er $(8,7)$. Nú höfum við nóg af punktum til að teikna.`, r`(0,7),\;(1,0),\;(4,-9),\;(7,0),\;(8,7)`)
+        ],
+        plot: {"type": "graph", "xmin": -2, "xmax": 10, "ymin": -11, "ymax": 9, "xstep": 1, "ystep": 2, "fns": [{"f": "1*x*x+-8*x+7"}], "points": [{"x": 1, "y": 0, "label": "(1, 0)", "dx": -6, "dy": -8, "anchor": "end"}, {"x": 7, "y": 0, "label": "(7, 0)", "dx": 7, "dy": -8}, {"x": 0, "y": 7, "label": "(0, 7)", "dx": -8, "dy": 4, "anchor": "end"}, {"x": 4, "y": -9, "label": "(4, −9)", "dx": 8, "dy": 14}], "alt": "Fleygboginn y = x²-8x+7", "vlines": [{"x": 4, "label": "x = 4"}]}
+      }
+    ]
+  };
+
+  var q10 = {
+    n: 10, pts: '5 stig', tags: ['Fleygbogar', 'Línur'],
+    q: r`Finndu skurðpunkta fleygbogans $y=x^2-x+1$ og línunnar $y=-x+5$.`,
+    parts: [
+      {
+        ans: r`$(-2,7)$ og $(2,3)$`,
+        steps: [
+          s(r`Í skurðpunkti hafa ferillinn og línan sama $y$-gildi. Setjum því jöfnurnar jafnar.`, r`x^2-x+1=-x+5`),
+          s(r`Færum allt yfir á vinstri hlið.`, r`x^2-4=0`),
+          s(r`Tölur með margfeldi $-4$ og summu $0$ eru $2$ og $-2$.`, r`(x+2)(x-2)=0 \;\Rightarrow\; x=-2 \;\text{ eða }\; x=2`),
+          s(r`Finnum $y$-gildin með því að setja inn í línuna $y=-x+5$.`, r`x=-2:\; y=7 \qquad x=2:\; y=3`)
+        ],
+        plot: {"type": "graph", "xmin": -4, "xmax": 4, "ymin": -2, "ymax": 9, "xstep": 1, "ystep": 1, "fns": [{"f": "x*x+-1*x+1"}, {"f": "-1*x+5"}], "points": [{"x": -2, "y": 7, "label": "(−2, 7)", "dx": -8, "dy": 16, "anchor": "end"}, {"x": 2, "y": 3, "label": "(2, 3)", "dx": -8, "dy": -8, "anchor": "end"}], "alt": "Fleygbogi og lína sem skerast í tveimur punktum"}
+      }
+    ]
+  };
+
+  var q11 = {
+    n: 11, tags: ['Fleygbogar'],
+    q: r`Fleygboginn $y=x^2+bx+c$ hefur núllstöðvarnar $x=1$ og $x=7$.`,
+    parts: [
+      {
+        l: 'a', pts: '4 stig', q: r`Finndu stuðlana $b$ og $c$.`,
+        ans: r`$b=-8$ og $c=7$`,
+        steps: [
+          s(r`Fleygbogi með núllstöðvar $1$ og $7$ og fremsta stuðul $1$ er margfeldi þáttanna $(x-1)$ og $(x-7)$.`, r`y=(x-1)(x-7)`),
+          s(r`Margföldum út.`, r`y=x^2-8x+7`),
+          s(r`Lesum stuðlana beint af jöfnunni.`, r`b=-8,\qquad c=7`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu topppunkt (lágmarkspunkt) fleygbogans.`,
+        ans: r`$(4,-9)$`,
+        steps: [
+          s(r`Samhverfuásinn er miðja núllstöðvanna: $\frac{1+7}{2}=4$. (Líka $x=-\frac{b}{2a}=\frac{8}{2}=4$.)`, r`x=4`),
+          s(r`Setjum $x=4$ í jöfnuna. Fleygboginn opnast upp ($a=1>0$) svo þetta er lægsti punkturinn.`, r`y=4^2-8\cdot4+7=-9 \;\Rightarrow\; (4,-9)`)
+        ]
+      }
+    ]
+  };
+
+  var q12 = {
+    n: 12, tags: ['Margliður'],
+    q: r`Gefin er margliðan $P(x)=x^3-8x^2+19x-12$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Sýndu með leifareglunni að $(x-1)$ sé þáttur í $P(x)$.`,
+        ans: r`$P(1)=0$, svo afgangurinn er $0$ og $(x-1)$ er þáttur`,
+        steps: [
+          s(r`**Leifareglan**: afgangurinn þegar $P(x)$ er deilt með $(x-k)$ er $P(k)$. Hér er $k=1$.`, r`P(1)=1^3-8\cdot1^2+19\cdot1-12`),
+          s(r`Reiknum.`, r`P(1)=1-8+19-12=0`),
+          s(r`Afgangur $0$ þýðir að deilingin gengur upp, svo $(x-1)$ er þáttur.`, r`(x-1)\mid P(x)`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`Deildu $(x-1)$ upp í $P(x)$ og þáttaðu $P(x)$ í þrjá fyrsta stigs þætti.`,
+        ans: r`$P(x)=(x-1)(x-3)(x-4)$`,
+        steps: [
+          s(r`Stuðladeiling með $k=1$. Skrifum stuðlana $1,\,-8,\,19,\,-12$ í röð.`, r`\begin{array}{r|rrrr} 1 & 1 & -8 & 19 & -12\\ & & 1 & -7 & 12\\ \hline & 1 & -7 & 12 & 0\end{array}`),
+          s(r`Neðsta línan eru stuðlar útkomunnar og síðasta talan $0$ er afgangurinn. Útkoman er annars stigs margliða.`, r`P(x)=(x-1)(x^2-7x+12)`),
+          s(r`Þáttum $x^2-7x+12$: tölur með margfeldi $12$ og summu $-7$ eru $-3$ og $-4$.`, r`x^2-7x+12=(x-3)(x-4)`),
+          s(r`Setjum saman.`, r`P(x)=(x-1)(x-3)(x-4)`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Leystu jöfnuna $P(x)=0$.`,
+        ans: r`$x=1$, $x=3$ eða $x=4$`,
+        steps: [
+          s(r`Notum þáttunina úr lið b. Margfeldi er $0$ þegar einhver þáttur er $0$.`, r`(x-1)(x-3)(x-4)=0`),
+          s(r`Lausnirnar eru núllstöðvar hvers þáttar.`, r`x=1,\quad x=3,\quad x=4`)
+        ]
+      }
+    ]
+  };
+
+  var q13 = {
+    n: 13, tags: ['Ójöfnur', 'Formerkjagreining'],
+    q: r`Leystu ójöfnurnar með formerkjagreiningu og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2-8x+15<0$`,
+        ans: r`$3<x<5$, þ.e. $]3,5[$`,
+        steps: [
+          s(r`Þáttum: tölur með margfeldi $15$ og summu $-8$ eru $-3$ og $-5$.`, r`(x-3)(x-5)<0`),
+          s(r`Núllstöðvarnar $x=3$ og $x=5$ skipta talnalínunni í þrjú bil. Fremsti stuðullinn er jákvæður, svo formerkin eru $+,\,-,\,+$ frá vinstri til hægri.`, r`+\;|\;-\;|\;+`),
+          s(r`Við viljum bilið þar sem margfeldið er **neikvætt**. Endar eru opnir því ójafnan er $<$ eða $>$.`, r`]3,5[`)
+        ],
+        plot: {"type": "sign", "roots": ["3", "5"], "signs": ["+", "−", "+"], "sol": [false, true, false], "inc": [false, false], "alt": "Formerkjalína"}
+      },
+      {
+        l: 'b', pts: '5 stig', q: r`$x^3-x^2-20x\le 0$`,
+        ans: r`$x\le -4$ eða $0\le x\le 5$, þ.e. $]-\infty,-4]$ og $[0,5]$`,
+        steps: [
+          s(r`Þáttum fyrst út sameiginlegan þátt $x$.`, r`x(x^2-x-20)\le 0`),
+          s(r`Þáttum svo annars stigs þáttinn: margfeldi $-20$, summa $-1$ gefur $-5$ og $4$.`, r`x(x-5)(x+4)\le 0`),
+          s(r`Núllstöðvar eru $-4,\,0$ og $5$. Margliðan er $x^3+\dots$, svo hún er **jákvæð lengst til hægri** og formerkin víxlast í hverri núllstöð.`, r`-\;|\;+\;|\;-\;|\;+`),
+          s(r`Við viljum bilin þar sem margliðan er **neikvæð** eða núll. Endar eru lokaðir vegna $\le$/$\ge$.`, r`]-\infty,-4]\;\cup\;[0,5]`)
+        ],
+        plot: {"type": "sign", "roots": ["−4", "0", "5"], "signs": ["−", "+", "−", "+"], "sol": [true, false, true, false], "inc": [true, true, true], "alt": "Formerkjalína"}
+      }
+    ]
+  };
+
+  var q14 = {
+    n: 14, tags: ['Fleygbogar', 'Verkefnadæmi'],
+    q: r`Flugeldi er skotið upp í loft. Hæð flugeldsins yfir jörðu (í metrum) eftir $t$ sekúndur er gefin með fallinu $h(t)=-5t^2+10t+40$.`,
+    parts: [
+      {
+        l: 'a', pts: '1 stig', q: r`Í hvaða hæð er flugeldurinn þegar honum er skotið (þegar $t=0$)?`,
+        ans: r`$40$ m`,
+        steps: [
+          s(r`Setjum $t=0$.`, r`h(0)=-5\cdot0^2+10\cdot0+40=40`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Hversu hátt fer flugeldurinn og eftir hversu langan tíma nær hann hæstu stöðu?`,
+        ans: r`Eftir 1 sekúndu, í $45$ m hæð`,
+        steps: [
+          s(r`Hæsti punktur fleygbogans er topppunkturinn. Tíminn er $t=-\frac{b}{2a}$ með $a=-5$, $b=10$.`, r`t=-\frac{10}{2\cdot(-5)}=1`),
+          s(r`Setjum $t=1$ í fallið til að finna hæðina.`, r`h(1)=-5\cdot1^2+10\cdot1+40=-5+10+40=45`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Hvenær lendir flugeldurinn á jörðinni?`,
+        ans: r`Eftir 4 sekúndur`,
+        steps: [
+          s(r`Flugeldurinn er á jörðinni þegar hæðin er $0$.`, r`-5t^2+10t+40=0`),
+          s(r`Deilum með $-5$.`, r`t^2-2t-8=0`),
+          s(r`Tölur með margfeldi $-8$ og summu $-2$ eru $-4$ og $2$.`, r`(t-4)(t+2)=0 \;\Rightarrow\; t=4 \;\text{ eða }\; t=-2`),
+          s(r`Tíminn getur ekki verið neikvæður, svo við höfnum $t=-2$.`, r`t=4`)
+        ]
+      }
+    ]
+  };
+
+  EXAMS.push({
+    id: 'aefing-4',
+    title: 'Æfingapróf 4',
+    group: 'annad',
+    school: 'Æfingapróf í stíl lokaprófa FG',
+    kind: 'Æfingapróf',
+    teacher: '',
+    rules: 'Prófið er 100 stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir og formúlublað FG. Gangi þér vel!',
+    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf 4', 'STÆR2fj05'],
+    note: 'Þetta er æfingapróf 4 af 5, samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
+    questions: [q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14]
+  });
+})();
+
+</script>
+<script>
+(function () {
+  /* Æfingapróf 5 í stíl lokaprófanna STÆR2fj05 í FG. Búið til með forskrift (tölur og svör reiknuð), ekki raunverulegt lokapróf.
+     Engin sönnunarverkefni og engin hornafræði (sin, cos, tan). */
+
+  var q1 = {
+    n: 1, tags: ['Línur'],
+    q: r`Gefnir eru punktarnir $A=(-3,-2)$ og $B=(0,-11)$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Finndu fjarlægðina á milli punktanna $A$ og $B$. Skilaðu svari með einum aukastaf.`,
+        ans: r`$d=3\sqrt{10}\approx 9{,}5$`,
+        steps: [
+          s(r`Fjarlægðarformúlan (úr Pýþagórasi):`, r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`),
+          s(r`Mismunur $x$-gilda: $0-(-3)=3$. Mismunur $y$-gilda: $-11-(-2)=-9$. Mínusinn hverfur í öðru veldi.`, r`d=\sqrt{3^2+(-9)^2}=\sqrt{9+81}=\sqrt{90}`),
+          s(r`Reiknum og námundum í einn aukastaf. (Líka má skrifa $\sqrt{90}=3\sqrt{10}$.)`, r`d\approx 9{,}5`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu hallatölu línu sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`$h=-3$`,
+        steps: [
+          s(r`Hallatala er breyting í $y$ deilt með breytingu í $x$.`, r`h=\frac{y_2-y_1}{x_2-x_1}`),
+          s(r`Setjum punktana inn í sömu röð í teljara og nefnara.`, r`h=\frac{-11-(-2)}{0-(-3)}=\frac{-9}{3}=-3`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Finndu jöfnu línunnar og skilaðu henni á skurðhallaformi, þ.e. $y=hx+k$.`,
+        ans: r`$y=-3x-11$`,
+        steps: [
+          s(r`Við þekkjum hallatöluna $h=-3$ og megum nota annan hvorn punktinn. Notum $A=(-3,-2)$ í punkthallajöfnunni.`, r`y-y_1=h(x-x_1)`),
+          s(r`Setjum inn. Gættu að $x-(-3)=x+3$.`, r`y+2=-3(x+3)`),
+          s(r`Margföldum inn í svigann og leggjum 2 við báðum megin.`, r`y+2=-3x-9 \;\Rightarrow\; y=-3x-11`)
+        ],
+        tip: r`Prófaðu með hinum punktinum: $B$: $-3\cdot0-11=-11$ ✓.`
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`Teiknaðu línuna sem liggur í gegnum punktana $A$ og $B$.`,
+        ans: r`Bein lína í gegnum $A(-3,-2)$, $B(0,-11)$ og $y$-skurðinn $(0,-11)$`,
+        steps: [
+          s(r`Beina línu þarf aðeins tvo punkta til að teikna og við höfum þá: $A$ og $B$.`, r`A(-3,-2),\quad B(0,-11)`),
+          s(r`Til að sannreyna notum við jöfnuna $y=-3x-11$: $y$-skurður er $(0,-11)$. Línan lækkar um 3 fyrir hverja einingu til hægri.`, r`y=-3x-11`)
+        ],
+        plot: {"type": "graph", "xmin": -5, "xmax": 2, "ymin": -13, "ymax": 0, "xstep": 1, "ystep": 1, "fns": [{"f": "-3*x+-11"}], "points": [{"x": -3, "y": -2, "label": "A(−3, −2)", "dx": 8, "dy": 4}, {"x": 0, "y": -11, "label": "B(0, −11)", "dx": 7, "dy": -8}, {"x": 0, "y": -11, "label": "(0, −11)", "dx": 8, "dy": -8}], "alt": "Línan y = -3x-11 í gegnum A og B"}
+      }
+    ]
+  };
+
+  var q2 = {
+    n: 2, tags: ['Línur'],
+    q: r`Gefin er línan $2x-2y-2=0$.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`Finndu hallatölu línunnar og skurðpunkta hennar við $y$-ás og $x$-ás.`,
+        ans: r`$h=1$; $y$-skurður $(0,-1)$; $x$-skurður $(1,\,0)$`,
+        steps: [
+          s(r`Leysum jöfnuna fyrir $y$ til að fá skurðhallaformið $y=hx+k$. Færum $2x$ og $-2$ yfir.`, r`-2y=-2x+2`),
+          s(r`Deilum **hverjum** lið með $-2$ (neikvæð tala, svo formerkin breytast).`, r`y=x-1`),
+          s(r`Hallatalan er stuðullinn fyrir framan $x$ og $y$-skurðurinn er fastinn.`, r`h=1,\qquad (0,-1)`),
+          s(r`Á $x$-ásnum er $y=0$.`, r`0=x-1 \;\Rightarrow\; x=1 \;\Rightarrow\; (1,0)`)
+        ],
+        tip: r`Með almennu jöfnunni $Ax+By+C=0$ er $h=-\dfrac{A}{B}=-\dfrac{2}{-2}=1$.`
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Finndu jöfnu línu sem er **samsíða** línunni og liggur í gegnum punktinn $(-4,-3)$.`,
+        ans: r`$y=x+1$`,
+        steps: [
+          s(r`Samsíða línur hafa sömu hallatölu, svo $h_2=h_1=1$.`, r`h_2=1`),
+          s(r`Notum punkthallajöfnuna með punktinn $(-4,-3)$.`, r`y+3=x+4`),
+          s(r`Margföldum inn í svigann og færum fastann yfir.`, r`y+3=x+4 \;\Rightarrow\; y=x+1`)
+        ],
+        tip: r`Prófaðu: $1\cdot(-4)+1=-3$ ✓.`
+      }
+    ]
+  };
+
+  var q3 = {
+    n: 3, tags: ['Mengi'],
+    q: r`Gefin eru mengin $A=\{-3,-2,-1,6,8,10\}$, $B=\{-2,-1,4,8,10\}$ og $C=\{0,1,4,5,8,10\}$ í grunnmenginu $G=\{-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10\}$. Ritaðu mengin:`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`$B\setminus A$`,
+        ans: r`$\{4\}$`,
+        steps: [
+          s(r`$B\setminus A$ eru þau stök í $B$ sem eru **ekki** í $A$.`, r`B=\{-2,-1,4,8,10\},\quad A=\{-3,-2,-1,6,8,10\}`),
+          s(r`Strikum út þau stök í $B$ sem eru líka í $A$.`, r`B\setminus A=\{4\}`)
+        ]
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`$A\cup(B\cap C)$`,
+        ans: r`$\{-3,-2,-1,4,6,8,10\}$`,
+        steps: [
+          s(r`Reiknum sviganum fyrst: sniðmengi $B$ og $C$ er það sem er í báðum.`, r`B\cap C=\{4,8,10\}`),
+          s(r`Sammengi $A$ og þess er allt sem er í öðru hvoru.`, r`A\cup(B\cap C)=\{-3,-2,-1,4,6,8,10\}`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`$(A\cup C)'$`,
+        ans: r`$\{2,3,7,9\}$`,
+        steps: [
+          s(r`Fyrst sammengið, síðan fyllimengið miðað við grunnmengið $G$.`, r`A\cup C=\{-3,-2,-1,0,1,4,5,6,8,10\}`),
+          s(r`Fyllimengið eru öll stök í $G$ sem eru **ekki** í $A\cup C$.`, r`(A\cup C)'=\{2,3,7,9\}`)
+        ]
+      },
+      {
+        l: 'd', pts: '2 stig', q: r`$\{x\in G\mid |x|<3\}$`,
+        ans: r`$\{-2,-1,0,1,2\}$`,
+        steps: [
+          s(r`$|x|<3$ þýðir að $x$ er í minna en $3$ eininga fjarlægð frá núlli, þ.e. $-3<x<3$. Við tökum aðeins stök úr $G$.`, r`-3<x<3`),
+          s(r`Heilu tölurnar í $G$ sem uppfylla þetta:`, r`\{x\in G\mid |x|<3\}=\{-2,-1,0,1,2\}`)
+        ]
+      },
+      {
+        l: 'e', pts: '2 stig', q: r`$(B\cup C)\setminus A$`,
+        ans: r`$\{0,1,4,5\}$`,
+        steps: [
+          s(r`Fyrst sammengi $B$ og $C$.`, r`B\cup C=\{-2,-1,0,1,4,5,8,10\}`),
+          s(r`Tökum burt þau stök sem eru í $A$.`, r`(B\cup C)\setminus A=\{0,1,4,5\}`)
+        ]
+      }
+    ]
+  };
+
+  var q4 = {
+    n: 4, pts: '4 stig', tags: ['Algildi'],
+    q: r`Leystu jöfnuna $|4x-6|=14$.`,
+    parts: [
+      {
+        ans: r`$x=5$ eða $x=-2$`,
+        steps: [
+          s(r`Algildi er fjarlægð frá núlli. $|4x-6|=14$ þýðir að $4x-6$ er $14$ **eða** $-14$.`, r`4x-6=14 \quad\text{eða}\quad 4x-6=-14`),
+          s(r`Leysum báðar jöfnurnar.`, r`4x=20\Rightarrow x=5 \qquad 4x=-8\Rightarrow x=-2`),
+          s(r`Athugum: $|4\cdot5-6|=14$ ✓ og $|4\cdot(-2)-6|=14$ ✓.`, r`x\in\{-2,\,5\}`)
+        ],
+        tip: r`Algildisjafna $|f(x)|=c$ með $c>0$ gefur alltaf tvær jöfnur: $f(x)=c$ og $f(x)=-c$.`
+      }
+    ]
+  };
+
+  var q5 = {
+    n: 5, tags: ['Ójöfnur'],
+    q: r`Leystu ójöfnurnar og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$3(x-4)<-4x-5$`,
+        ans: r`$x<1$, þ.e. $]-\infty,1[$`,
+        steps: [
+          s(r`Margföldum inn í svigann.`, r`3x-12<-4x-5`),
+          s(r`Drögum $-4x$ frá báðum megin og leggjum $12$ við báðum megin.`, r`7x<7`),
+          s(r`Deilum með $7$ (jákvæð tala, svo merkið snýst ekki).`, r`x<1`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`$7-3x<0$`,
+        ans: r`$x>\tfrac{7}{3}$, þ.e. $]\tfrac{7}{3},\infty[$`,
+        steps: [
+          s(r`Drögum $7$ frá báðum megin.`, r`-3x<-7`),
+          s(r`Deilum með $-3$. **Þegar deilt er með neikvæðri tölu snýst ójafnan við.**`, r`x>\tfrac{7}{3}`)
+        ],
+        tip: r`Prófaðu gildi, t.d. $x=\tfrac{10}{3}$: $7-3\cdot\tfrac{10}{3}=-3$, sem passar við ójöfnuna.`
+      }
+    ]
+  };
+
+  var q6 = {
+    n: 6, tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnurnar.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2-3x-4=0$`,
+        ans: r`$x=4$ eða $x=-1$`,
+        steps: [
+          s(r`Leitum að tveimur tölum með margfeldi $-4$ og summu $-3$. Þær eru $1$ og $-4$.`, r`(x+1)(x-4)=0`),
+          s(r`Margfeldi er $0$ þegar annar þátturinn er $0$.`, r`x=-1 \quad\text{eða}\quad x=4`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`$2x^2+9x+4=0$`,
+        ans: r`$x=-\tfrac{1}{2}$ eða $x=-4$`,
+        steps: [
+          s(r`Notum lausnarformúluna $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ með $a=2$, $b=9$, $c=4$.`, r`x=\frac{-9\pm\sqrt{9^2-4\cdot2\cdot4}}{2\cdot2}`),
+          s(r`Reiknum það sem er undir rótinni: $81-32=49$.`, r`x=\frac{-9\pm\sqrt{49}}{4}=\frac{-9\pm 7}{4}`),
+          s(r`Tvær lausnir, ein með plús og ein með mínus.`, r`x=\frac{-2}{4}=-\tfrac{1}{2} \quad\text{eða}\quad x=\frac{-16}{4}=-4`)
+        ],
+        tip: r`Aðgreinirinn $b^2-4ac=49>0$, svo jafnan hefur tvær lausnir.`
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`$6x^2-150=0$`,
+        ans: r`$x=5$ eða $x=-5$`,
+        steps: [
+          s(r`Leggjum $150$ við og deilum með $6$.`, r`6x^2=150 \;\Rightarrow\; x^2=25`),
+          s(r`Tökum ferningsrót. **Munum báðar lausnirnar**, jákvæða og neikvæða.`, r`x=\pm 5`)
+        ]
+      }
+    ]
+  };
+
+  var q7 = {
+    n: 7, pts: '6 stig', tags: ['Rótarjöfnur', 'Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $\sqrt{x+11}=x+5$ og athugaðu hvort lausnirnar passa í upphaflegu jöfnuna.`,
+    parts: [
+      {
+        ans: r`$x=-2$ (talan $x=-7$ er **ekki** lausn)`,
+        steps: [
+          s(r`Hækkum báðar hliðar í annað veldi til að losna við rótina. Gættu að $(x+5)^2=x^2+10x+25$.`, r`x+11=(x+5)^2=x^2+10x+25`),
+          s(r`Færum allt yfir á aðra hliðina.`, r`x^2+9x+14=0`),
+          s(r`Þáttum: tölur með margfeldi $14$ og summu $9$ eru $2$ og $7$.`, r`(x+2)(x+7)=0 \;\Rightarrow\; x=-7 \;\text{ eða }\; x=-2`),
+          s(r`**Prófun** er nauðsynleg því að hækkun í annað veldi getur búið til falskar lausnir. $x=-7$: vinstri hlið $\sqrt{4}=2$, hægri hlið $-7+5=-2$. Þær eru ekki jafnar.`, r`x=-7:\; 2\ne -2 \;\Rightarrow\; \text{ekki lausn}`),
+          s(r`$x=-2$: vinstri hlið $\sqrt{9}=3$, hægri hlið $-2+5=3$.`, r`x=-2:\; 3=3 \;\checkmark`)
+        ]
+      }
+    ]
+  };
+
+  var q8 = {
+    n: 8, pts: '6 stig', tags: ['Annars stigs jöfnur'],
+    q: r`Leystu jöfnuna $x^4-41x^2+400=0$.`,
+    parts: [
+      {
+        ans: r`$x=\pm4$ eða $x=\pm5$`,
+        steps: [
+          s(r`Jafnan er „dulbúin“ annars stigs jafna í $x^2$. Köllum $u=x^2$, þá er $x^4=u^2$.`, r`u^2-41u+400=0`),
+          s(r`Þáttum: tölur með margfeldi $400$ og summu $-41$ eru $-16$ og $-25$.`, r`(u-16)(u-25)=0 \;\Rightarrow\; u=16 \;\text{ eða }\; u=25`),
+          s(r`Förum aftur yfir í $x$ með því að setja $x^2=u$ og taka rót (báðar lausnir).`, r`x^2=16 \Rightarrow x=\pm4 \qquad x^2=25\Rightarrow x=\pm5`)
+        ],
+        tip: r`Fjórar lausnir: $-5,\,-4,\,4,\,5$.`
+      }
+    ]
+  };
+
+  var q9 = {
+    n: 9, pts: '12 stig', tags: ['Fleygbogar'],
+    q: r`Teiknaðu fleygbogann $y=-x^2-4x-3$ en finndu fyrst skurðpunkta við ása hnitakerfisins, jöfnu samhverfuáss og topppunkt fleygbogans.`,
+    parts: [
+      {
+        ans: r`$y$-skurður $(0,-3)$; núllstöðvar $(-3,0)$ og $(-1,0)$; samhverfuás $x=-2$; topppunktur $(-2,1)$`,
+        steps: [
+          s(r`**Skurður við $y$-ás:** $x=0$. Fastinn í jöfnunni er $y$-gildið.`, r`y=-3 \;\Rightarrow\; (0,-3)`),
+          s(r`**Skurður við $x$-ás:** $y=0$. Margföldum jöfnuna með $-1$ til að fá jákvæðan fremsta lið.`, r`-x^2-4x-3=0 \;\Rightarrow\; x^2+4x+3=0`),
+          s(r`Tölur með margfeldi $3$ og summu $4$ eru $3$ og $1$.`, r`(x+3)(x+1)=0 \;\Rightarrow\; x=-3 \;\text{ eða }\; x=-1 \;\Rightarrow\; (-3,0),\;(-1,0)`),
+          s(r`**Samhverfuás:** $x=-\frac{b}{2a}$ með $a=-1$, $b=-4$. (Líka má taka meðaltal núllstöðvanna: $\frac{-3-1}{2}=-2$.)`, r`x=-\frac{(-4)}{2\cdot(-1)}=-2`),
+          s(r`**Topppunktur:** setjum $x=-2$ í jöfnuna. Hér er $a=-1<0$, svo fleygboginn opnast niður og punkturinn er **hæsti** punktur ferilsins.`, r`y=-(-2)^2-4\cdot(-2)-3=1 \;\Rightarrow\; (-2,1)`),
+          s(r`Spegilmynd $(0,-3)$ um ásinn $x=-2$ er $(-4,-3)$. Nú höfum við nóg af punktum til að teikna.`, r`(-4,-3),\;(-3,0),\;(-2,1),\;(-1,0),\;(0,-3)`)
+        ],
+        plot: {"type": "graph", "xmin": -6, "xmax": 2, "ymin": -5, "ymax": 3, "xstep": 1, "ystep": 1, "fns": [{"f": "-1*x*x+-4*x+-3"}], "points": [{"x": -3, "y": 0, "label": "(−3, 0)", "dx": -6, "dy": -8, "anchor": "end"}, {"x": -1, "y": 0, "label": "(−1, 0)", "dx": 7, "dy": -8}, {"x": 0, "y": -3, "label": "(0, −3)", "dx": 8, "dy": 4}, {"x": -2, "y": 1, "label": "(−2, 1)", "dx": 8, "dy": -4}], "alt": "Fleygboginn y = -x²-4x-3", "vlines": [{"x": -2, "label": "x = −2"}]}
+      }
+    ]
+  };
+
+  var q10 = {
+    n: 10, pts: '5 stig', tags: ['Fleygbogar', 'Línur'],
+    q: r`Finndu skurðpunkta fleygbogans $y=x^2+5$ og línunnar $y=-2x+8$.`,
+    parts: [
+      {
+        ans: r`$(-3,14)$ og $(1,6)$`,
+        steps: [
+          s(r`Í skurðpunkti hafa ferillinn og línan sama $y$-gildi. Setjum því jöfnurnar jafnar.`, r`x^2+5=-2x+8`),
+          s(r`Færum allt yfir á vinstri hlið.`, r`x^2+2x-3=0`),
+          s(r`Tölur með margfeldi $-3$ og summu $2$ eru $3$ og $-1$.`, r`(x+3)(x-1)=0 \;\Rightarrow\; x=-3 \;\text{ eða }\; x=1`),
+          s(r`Finnum $y$-gildin með því að setja inn í línuna $y=-2x+8$.`, r`x=-3:\; y=14 \qquad x=1:\; y=6`)
+        ],
+        plot: {"type": "graph", "xmin": -5, "xmax": 3, "ymin": 3, "ymax": 16, "xstep": 1, "ystep": 1, "fns": [{"f": "x*x+0*x+5"}, {"f": "-2*x+8"}], "points": [{"x": -3, "y": 14, "label": "(−3, 14)", "dx": -8, "dy": 16, "anchor": "end"}, {"x": 1, "y": 6, "label": "(1, 6)", "dx": -8, "dy": -8, "anchor": "end"}], "alt": "Fleygbogi og lína sem skerast í tveimur punktum"}
+      }
+    ]
+  };
+
+  var q11 = {
+    n: 11, tags: ['Fleygbogar'],
+    q: r`Fleygboginn $y=x^2+bx+c$ hefur botnpunktinn $(-4,-9)$.`,
+    parts: [
+      {
+        l: 'a', pts: '4 stig', q: r`Finndu stuðlana $b$ og $c$.`,
+        ans: r`$b=8$ og $c=7$`,
+        steps: [
+          s(r`Samhverfuásinn gengur í gegnum botnpunktinn, svo $x=-4$. Notum $x=-\frac{b}{2a}$ með $a=1$.`, r`-4=-\frac{b}{2} \;\Rightarrow\; b=8`),
+          s(r`Punkturinn $(-4,-9)$ er á ferlinum. Setjum $x=-4$, $y=-9$ og $b=8$ í jöfnuna.`, r`-9=(-4)^2+8\cdot(-4)+c`),
+          s(r`Leysum fyrir $c$.`, r`-9=-16+c \;\Rightarrow\; c=7`)
+        ],
+        tip: r`Fleygboginn er $y=x^2+8x+7$.`
+      },
+      {
+        l: 'b', pts: '2 stig', q: r`Finndu núllstöðvar fleygbogans.`,
+        ans: r`$x=-7$ og $x=-1$`,
+        steps: [
+          s(r`Núllstöðvar eru þar sem $y=0$. Setjum $y=0$ og þáttum.`, r`x^2+8x+7=0`),
+          s(r`Tölur með margfeldi $7$ og summu $8$ eru $7$ og $1$.`, r`(x+7)(x+1)=0 \;\Rightarrow\; x=-7 \;\text{ eða }\; x=-1`)
+        ]
+      }
+    ]
+  };
+
+  var q12 = {
+    n: 12, tags: ['Margliður'],
+    q: r`Gefin er margliðan $P(x)=x^3+2x^2-5x-6$.`,
+    parts: [
+      {
+        l: 'a', pts: '2 stig', q: r`Sýndu með leifareglunni að $(x-2)$ sé þáttur í $P(x)$.`,
+        ans: r`$P(2)=0$, svo afgangurinn er $0$ og $(x-2)$ er þáttur`,
+        steps: [
+          s(r`**Leifareglan**: afgangurinn þegar $P(x)$ er deilt með $(x-k)$ er $P(k)$. Hér er $k=2$.`, r`P(2)=2^3+2\cdot2^2-5\cdot2-6`),
+          s(r`Reiknum.`, r`P(2)=8+8-10-6=0`),
+          s(r`Afgangur $0$ þýðir að deilingin gengur upp, svo $(x-2)$ er þáttur.`, r`(x-2)\mid P(x)`)
+        ]
+      },
+      {
+        l: 'b', pts: '4 stig', q: r`Deildu $(x-2)$ upp í $P(x)$ og þáttaðu $P(x)$ í þrjá fyrsta stigs þætti.`,
+        ans: r`$P(x)=(x+3)(x+1)(x-2)$`,
+        steps: [
+          s(r`Stuðladeiling með $k=2$. Skrifum stuðlana $1,\,2,\,-5,\,-6$ í röð.`, r`\begin{array}{r|rrrr} 2 & 1 & 2 & -5 & -6\\ & & 2 & 8 & 6\\ \hline & 1 & 4 & 3 & 0\end{array}`),
+          s(r`Neðsta línan eru stuðlar útkomunnar og síðasta talan $0$ er afgangurinn. Útkoman er annars stigs margliða.`, r`P(x)=(x-2)(x^2+4x+3)`),
+          s(r`Þáttum $x^2+4x+3$: tölur með margfeldi $3$ og summu $4$ eru $3$ og $1$.`, r`x^2+4x+3=(x+3)(x+1)`),
+          s(r`Setjum saman.`, r`P(x)=(x+3)(x+1)(x-2)`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Leystu jöfnuna $P(x)=0$.`,
+        ans: r`$x=-3$, $x=-1$ eða $x=2$`,
+        steps: [
+          s(r`Notum þáttunina úr lið b. Margfeldi er $0$ þegar einhver þáttur er $0$.`, r`(x+3)(x+1)(x-2)=0`),
+          s(r`Lausnirnar eru núllstöðvar hvers þáttar.`, r`x=-3,\quad x=-1,\quad x=2`)
+        ]
+      }
+    ]
+  };
+
+  var q13 = {
+    n: 13, tags: ['Ójöfnur', 'Formerkjagreining'],
+    q: r`Leystu ójöfnurnar með formerkjagreiningu og skilaðu svari með bilatákni.`,
+    parts: [
+      {
+        l: 'a', pts: '3 stig', q: r`$x^2+x-6<0$`,
+        ans: r`$-3<x<2$, þ.e. $]-3,2[$`,
+        steps: [
+          s(r`Þáttum: tölur með margfeldi $-6$ og summu $1$ eru $3$ og $-2$.`, r`(x+3)(x-2)<0`),
+          s(r`Núllstöðvarnar $x=-3$ og $x=2$ skipta talnalínunni í þrjú bil. Fremsti stuðullinn er jákvæður, svo formerkin eru $+,\,-,\,+$ frá vinstri til hægri.`, r`+\;|\;-\;|\;+`),
+          s(r`Við viljum bilið þar sem margfeldið er **neikvætt**. Endar eru opnir því ójafnan er $<$ eða $>$.`, r`]-3,2[`)
+        ],
+        tip: r`Prófun: $x=0$ gefur $-6$, sem er neikvæð tala, svo formerkið í bilinu sem inniheldur $0$ er mínus.`,
+        plot: {"type": "sign", "roots": ["−3", "2"], "signs": ["+", "−", "+"], "sol": [false, true, false], "inc": [false, false], "alt": "Formerkjalína"}
+      },
+      {
+        l: 'b', pts: '5 stig', q: r`$x^3-x^2-2x\le 0$`,
+        ans: r`$x\le -1$ eða $0\le x\le 2$, þ.e. $]-\infty,-1]$ og $[0,2]$`,
+        steps: [
+          s(r`Þáttum fyrst út sameiginlegan þátt $x$.`, r`x(x^2-x-2)\le 0`),
+          s(r`Þáttum svo annars stigs þáttinn: margfeldi $-2$, summa $-1$ gefur $-2$ og $1$.`, r`x(x-2)(x+1)\le 0`),
+          s(r`Núllstöðvar eru $-1,\,0$ og $2$. Margliðan er $x^3+\dots$, svo hún er **jákvæð lengst til hægri** og formerkin víxlast í hverri núllstöð.`, r`-\;|\;+\;|\;-\;|\;+`),
+          s(r`Við viljum bilin þar sem margliðan er **neikvæð** eða núll. Endar eru lokaðir vegna $\le$/$\ge$.`, r`]-\infty,-1]\;\cup\;[0,2]`)
+        ],
+        plot: {"type": "sign", "roots": ["−1", "0", "2"], "signs": ["−", "+", "−", "+"], "sol": [true, false, true, false], "inc": [true, true, true], "alt": "Formerkjalína"}
+      }
+    ]
+  };
+
+  var q14 = {
+    n: 14, tags: ['Fleygbogar', 'Verkefnadæmi'],
+    q: r`Steini er kastað upp í loft. Hæð steinsins yfir jörðu (í metrum) eftir $t$ sekúndur er gefin með fallinu $h(t)=-5t^2+30t+80$.`,
+    parts: [
+      {
+        l: 'a', pts: '1 stig', q: r`Í hvaða hæð er steinninn þegar honum er kastað (þegar $t=0$)?`,
+        ans: r`$80$ m`,
+        steps: [
+          s(r`Setjum $t=0$.`, r`h(0)=-5\cdot0^2+30\cdot0+80=80`)
+        ]
+      },
+      {
+        l: 'b', pts: '3 stig', q: r`Hversu hátt fer steinninn og eftir hversu langan tíma nær hann hæstu stöðu?`,
+        ans: r`Eftir 3 sekúndur, í $125$ m hæð`,
+        steps: [
+          s(r`Hæsti punktur fleygbogans er topppunkturinn. Tíminn er $t=-\frac{b}{2a}$ með $a=-5$, $b=30$.`, r`t=-\frac{30}{2\cdot(-5)}=3`),
+          s(r`Setjum $t=3$ í fallið til að finna hæðina.`, r`h(3)=-5\cdot3^2+30\cdot3+80=-45+90+80=125`)
+        ]
+      },
+      {
+        l: 'c', pts: '2 stig', q: r`Hvenær lendir steinninn á jörðinni?`,
+        ans: r`Eftir 8 sekúndur`,
+        steps: [
+          s(r`Steinninn er á jörðinni þegar hæðin er $0$.`, r`-5t^2+30t+80=0`),
+          s(r`Deilum með $-5$.`, r`t^2-6t-16=0`),
+          s(r`Tölur með margfeldi $-16$ og summu $-6$ eru $-8$ og $2$.`, r`(t-8)(t+2)=0 \;\Rightarrow\; t=8 \;\text{ eða }\; t=-2`),
+          s(r`Tíminn getur ekki verið neikvæður, svo við höfnum $t=-2$.`, r`t=8`)
+        ]
+      }
+    ]
+  };
+
+  EXAMS.push({
+    id: 'aefing-5',
+    title: 'Æfingapróf 5',
+    group: 'annad',
+    school: 'Æfingapróf í stíl lokaprófa FG',
+    kind: 'Æfingapróf',
+    teacher: '',
+    rules: 'Prófið er 100 stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir og formúlublað FG. Gangi þér vel!',
+    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf 5', 'STÆR2fj05'],
+    note: 'Þetta er æfingapróf 5 af 5, samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
     questions: [q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14]
   });
 })();
