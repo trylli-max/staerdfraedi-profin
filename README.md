@@ -29,6 +29,10 @@ og opnaðu svo http://localhost:8765.
 | **Útskýring á mannamáli** | Takki undir hverju verkefni í Lausnir og Ítarleg útskýring: hvað er gert, af hverju það virkar og algengar villur. |
 | **Prentútgáfa** | Flipinn „Prenta“ á hverju prófi: hreint prófblað með nafni og kennitölu, svarsvæði og auðum hnitakerfum og talnalínum fyrir teikniverkefni í sama stíl og FG-prófin (haus og fótur á hverri síðu, nafn og kennitala, leiðbeiningar og autt pláss fyrir svör). Prentað með „Prenta prófið“ eða vistað sem PDF. |
 | **Formúlublað** | Stytt formúlublað byggt á formúlublaði FG (© Fjölbrautaskólinn í Garðabæ, gjört 2017): jafna línu, fjarlægð, hallatala, lausnaformúla og samhverfuás. Sér síða í valmyndinni og aftast í prentútgáfu allra prófa. |
+| **Æfa** | Síða í valmyndinni: **prófasmiður** býr til slembið próf úr verkefnum síðunnar eftir völdum efnum og stigafjölda (án sannana og hornafræði), með lausnum og prentútgáfu. Árangurinn þinn er sýndur eftir efni (veikasta efnið efst) og vistaður aðeins í þínum vafra. |
+| **Tímapróf** | Flipi á hverju prófi: niðurtalning, lausnir faldar á meðan prófað er, svo yfirferð þar sem þú metur hvern lið (rétt, að hluta, rangt) og færð stigin þín. Hægt að vista niðurstöðuna. |
+| **Lausnarlykill** | „Prenta lausnarlykil“ á hverju prófi: lausnir og skref í sama FG-stíl og prentað próf, með valkosti „Aðeins svör“. |
+| **Glósutenglar** | Verkefni í lausnum og útskýringum vísa í viðeigandi glósukafla, kaflar í glósum vísa í verkefni um efnið, og leitin nær líka yfir glósurnar. |
 | **Leit** | Reiturinn efst (flýtilyklar `/` eða Ctrl/Cmd+K) leitar í öllum prófum og lausnum, eins og Ctrl+F. |
 | **Efni** | Verkefni flokkuð eftir efni, svo hægt er að æfa t.d. bara fleygboga eða ójöfnur. |
 | **Svarlyklar** | Svör við æfingum 2.2 og 2.3 (ójöfnur með biltáknum) úr kennslubók. |

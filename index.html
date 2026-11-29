@@ -645,6 +645,73 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
   .sheet svg.plot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
+/* ================= Æfa, tímapróf, árangur ================= */
+.pract { margin: 16px 0; padding: 16px 20px; }
+.pract .sec { margin-top: 0; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 14px; margin: 12px 0; }
+.topt { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.topt i { margin-left: auto; font-style: normal; font-size: .8rem; color: var(--muted); }
+.topt.off { opacity: .45; cursor: default; }
+.prow { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 12px 0 4px; }
+.prow select, .prow input[type=number] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.prow input[type=number] { width: 90px; }
+.tstats { display: grid; gap: 8px; margin: 8px 0 14px; }
+.trow { display: grid; grid-template-columns: minmax(120px, 190px) 1fr 52px auto; gap: 10px; align-items: center; }
+.tbar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.tbar b { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.tpc { text-align: right; font-weight: 700; }
+.rlist { display: grid; gap: 6px; margin-bottom: 10px; }
+.rrow { display: grid; grid-template-columns: 90px 1fr auto auto; gap: 10px; align-items: baseline; font-size: .95rem; }
+.gennew { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0; }
+.timedintro { margin: 16px 0; padding: 18px 22px; }
+.timerbar { position: sticky; top: 64px; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px 16px; margin: 10px 0; background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.tclock { font: 700 1.6rem ui-monospace, Menlo, monospace; color: var(--accent); }
+.tclock.low { color: #c2410c; }
+.tlbl { color: var(--muted); font-size: .9rem; }
+.timerbar .btn { margin-left: auto; }
+.scorebox { position: sticky; top: 64px; z-index: 20; padding: 10px 16px; margin: 10px 0; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; }
+.scorebox .sc { font-size: 1.15rem; }
+.rsol { margin: 8px 0; border: 1px dashed var(--line); border-radius: 10px; padding: 4px 12px; }
+.rsol summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 4px 0; }
+.markbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 14px; }
+.markbtns .mlbl { font-size: .88rem; color: var(--muted); margin-right: 6px; }
+.markbtns button { font: inherit; font-size: .9rem; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.markbtns button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.saverow { margin: 22px 0; }
+.notelinks { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 8px 0; font-size: .88rem; color: var(--muted); }
+.notelinks a { padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; color: var(--accent); background: var(--surface); }
+.notelinks a:hover { border-color: var(--accent); }
+.gnotesrc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; font-size: .88rem; color: var(--muted); }
+.gsec.flash { animation: gflash 2.2s ease-out 1; }
+@keyframes gflash { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }
+@media (max-width: 640px) { .trow { grid-template-columns: 1fr 48px; } .trow .tbar { grid-column: 1 / -1; order: 3; } .rrow { grid-template-columns: 70px 1fr auto; } .rrow span.muted { display: none; } }
+@media print { .timerbar, .scorebox, .markbtns, .gennew, .notelinks { display: none !important; } }
+
+/* Prentaður lausnarlykill */
+.sheet.key .pkeytitle { margin: 4px 0 14px; font-weight: 700; font-size: 1.15rem; }
+.sheet.key { line-height: 1.4; font-size: 10.5pt; }
+.sheet.key .pp { break-inside: auto; }
+.sheet.key .pq { margin-bottom: 4px; }
+.sheet.key.nosteps .pkeysteps, .sheet.key.nosteps .pkey .fig { display: none; }
+.pkey { margin: 2px 0 8px; font-size: 10pt; line-height: 1.35; }
+.pkeyans { margin: 2px 0 4px; padding: 4px 10px; border-left: 3px solid #111; background: #f1f1f1; break-inside: avoid; }
+.pkeysteps { margin: 2px 0 0; padding-left: 1.3em; }
+.pkeysteps li { margin: 1px 0; break-inside: avoid; }
+.pkeysteps .katex-display { margin: .12em 0; }
+.pkeysteps .katex { font-size: .98em; }
+.pkeynote { margin: 4px 0; font-size: 9.5pt; color: #555; }
+.sheet.key .fig svg { max-width: 11cm; height: auto; }
+@media print { .pkeyans { background: #f1f1f1 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media (max-width: 640px) {
+  .topnav { order: 2; flex: 1 1 100%; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a { padding: 6px 10px; white-space: nowrap; }
+  .gsearch { order: 3; }
+  .chips { top: 132px; }
+  html { scroll-padding-top: 150px; }
+  .timerbar, .scorebox { top: 132px; }
+}
+
 </style>
 </head>
 <body>
@@ -654,6 +721,7 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
   <nav class="topnav" aria-label="Aðalvalmynd">
     <a href="#/" data-nav="home">Forsíða</a>
     <a href="#/svor" data-nav="svor">Svarlyklar</a>
+    <a href="#/aefa" data-nav="aefa">Æfa</a>
     <a href="#/glosur" data-nav="glosur">Glósur</a>
     <a href="#/formulublad" data-nav="formulublad">Formúlublað</a>
   </nav>
@@ -4953,6 +5021,7 @@ window.PLAIN = {};
     prof: 'Prófið',
     lausnir: 'Lausnir',
     utskyring: 'Ítarleg útskýring',
+    timi: 'Tímapróf',
     prenta: 'Prenta'
   };
 
@@ -4986,6 +5055,7 @@ window.PLAIN = {};
     return spec ? '<figure class="fig">' + Plots.render(spec) + '</figure>' : '';
   }
   function findExam(id) {
+    if (/^gen-/.test(id)) return genExam(id);
     for (var i = 0; i < exams.length; i++) if (exams[i].id === id) return exams[i];
     return null;
   }
@@ -5029,6 +5099,7 @@ window.PLAIN = {};
     h += '<span class="chev" aria-hidden="true">›</span><div class="qprev">' + inline(stem) + '</div></header><div class="qbody">';
     if (q.q) h += '<div class="qtext">' + inline(q.q) + '</div>';
     h += fig(q.fig);
+    if (mode !== 'prof') h += noteLinks(q.tags);
     if (q.flag && mode !== 'prof') h += '<p class="callout warn">' + inline(q.flag) + '</p>';
 
     if (mode !== 'prof') h += plainBlock(q._k || (exam.id + ':' + q.n));
@@ -5180,6 +5251,7 @@ window.PLAIN = {};
       '<div class="heroin"><h1>Stærðfræði<em>prófin</em></h1>' +
       '<p class="lead">Gömul próf með lausnum og útskýringu á hverju skrefi.</p>' +
       '<div class="herobtns"><a class="btn primary lg" href="#" data-act="rand">' + ICON.dice + 'Slembiverkefni</a>' +
+      '<a class="btn primary lg" href="#/aefa">Búa til próf</a>' +
       '<span class="hstat"><b>' + exams.length + '</b> próf</span><span class="hstat"><b>' + nq + '</b> verkefni</span><span class="hstat"><b>' + np + '</b> liðir</span></div>' +
       '</div></section>';
 
@@ -5317,33 +5389,48 @@ window.PLAIN = {};
 
   /* Prentútgáfa í sama stíl og lokapróf FG: haus og fótur á hverri síðu, nafn og kennitala, punktaleiðbeiningar,
      verkefni með stigum í sviga og autt pláss fyrir svör. */
-  function renderPrint(exam) {
-    var total = 0;
-    exam.questions.forEach(function (q) {
-      if (q.pts) total += ptsNum(q.pts);
-      partsOf(q).forEach(function (p) { total += ptsNum(p.pts); });
-    });
+  function keyHTML(pt) {
+    var h = '<div class="pkey"><div class="pkeyans"><b>Svar:</b> ' + inline(pt.ans || '') + '</div>';
+    if (pt.steps && pt.steps.length) {
+      h += '<ol class="pkeysteps">';
+      pt.steps.forEach(function (st) { h += '<li>' + inline(st.t) + block(st.m) + '</li>'; });
+      h += '</ol>';
+    }
+    if (pt.plot) h += fig(pt.plot);
+    if (pt.note) h += '<p class="pkeynote">' + inline(pt.note) + '</p>';
+    return h + '</div>';
+  }
+  function renderPrint(exam, key) {
+    var total = examTotal(exam);
     var ph = exam.printHeader || [
       exam.school || 'Fjölbrautaskólinn í Garðabæ',
       exam.title,
       exam.school ? (exam.kind || 'Próf') : ((exam.kind || 'Lokapróf') + ' í STÆR2fj05')
     ];
+    if (key) ph = [ph[0], 'Lausnir', ph[2]];
     var foot = exam.teacher || '';
     var useBoxes = chromiumVersion() >= 131;  // Chrome/Edge geta sett síðutal í spássíu
 
     var h = '<div class="examhead noprint"><a class="back" href="#/">← Öll próf</a><h1>' + esc(exam.title) + '</h1>' +
-      '<p class="meta">Prentútgáfa í sama stíl og FG-prófin. Smelltu á „Prenta prófið“ og veldu „Vista sem PDF“ ef þú vilt PDF-skjal.</p></div>';
+      '<p class="meta">' + (key ? 'Prentaður lausnarlykill' : 'Prentútgáfa í sama stíl og FG-prófin') + '. Smelltu á „Prenta“ og veldu „Vista sem PDF“ ef þú vilt PDF-skjal.</p></div>';
     h += tabs(exam, 'prenta');
-    h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta prófið</button>' +
-      '<label><input type="checkbox" id="opt-space" checked> Svarsvæði</label>' +
-      '<label><input type="checkbox" id="opt-name" checked> Nafn og kennitala</label>' +
-      '<label><input type="checkbox" id="opt-formula" checked> Formúlublað FG aftast</label>' +
-      '<a href="#/formulublad">Opna formúlublaðið</a></div>';
+    if (key) {
+      h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta lausnarlykilinn</button>' +
+        '<label><input type="checkbox" id="opt-nosteps"> Aðeins svör (án skrefa)</label>' +
+        '<a href="#/' + exam.id + '/prenta">Prenta prófið sjálft</a></div>';
+    } else {
+      h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta prófið</button>' +
+        '<label><input type="checkbox" id="opt-space" checked> Svarsvæði</label>' +
+        '<label><input type="checkbox" id="opt-name" checked> Nafn og kennitala</label>' +
+        '<label><input type="checkbox" id="opt-formula" checked> Formúlublað FG aftast</label>' +
+        '<a href="#/' + exam.id + '/prenta/lausnir">Prenta lausnarlykil</a> <a href="#/formulublad">Opna formúlublaðið</a></div>';
+    }
 
-    h += '<div class="sheet' + (useBoxes ? ' pm' : '') + '" id="sheet">';
+    h += '<div class="sheet' + (useBoxes ? ' pm' : '') + (key ? ' key' : '') + '" id="sheet">';
     h += '<div class="pheader"><span>' + esc(ph[0]) + '</span><span>' + esc(ph[1]) + '</span><span>' + esc(ph[2]) + '</span></div>';
-    h += '<div class="pname"><span>Nafn:<i></i></span><span>kt:<i class="kt"></i></span></div>';
-    var rules = exam.rules ? String(exam.rules).match(/[^.!?]+[.!?]+/g) : null;
+    if (key) h += '<div class="pkeytitle">Lausnarlykill</div>';
+    else h += '<div class="pname"><span>Nafn:<i></i></span><span>kt:<i class="kt"></i></span></div>';
+    var rules = (!key && exam.rules) ? String(exam.rules).match(/[^.!?]+[.!?]+/g) : null;
     if (rules) {
       if (!/Gangi/.test(exam.rules)) rules.push('Gangi þér vel!');
       h += '<ul class="prules">' + rules.map(function (x) { return '<li>' + inline(x.trim()) + '</li>'; }).join('') + '</ul>';
@@ -5362,12 +5449,16 @@ window.PLAIN = {};
         h += '<div class="ppc">';
         if (pt.q || pt.pts) h += '<div class="ppq ptext">' + ptsLabel(pt.pts) + inline(pt.q || '') + '</div>';
         if (pt.fig) h += fig(pt.fig);
-        if (draw) h += '<figure class="fig blank">' + blankPlot(pt.plot) + '</figure>';
-        h += printSpace(pt, draw) + '</div></div>';
+        if (key) h += keyHTML(pt);
+        else {
+          if (draw) h += '<figure class="fig blank">' + blankPlot(pt.plot) + '</figure>';
+          h += printSpace(pt, draw);
+        }
+        h += '</div></div>';
       });
       h += '</div></section>';
     });
-    h += '<section class="pformulas' + ((window.FORMULAS || []).filter(function (c) { return c.length; }).length > 1 ? '' : ' fsmall') + '">' + formulaSheetHTML() + '</section>';
+    if (!key) h += '<section class="pformulas' + ((window.FORMULAS || []).filter(function (c) { return c.length; }).length > 1 ? '' : ' fsmall') + '">' + formulaSheetHTML() + '</section>';
     h += '<div class="pfooter"><span>' + esc(foot) + '</span><span class="pgno"></span></div></div>';
     app.innerHTML = h;
     document.title = exam.title + ' – Prentútgáfa – Stærðfræðiprófin';
@@ -5389,18 +5480,21 @@ window.PLAIN = {};
     document.head.appendChild(st);
 
     var sheet = document.getElementById('sheet');
-    [['opt-space', 'nospace'], ['opt-name', 'noname'], ['opt-formula', 'noformula']].forEach(function (o) {
+    [['opt-space', 'nospace'], ['opt-name', 'noname'], ['opt-formula', 'noformula']].concat(key ? [['opt-nosteps', 'nosteps', true]] : []).forEach(function (o) {
       var cb = document.getElementById(o[0]);
-      cb.addEventListener('change', function () { sheet.classList.toggle(o[1], !cb.checked); });
+      if (cb) cb.addEventListener('change', function () { sheet.classList.toggle(o[1], o[2] ? cb.checked : !cb.checked); });
     });
   }
 
-  function renderExam(exam, mode) {
-    if (mode === 'prenta') { renderPrint(exam); return; }
+  function renderExam(exam, mode, variant) {
+    if (mode === 'prenta') { renderPrint(exam, variant === 'lausnir'); return; }
+    if (mode === 'timi') { renderTimed(exam); return; }
     var h = '<div class="examhead"><a class="back" href="#/">← Öll próf</a>' +
       '<h1>' + esc(exam.title) + '</h1>' +
       '<p class="meta">' + (exam.school ? esc((exam.course ? exam.course + ' · ' : '') + exam.school) : 'STÆR2fj05 · Fjölbrautaskólinn í Garðabæ') + (exam.teacher ? ' · ' + esc(exam.teacher) : '') + '</p></div>';
     h += tabs(exam, mode);
+    if (exam.gen) h += genBar(exam);
+    if (mode === 'lausnir') h += '<a class="btn print" href="#/' + exam.id + '/prenta/lausnir">Prenta lausnarlykil</a>';
     if (mode === 'prof') {
       if (exam.rules) h += '<div class="callout rules"><strong>Leiðbeiningar.</strong> ' + inline(exam.rules) + '</div>';
       h += '<a class="btn print" href="#/' + exam.id + '/prenta">Prentútgáfa</a>';
@@ -5486,6 +5580,10 @@ window.PLAIN = {};
   var searchIndex = null;
   function buildIndex() {
     searchIndex = [];
+    (window.GLOSUR || []).forEach(function (sec) {
+      var txt = noteText(sec);
+      searchIndex.push({ note: sec, fields: [['glósur', txt, fold(txt)]], all: fold(sec.title) + ' ' + fold(txt) });
+    });
     exams.forEach(function (e) {
       e.questions.forEach(function (q) {
         var fields = [];
@@ -5531,11 +5629,16 @@ window.PLAIN = {};
       return words.every(function (w) { return it.all.indexOf(w) >= 0; });
     });
     var h = '<div class="examhead"><a class="back" href="#/">← Forsíða</a><h1>Leit</h1><p class="meta">' +
-      (hits.length ? hits.length + ' verkefni fundust fyrir „' + esc(query) + '“' : 'Ekkert fannst fyrir „' + esc(query) + '“') + '</p></div>';
+      (hits.length ? hits.length + ' niðurstöður fundust fyrir „' + esc(query) + '“' : 'Ekkert fannst fyrir „' + esc(query) + '“') + '</p></div>';
     if (!hits.length) {
       h += '<p class="muted">Prófaðu færri eða styttri orð, til dæmis „hallatala“, „fleygbogi“, „algildi“ eða tölu eins og „x^2“.</p>';
     }
     hits.slice(0, 60).forEach(function (it) {
+      if (it.note) {
+        h += '<article class="card topic"><div class="tmeta">Glósur · ' + esc(it.note.title) + '</div><div class="sres sfield">' + hl(snippet(it.fields[0][1], words), words) + '</div>' +
+          '<div class="cbtns"><a class="btn sm primary" href="#/glosur/' + it.note.id + '">Opna glósur</a></div></article>';
+        return;
+      }
       var best = null;
       it.fields.forEach(function (f) {
         if (!best && words.some(function (w) { return f[2].indexOf(w) >= 0; })) best = f;
@@ -5613,7 +5716,7 @@ window.PLAIN = {};
     }
     return '';
   }
-  function renderNotes() {
+  function renderNotes(openId) {
     var G = window.GLOSUR || [];
     var h = '<div class="examhead"><a class="back" href="#/">← Forsíða</a><h1>Glósur</h1>' +
       '<p class="meta">Handskrifaðar glósur um beina línu, 2. stigs jöfnur, fleygboga og margliður, skrifaðar upp með stærðfræðiletri.</p></div>' +
@@ -5622,11 +5725,14 @@ window.PLAIN = {};
     h += '</nav>';
     G.forEach(function (sec) {
       h += '<section class="card gsec" id="g-' + esc(sec.id) + '"><h2 class="sec">' + esc(sec.title) + '</h2>';
+      var nt = noteTags(sec.id);
+      if (nt.length) h += '<p class="gnotesrc">Æfðu þetta efni: ' + nt.map(function (t) { return '<a class="tag" style="--h:' + tagHue(t) + '" href="#/efni/' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join(' ') + '</p>';
       sec.blocks.forEach(function (b) { h += noteBlock(b); });
       h += '</section>';
     });
     app.innerHTML = h;
     document.title = 'Glósur – Stærðfræðiprófin';
+    if (openId) setTimeout(function () { var t = document.getElementById('g-' + openId); if (t) { t.scrollIntoView({ block: 'start' }); t.classList.add('flash'); } }, 40);
     Array.prototype.forEach.call(app.querySelectorAll('.gtoc [data-g]'), function (b) {
       b.addEventListener('click', function () {
         var t = document.getElementById('g-' + b.getAttribute('data-g'));
@@ -5635,23 +5741,400 @@ window.PLAIN = {};
     });
   }
 
+  /* ================= Æfa: prófasmiður, tímapróf og árangur ================= */
+  function partCount(q) { return Math.max(1, partsOf(q).length); }
+  function qPoints(q) {
+    var n = ptsNum(q.pts);
+    if (!n) partsOf(q).forEach(function (p) { n += ptsNum(p.pts); });
+    return n;
+  }
+  function examTotal(exam) {
+    var t = 0;
+    exam.questions.forEach(function (q) { t += qPoints(q); });
+    return t;
+  }
+  // Stig fyrir lið: stig liðarins, annars stig verkefnisins (ef einn liður) eða jöfn skipting
+  function markPts(q, p) {
+    var n = ptsNum(p.pts);
+    if (!n) { var qp = qPoints(q); n = qp ? qp / partCount(q) : 0; }
+    return n;
+  }
+  function fmtNum(x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); }
+
+  /* --- Geymsla í vafranum (aðeins fyrir þig, fer aldrei af tölvunni) --- */
+  var STORE_KEY = 'stae.v1';
+  function storeGet() { try { var s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : {}; } catch (e) { return {}; } }
+  function storeSet(o) { try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
+
+  /* --- Prófasmiður: slembið próf úr verkefnum sem eru á síðunni --- */
+  var TOPICS = ['Línur', 'Mengi', 'Algildi', 'Ójöfnur', 'Annars stigs jöfnur', 'Rótarjöfnur', 'Fleygbogar', 'Margliður', 'Formerkjagreining', 'Verkefnadæmi'];
+  var SKIP_TAGS = ['Sannanir', 'Hornafræði'];
+  var qpool = null;
+  function getPool() {
+    if (qpool) return qpool;
+    var seen = {};
+    qpool = [];
+    exams.forEach(function (e) {
+      e.questions.forEach(function (q) {
+        var key = q._k || (e.id + ':' + q.n);
+        if (seen[key]) return;
+        seen[key] = 1;
+        var tags = q.tags || [];
+        if (tags.some(function (t) { return SKIP_TAGS.indexOf(t) >= 0; })) return;
+        if (!tags.some(function (t) { return TOPICS.indexOf(t) >= 0; })) return;
+        var ps = partsOf(q);
+        if (!ps.length || !ps.every(function (p) { return p.steps && p.steps.length; })) return;
+        var pts = qPoints(q);
+        if (!pts) return;
+        qpool.push({ q: q, key: key, pts: pts });
+      });
+    });
+    return qpool;
+  }
+  function seedRng(seed) {
+    var h = 1779033703 ^ seed.length;
+    for (var i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    return function () {
+      h = Math.imul(h ^ (h >>> 16), 2246822507);
+      h = Math.imul(h ^ (h >>> 13), 3266489909);
+      h ^= h >>> 16;
+      return (h >>> 0) / 4294967296;
+    };
+  }
+  function shuffled(a, r) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function topicIdx(q) {
+    var m = 99;
+    (q.tags || []).forEach(function (t) { var i = TOPICS.indexOf(t); if (i >= 0 && i < m) m = i; });
+    return m;
+  }
+  function topicsMask(list) {
+    var m = 0;
+    list.forEach(function (t) { var i = TOPICS.indexOf(t); if (i >= 0) m |= (1 << i); });
+    return m;
+  }
+  function newGenId(maskNum, pts) {
+    return 'gen-' + Math.random().toString(36).slice(2, 8) + '-' + maskNum.toString(36) + '-' + pts;
+  }
+  var genCache = {};
+  function genExam(id) {
+    if (genCache[id]) return genCache[id];
+    var m = /^gen-([0-9a-z]+)-([0-9a-z]+)-(\d+)$/.exec(id);
+    if (!m) return null;
+    var seed = m[1], maskNum = parseInt(m[2], 36), target = +m[3];
+    var sel = TOPICS.filter(function (t, i) { return maskNum & (1 << i); });
+    if (!sel.length || !target) return null;
+    var cand = getPool().filter(function (it) { return it.q.tags.some(function (t) { return sel.indexOf(t) >= 0; }); });
+    if (!cand.length) return null;
+    var r = seedRng(seed), best = null;
+    for (var tries = 0; tries < 80; tries++) {
+      var order = shuffled(cand, r), chosen = [], total = 0;
+      shuffled(sel, r).forEach(function (t) {
+        for (var i = 0; i < order.length; i++) {
+          var it = order[i];
+          if (chosen.indexOf(it) >= 0 || it.q.tags.indexOf(t) < 0 || total + it.pts > target) continue;
+          chosen.push(it); total += it.pts; break;
+        }
+      });
+      order.forEach(function (it) { if (chosen.indexOf(it) < 0 && total + it.pts <= target) { chosen.push(it); total += it.pts; } });
+      var cov = sel.filter(function (t) { return chosen.some(function (it) { return it.q.tags.indexOf(t) >= 0; }); }).length;
+      var score = Math.abs(target - total) * 3 - cov;
+      if (!best || score < best.score) best = { score: score, chosen: chosen, total: total };
+      if (total === target && cov === sel.length) break;
+    }
+    if (!best || !best.chosen.length) return null;
+    var picked = best.chosen.map(function (it, i) { return { it: it, i: i }; });
+    picked.sort(function (a, b) { return topicIdx(a.it.q) - topicIdx(b.it.q) || a.i - b.i; });
+    var qs = picked.map(function (x, k) {
+      var c = JSON.parse(JSON.stringify(x.it.q));
+      c._k = x.it.key; c.n = k + 1;
+      var norm = function (v) { var m = v && /^\s*(\d+)\s*(%|stig)?\s*$/.exec(v); return m ? m[1] + ' stig' : v; };
+      if (c.pts) c.pts = norm(c.pts);
+      (c.parts || []).forEach(function (pp) { if (pp.pts) pp.pts = norm(pp.pts); });
+      return c;
+    });
+    var total = 0;
+    qs.forEach(function (q) { total += qPoints(q); });
+    var exam = {
+      id: id, gen: true, genInfo: { mask: maskNum, pts: target, topics: sel },
+      title: 'Æfingapróf eftir efni', group: 'annad', kind: 'Æfingapróf', school: 'Slembið próf af síðunni',
+      printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf', 'STÆR2fj05'],
+      rules: 'Prófið er ' + total + ' stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir og formúlublað FG. Gangi þér vel!',
+      note: 'Slembið próf úr verkefnum síðunnar (gömul lokapróf FG). Efni: ' + sel.join(', ') + '. Verkefni um sannanir og hornafræði eru ekki með.',
+      questions: qs
+    };
+    genCache[id] = exam;
+    return exam;
+  }
+  function genBar(exam) {
+    var gi = exam.genInfo;
+    return '<p class="gennew"><span class="muted">' + examTotal(exam) + ' stig · ' + exam.questions.length + ' verkefni</span> ' +
+      '<a class="btn sm" href="#/' + newGenId(gi.mask, gi.pts) + '/' + (/^#\/[^/]+\/([a-z]+)/.exec(location.hash) || [0, 'prof'])[1] + '">Nýtt próf úr sama efni</a> ' +
+      '<a class="btn sm" href="#/aefa">Breyta vali</a></p>';
+  }
+
+  /* --- Einkunnarsíða: yfirlit, prófasmiður og árangur --- */
+  function renderPractice() {
+    var pool = getPool();
+    var st = storeGet(), results = st.results || [];
+    var h = '<div class="examhead"><a class="back" href="#/">← Forsíða</a><h1>Æfa</h1>' +
+      '<p class="meta">Búðu til próf í FG-stíl úr verkefnum síðunnar, taktu það tímasett og fylgstu með árangrinum.</p></div>';
+    h += '<section class="card pract"><h2 class="sec">Búa til æfingapróf</h2>' +
+      '<p class="muted">Veldu efnin sem þú vilt æfa. Prófið er sett saman úr gömlum lokaprófum og kemur með lausnum, tímaprófi og prentútgáfu.</p><div class="tgrid">';
+    TOPICS.forEach(function (t, i) {
+      var n = pool.filter(function (it) { return it.q.tags.indexOf(t) >= 0; }).length;
+      h += '<label class="topt' + (n ? '' : ' off') + '"><input type="checkbox" class="pg-t" data-t="' + esc(t) + '" ' + (n ? 'checked' : 'disabled') + '> ' +
+        '<span>' + esc(t) + '</span> <i>' + n + '</i></label>';
+    });
+    h += '</div><div class="prow"><label>Stig: <select id="pg-pts"><option>20</option><option>40</option><option>60</option><option>80</option><option selected>100</option></select></label>' +
+      '<button type="button" class="btn sm" id="pg-all">Velja allt</button><button type="button" class="btn sm" id="pg-none">Hreinsa</button>' +
+      '<button type="button" class="btn primary" id="pg-go">Búa til próf</button></div></section>';
+
+    h += '<section class="card pract"><h2 class="sec">Árangurinn þinn</h2>';
+    if (!results.length) {
+      h += '<p class="muted">Engar niðurstöður vistaðar ennþá. Opnaðu próf, veldu „Tímapróf“, skilaðu og metu liðina. Niðurstöðurnar eru vistaðar í þessum vafra og fara aldrei af tölvunni.</p>';
+    } else {
+      var agg = {};
+      results.forEach(function (r) {
+        Object.keys(r.tags || {}).forEach(function (t) {
+          agg[t] = agg[t] || { got: 0, max: 0 };
+          agg[t].got += r.tags[t].got; agg[t].max += r.tags[t].max;
+        });
+      });
+      var rows = Object.keys(agg).filter(function (t) { return agg[t].max > 0; }).sort(function (a, b) { return agg[a].got / agg[a].max - agg[b].got / agg[b].max; });
+      h += '<h3 class="gh3">Eftir efni (veikasta efnið efst)</h3><div class="tstats">';
+      rows.forEach(function (t) {
+        var pc = Math.round(100 * agg[t].got / agg[t].max);
+        h += '<div class="trow"><span class="tn">' + esc(t) + '</span><span class="tbar"><b style="width:' + pc + '%"></b></span><span class="tpc">' + pc + '%</span>' +
+          '<button type="button" class="btn sm pg-one" data-t="' + esc(t) + '">Æfa</button></div>';
+      });
+      h += '</div><h3 class="gh3">Síðustu próf</h3><div class="rlist">';
+      results.slice().reverse().slice(0, 10).forEach(function (r) {
+        var d = new Date(r.ts);
+        h += '<div class="rrow"><span>' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + '</span>' +
+          '<a href="#/' + esc(r.id) + '/timi">' + esc(r.title) + '</a><b>' + fmtNum(r.score) + ' / ' + fmtNum(r.max) + '</b><span class="muted">' + Math.round(r.secs / 60) + ' mín</span></div>';
+      });
+      h += '</div><p><button type="button" class="btn sm" id="pg-clear">Eyða öllum niðurstöðum</button></p>';
+    }
+    h += '</section>';
+    app.innerHTML = h;
+    document.title = 'Æfa – Stærðfræðiprófin';
+
+    function checked() { return Array.prototype.filter.call(app.querySelectorAll('.pg-t'), function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-t'); }); }
+    document.getElementById('pg-all').addEventListener('click', function () { Array.prototype.forEach.call(app.querySelectorAll('.pg-t:not(:disabled)'), function (c) { c.checked = true; }); });
+    document.getElementById('pg-none').addEventListener('click', function () { Array.prototype.forEach.call(app.querySelectorAll('.pg-t'), function (c) { c.checked = false; }); });
+    document.getElementById('pg-go').addEventListener('click', function () {
+      var sel = checked();
+      if (!sel.length) { alert('Veldu að minnsta kosti eitt efni.'); return; }
+      location.hash = '#/' + newGenId(topicsMask(sel), document.getElementById('pg-pts').value) + '/prof';
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.pg-one'), function (b) {
+      b.addEventListener('click', function () { location.hash = '#/' + newGenId(topicsMask([b.getAttribute('data-t')]), 40) + '/prof'; });
+    });
+    var clr = document.getElementById('pg-clear');
+    if (clr) clr.addEventListener('click', function () {
+      if (confirm('Eyða öllum vistuðum niðurstöðum? Þetta er ekki hægt að taka til baka.')) { var s = storeGet(); delete s.results; storeSet(s); renderPractice(); }
+    });
+  }
+
+  /* --- Tímapróf með niðurtalningu og sjálfsmati --- */
+  var timedTick = null;
+  function clearTimed() { if (timedTick) { clearInterval(timedTick); timedTick = null; } }
+  function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+  function timedGet(exam) { return (storeGet().timed || {})[exam.id] || null; }
+  function timedPut(exam, ts) { var s = storeGet(); s.timed = s.timed || {}; if (ts) s.timed[exam.id] = ts; else delete s.timed[exam.id]; storeSet(s); }
+  function partSolutionHTML(p) {
+    var h = '<ol class="steps">';
+    (p.steps || []).forEach(function (st, i) {
+      h += '<li class="step"><div class="stepno">' + (i + 1) + '</div><div class="stepbody"><div class="stept">' + inline(st.t) + '</div>' + block(st.m) + '</div></li>';
+    });
+    h += '</ol>';
+    if (p.plot) h += fig(p.plot);
+    h += '<div class="answer"><span class="albl">Svar</span><div>' + inline(p.ans) + '</div></div>';
+    if (p.tip) h += '<p class="callout tip"><strong>Til að muna.</strong> ' + inline(p.tip) + '</p>';
+    if (p.note) h += '<p class="callout warn">' + inline(p.note) + '</p>';
+    return h;
+  }
+  function renderTimed(exam) {
+    clearTimed();
+    var total = examTotal(exam), ts = timedGet(exam);
+    var head = '<div class="examhead"><a class="back" href="#/">← Öll próf</a><h1>' + esc(exam.title) + '</h1>' +
+      '<p class="meta">Tímapróf · ' + total + ' stig · ' + exam.questions.length + ' verkefni</p></div>' + tabs(exam, 'timi') + (exam.gen ? genBar(exam) : '');
+    var h = head;
+    var now = Date.now();
+    var phase = !ts ? 'intro' : (!ts.done && now < ts.end ? 'run' : 'review');
+
+    if (phase === 'intro') {
+      var mins = Math.max(10, Math.round(total * 1.2 / 5) * 5);
+      h += '<section class="card timedintro"><h2 class="sec">Tímapróf</h2>' +
+        '<p>Prófið er <b>' + total + ' stig</b> í ' + exam.questions.length + ' verkefnum. Veldu tímann og smelltu á „Byrja“. Niðurtalning hefst strax. Lausnir sjást ekki fyrr en þú skilar eða tíminn rennur út, og þá metur þú sjálf(ur) hvern lið og færð stigin þín.</p>' +
+        '<div class="prow"><label>Tími (mínútur): <input type="number" id="tm-mins" min="5" max="300" step="5" value="' + mins + '"></label>' +
+        '<button type="button" class="btn primary" id="tm-start">Byrja tímaprófið</button></div></section>';
+      app.innerHTML = h;
+      document.title = exam.title + ' – Tímapróf – Stærðfræðiprófin';
+      document.getElementById('tm-start').addEventListener('click', function () {
+        var m = Math.max(1, Math.min(300, parseInt(document.getElementById('tm-mins').value, 10) || mins));
+        var t0 = Date.now();
+        timedPut(exam, { start: t0, end: t0 + m * 60000, mins: m, marks: {} });
+        renderTimed(exam);
+      });
+      return;
+    }
+
+    if (phase === 'run') {
+      h += '<div class="timerbar" id="timerbar"><span class="tclock" id="tclock">' + fmtClock((ts.end - now) / 1000) + '</span><span class="tlbl">eftir af ' + ts.mins + ' mín</span>' +
+        '<button type="button" class="btn sm primary" id="tm-submit">Skila prófi</button></div>';
+      exam.questions.forEach(function (q) { h += renderQuestion(exam, q, 'prof'); });
+      app.innerHTML = h;
+      document.title = '⏱ ' + exam.title + ' – Stærðfræðiprófin';
+      function finish(auto) {
+        clearTimed();
+        var s = timedGet(exam) || ts;
+        s.done = true; s.used = Math.min(s.mins * 60, Math.round((Date.now() - s.start) / 1000));
+        timedPut(exam, s);
+        renderTimed(exam);
+      }
+      document.getElementById('tm-submit').addEventListener('click', function () { if (confirm('Skila prófinu núna?')) finish(false); });
+      timedTick = setInterval(function () {
+        var left = (ts.end - Date.now()) / 1000;
+        var el = document.getElementById('tclock');
+        if (el) { el.textContent = fmtClock(left); el.classList.toggle('low', left < 300); }
+        if (left <= 0) finish(true);
+      }, 1000);
+      return;
+    }
+
+    // yfirferð
+    ts.marks = ts.marks || {};
+    var used = ts.used !== undefined ? ts.used : ts.mins * 60;
+    h += '<div class="scorebox" id="scorebox"></div>';
+    exam.questions.forEach(function (q) {
+      h += '<article class="q open rq" id="q' + q.n + '"><header class="qh"><span class="qn">' + q.n + '</span>';
+      if (q.pts) h += '<span class="pts">' + esc(q.pts) + '</span>';
+      (q.tags || []).forEach(function (t) { h += '<span class="tag" style="--h:' + tagHue(t) + '">' + esc(t) + '</span>'; });
+      h += '<div class="qprev"></div></header><div class="qbody">';
+      if (q.q) h += '<div class="qtext">' + inline(q.q) + '</div>';
+      h += fig(q.fig);
+      h += noteLinks(q.tags);
+      partsOf(q).forEach(function (p, pi) {
+        var key = q.n + ':' + pi, mp = markPts(q, p);
+        h += '<section class="part"><div class="phead">' + partLabel(p) + (p.q ? '<span class="ptext">' + inline(p.q) + '</span>' : '') +
+          (p.pts ? '<span class="pts small">' + esc(p.pts) + '</span>' : '') + '</div>';
+        if (p.fig) h += fig(p.fig);
+        h += '<details class="rsol"><summary>Sýna lausn</summary>' + partSolutionHTML(p) + '</details>';
+        h += '<div class="markbtns" data-key="' + key + '" data-pts="' + mp + '"><span class="mlbl">Hvernig gekk? (' + fmtNum(mp) + ' stig)</span>' +
+          '<button type="button" data-f="1">✓ Rétt</button><button type="button" data-f="0.5">◐ Að hluta</button><button type="button" data-f="0">✗ Rangt</button></div></section>';
+      });
+      h += '</div></article>';
+    });
+    h += '<p class="saverow"><button type="button" class="btn primary" id="tm-save">Vista niðurstöðu</button> ' +
+      '<button type="button" class="btn" id="tm-again">Reyna aftur</button> <span id="tm-saved" class="muted"></span></p>';
+    app.innerHTML = h;
+    document.title = exam.title + ' – Yfirferð – Stærðfræðiprófin';
+
+    function recompute() {
+      var got = 0, max = 0, unmarked = 0;
+      Array.prototype.forEach.call(app.querySelectorAll('.markbtns'), function (mb) {
+        var k = mb.getAttribute('data-key'), pts = parseFloat(mb.getAttribute('data-pts')) || 0, f = ts.marks[k];
+        max += pts;
+        if (f === undefined) unmarked++; else got += pts * f;
+        Array.prototype.forEach.call(mb.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', f !== undefined && parseFloat(b.getAttribute('data-f')) === f ? 'true' : 'false'); });
+      });
+      var pc = max ? Math.round(100 * got / max) : 0;
+      document.getElementById('scorebox').innerHTML = '<b class="sc">' + fmtNum(got) + ' / ' + fmtNum(max) + ' stig</b> <span>(' + pc + '%)</span>' +
+        '<span class="muted"> · tími: ' + Math.floor(used / 60) + ' af ' + ts.mins + ' mín' + (unmarked ? ' · ómetnir liðir: ' + unmarked : '') + '</span>';
+      return { got: got, max: max };
+    }
+    Array.prototype.forEach.call(app.querySelectorAll('.markbtns button'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.parentNode.getAttribute('data-key'), f = parseFloat(b.getAttribute('data-f'));
+        ts.marks[k] = f; timedPut(exam, ts); recompute();
+      });
+    });
+    recompute();
+    document.getElementById('tm-again').addEventListener('click', function () {
+      if (confirm('Byrja upp á nýtt? Merkingar þessarar tilraunar glatast.')) { timedPut(exam, null); renderTimed(exam); }
+    });
+    document.getElementById('tm-save').addEventListener('click', function () {
+      var sc = recompute(), tags = {};
+      exam.questions.forEach(function (q) {
+        var tg = (q.tags || [])[0];
+        if (!tg) return;
+        partsOf(q).forEach(function (p, pi) {
+          var mp = markPts(q, p), f = ts.marks[q.n + ':' + pi];
+          tags[tg] = tags[tg] || { got: 0, max: 0 };
+          tags[tg].max += mp; tags[tg].got += f === undefined ? 0 : mp * f;
+        });
+      });
+      var s = storeGet();
+      s.results = (s.results || []).filter(function (r) { return r.start !== ts.start; });
+      s.results.push({ id: exam.id, title: exam.title + (exam.gen ? ' (' + fmtNum(sc.max) + ' stig)' : ''), ts: Date.now(), start: ts.start, score: sc.got, max: sc.max, secs: used, mins: ts.mins, tags: tags });
+      if (s.results.length > 200) s.results = s.results.slice(-200);
+      var ok = storeSet(s);
+      document.getElementById('tm-saved').innerHTML = ok ? 'Vistað ✓ · <a href="#/aefa">Sjá árangur</a>' : 'Tókst ekki að vista (vafrinn leyfir ekki geymslu).';
+    });
+  }
+
+  /* ================= Tenging við glósur ================= */
+  var TAG_NOTES = {
+    'Línur': ['bein-lina', 'hallatala', 'punkthallajafna', 'skurdhallajafna', 'skurdpunktar', 'almenn-jafna', 'hornrettar-linur'],
+    'Annars stigs jöfnur': ['tveggja-stigs', 'thattun-jofnur', 'fylla-ferninginn', 'lausnarformulan', 'dulbunar'],
+    'Rótarjöfnur': ['ferningsrotarjofnur'],
+    'Fleygbogar': ['fleygbogar', 'skurdpunktar-grafa'],
+    'Margliður': ['margliduddeiling', 'leifa', 'heiltolureglan', 'reikna-studla', 'thattun'],
+    'Ójöfnur': ['ojofnur-haerra-stigs'],
+    'Formerkjagreining': ['ojofnur-haerra-stigs'],
+    'Sannanir': ['sannanir']
+  };
+  function noteTitle(id) {
+    var G = window.GLOSUR || [];
+    for (var i = 0; i < G.length; i++) if (G[i].id === id) return G[i].title;
+    return null;
+  }
+  function noteLinks(tags) {
+    var ids = [], seen = {};
+    (tags || []).forEach(function (t) {
+      (TAG_NOTES[t] || []).forEach(function (id) { if (!seen[id] && noteTitle(id)) { seen[id] = 1; ids.push(id); } });
+    });
+    if (!ids.length) return '';
+    return '<div class="notelinks"><span>Sjá glósur:</span>' + ids.map(function (id) { return '<a href="#/glosur/' + id + '">' + esc(noteTitle(id)) + '</a>'; }).join('') + '</div>';
+  }
+  function noteTags(secId) {
+    return Object.keys(TAG_NOTES).filter(function (t) { return TAG_NOTES[t].indexOf(secId) >= 0; });
+  }
+  function noteText(sec) {
+    var out = [];
+    sec.blocks.forEach(function (b) {
+      ['h', 'p', 'note', 'q', 'ans', 'label', 'caption'].forEach(function (k) { if (b[k]) out.push(plainText(String(b[k]).replace(/<br>/g, ' '))); });
+      if (b.box) out.push(plainText(b.box));
+      if (b.m) out.push(plainText(b.m));
+      if (b.steps) b.steps.forEach(function (s2) { out.push(plainText(s2)); });
+    });
+    return out.join(' ');
+  }
+
   function route() {
     var hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     var parts = hash.split('/');
     window.scrollTo(0, 0);
     removePrintStyle();
+    clearTimed();
     if (!hash) { renderHome(); return; }
     var gs = document.getElementById('gsearch');
     if (gs && parts[0] !== 'leit') gs.value = '';
     if (parts[0] === 'leit') { var qq = parts.slice(1).join('/'); if (gs) gs.value = qq; renderSearch(qq); return; }
     if (parts[0] === 'svor') { renderKeys(); return; }
-    if (parts[0] === 'glosur') { renderNotes(); return; }
+    if (parts[0] === 'glosur') { renderNotes(parts[1]); return; }
+    if (parts[0] === 'aefa') { renderPractice(); return; }
     if (parts[0] === 'formulublad') { renderFormulaPage(); return; }
     if (parts[0] === 'efni') { renderTopic(parts.slice(1).join('/')); return; }
     var exam = findExam(parts[0]);
     var mode = parts[1] || 'prof';
     if (!exam || !MODES[mode]) { renderHome(); return; }
-    renderExam(exam, mode);
+    renderExam(exam, mode, parts[2]);
     if (pendingJump) {
       var t = document.getElementById('q' + pendingJump);
       pendingJump = null;
@@ -5660,7 +6143,7 @@ window.PLAIN = {};
   }
 
   function markNav() {
-    var cur = /^#\/svor/.test(location.hash) ? 'svor' : /^#\/glosur/.test(location.hash) ? 'glosur' : /^#\/formulublad/.test(location.hash) ? 'formulublad' : 'home';
+    var cur = /^#\/(aefa|gen-)/.test(location.hash) ? 'aefa' : /^#\/svor/.test(location.hash) ? 'svor' : /^#\/glosur/.test(location.hash) ? 'glosur' : /^#\/formulublad/.test(location.hash) ? 'formulublad' : 'home';
     Array.prototype.forEach.call(document.querySelectorAll('.topnav a'), function (a) {
       var on = a.getAttribute('data-nav') === cur;
       a.classList.toggle('on', on);
