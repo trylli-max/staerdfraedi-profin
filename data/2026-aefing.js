@@ -8,12 +8,12 @@
     q: r`Gefnir eru punktarnir $A=(-2,9)$ og $B=(4,-3)$.`,
     parts: [
       {
-        l: 'a', pts: '2 stig', q: 'Finndu fjarlægðina á milli punktanna $A$ og $B$. Skilaðu svari með tveimur aukastöfum.',
-        ans: r`$d=6\sqrt5\approx 13{,}42$`,
+        l: 'a', pts: '2 stig', q: 'Finndu fjarlægðina á milli punktanna $A$ og $B$. Skilaðu svari með einum aukastaf.',
+        ans: r`$d=6\sqrt5\approx 13{,}4$`,
         steps: [
           s('Fjarlægðarformúlan (úr Pýþagórasi):', r`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`),
           s('Mismunur $x$-gilda: $4-(-2)=6$. Mismunur $y$-gilda: $-3-9=-12$. Mínusinn hverfur í öðru veldi.', r`d=\sqrt{6^2+(-12)^2}=\sqrt{36+144}=\sqrt{180}`),
-          s('Reiknum og námundum í tvo aukastafi. (Líka má skrifa $\\sqrt{180}=6\\sqrt5$.)', r`d\approx 13{,}42`)
+          s('Reiknum og námundum í einn aukastaf. (Líka má skrifa $\\sqrt{180}=6\\sqrt5$.)', r`d\approx 13{,}4`)
         ]
       },
       {
@@ -403,7 +403,8 @@
     school: 'Æfingapróf í stíl lokaprófa FG',
     kind: 'Æfingapróf',
     teacher: '',
-    rules: 'Prófið er 100 stig og 14 verkefni. Rökstyðja þarf öll svör með útreikningum. Vasareiknir er leyfður. Mælt er með 120 mínútum.',
+    rules: 'Prófið er 100 stig. Athugaðu hvort allar síður eru í prófinu þínu. Ekki fæst fullt fyrir rétt svar ef útreikninga eða rökstuðning vantar þar sem það á við. Skilaðu svari með einum aukastaf þar sem það á við. Leyfileg hjálpargögn eru vasareiknir. Gangi þér vel!',
+    printHeader: ['Fjölbrautaskólinn í Garðabæ', 'Æfingapróf', 'STÆR2fj05'],
     note: 'Þetta er æfingapróf sem er samið í stíl lokaprófanna STÆR2fj05 í Fjölbrautaskólanum í Garðabæ (ekki raunverulegt lokapróf). Það inniheldur engin sönnunarverkefni og engin hornafræðiverkefni (sin, cos, tan).',
     questions: [q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14]
   });

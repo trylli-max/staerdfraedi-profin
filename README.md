@@ -27,7 +27,7 @@ og opnaðu svo http://localhost:8765.
 | **Lausnir** | Svör og útreikningar á þéttu formi, ásamt myndum og athugasemdum um villur í handskrifuðu lausnunum. |
 | **Ítarleg útskýring** | Hvert skref útskýrt með orðum og stærðfræði. |
 | **Útskýring á mannamáli** | Takki undir hverju verkefni í Lausnir og Ítarleg útskýring: hvað er gert, af hverju það virkar og algengar villur. |
-| **Prentútgáfa** | Flipinn „Prenta“ á hverju prófi: hreint prófblað með reitum fyrir nafn og einkunn, svarsvæði, auðum hnitakerfum og talnalínum fyrir teikniverkefni og formúlublaði aftast. Prentað með „Prenta prófið“ eða vistað sem PDF. |
+| **Prentútgáfa** | Flipinn „Prenta“ á hverju prófi: hreint prófblað með nafni og kennitölu, svarsvæði og auðum hnitakerfum og talnalínum fyrir teikniverkefni í sama stíl og FG-prófin (haus og fótur á hverri síðu, nafn og kennitala, leiðbeiningar og autt pláss fyrir svör). Prentað með „Prenta prófið“ eða vistað sem PDF. |
 | **Leit** | Reiturinn efst (flýtilyklar `/` eða Ctrl/Cmd+K) leitar í öllum prófum og lausnum, eins og Ctrl+F. |
 | **Efni** | Verkefni flokkuð eftir efni, svo hægt er að æfa t.d. bara fleygboga eða ójöfnur. |
 | **Svarlyklar** | Svör við æfingum 2.2 og 2.3 (ójöfnur með biltáknum) úr kennslubók. |

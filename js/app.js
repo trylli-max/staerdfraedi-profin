@@ -326,67 +326,91 @@
     }
     return '';
   }
-  function printSpace(p) {
+  function printSpace(p, small) {
     var n = (p.steps || []).length;
-    var cm = Math.max(2.5, Math.min(8, 1.1 * n + 1));
+    var cm = small ? 0.6 : Math.max(2.4, Math.min(7, 0.95 * n + 1.3));
     return '<div class="pspace" style="height:' + cm.toFixed(1) + 'cm"></div>';
   }
-  var FORMULAS = [
-    ['Fjarlægð milli punkta', 'd=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}'],
-    ['Hallatala', 'h=\\dfrac{y_2-y_1}{x_2-x_1}'],
-    ['Punkthallajafna', 'y-y_1=h(x-x_1)'],
-    ['Skurðhallajafna', 'y=hx+k'],
-    ['Almenn jafna línu', 'Ax+By+C=0,\\quad h=-\\dfrac{A}{B}'],
-    ['Hornréttar línur', 'h_1\\cdot h_2=-1'],
-    ['Lausnarformúla', 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}'],
-    ['Aðgreinir', 'b^2-4ac\\;\\begin{cases}>0 & \\text{tvær lausnir}\\\\ =0 & \\text{ein lausn}\\\\ <0 & \\text{engin lausn}\\end{cases}'],
-    ['Fleygbogi', 'y=ax^2+bx+c:\\quad x=-\\dfrac{b}{2a}\\ \\text{(samhverfuás)},\\quad (0,c)\\ \\text{(y-skurður)}'],
-    ['Leifaregla', 'P(x):(x-k)\\ \\text{gefur afganginn}\\ P(k)'],
-    ['Algildi', '|x|=a\\Leftrightarrow x=a\\ \\text{eða}\\ x=-a,\\qquad |x|<a\\Leftrightarrow -a<x<a'],
-    ['Mengi', 'A\\cap B\\ \\text{(sniðmengi)},\\ A\\cup B\\ \\text{(sammengi)},\\ A\\setminus B\\ \\text{(mismengi)},\\ A\'\\ \\text{(fyllimengi)}']
-  ];
+  function chromiumVersion() {
+    var m = /(?:Chrome|CriOS|Edg)\/(\d+)/.exec(navigator.userAgent);
+    return m ? +m[1] : 0;
+  }
+  function ptsLabel(x) { return x ? '<span class="ppts">(' + esc(x) + ')</span> ' : ''; }
+  function removePrintStyle() {
+    var old = document.getElementById('pm-style');
+    if (old) old.parentNode.removeChild(old);
+  }
+  /* Prentútgáfa í sama stíl og lokapróf FG: haus og fótur á hverri síðu, nafn og kennitala, punktaleiðbeiningar,
+     verkefni með stigum í sviga og autt pláss fyrir svör. */
   function renderPrint(exam) {
     var total = 0;
     exam.questions.forEach(function (q) {
       if (q.pts) total += ptsNum(q.pts);
       partsOf(q).forEach(function (p) { total += ptsNum(p.pts); });
     });
+    var ph = exam.printHeader || [
+      exam.school || 'Fjölbrautaskólinn í Garðabæ',
+      exam.title,
+      exam.school ? (exam.kind || 'Próf') : ((exam.kind || 'Lokapróf') + ' í STÆR2fj05')
+    ];
+    var foot = exam.teacher || '';
+    var useBoxes = chromiumVersion() >= 131;  // Chrome/Edge geta sett síðutal í spássíu
+
     var h = '<div class="examhead noprint"><a class="back" href="#/">← Öll próf</a><h1>' + esc(exam.title) + '</h1>' +
-      '<p class="meta">Prentútgáfa. Smelltu á „Prenta“ og veldu „Vista sem PDF“ ef þú vilt PDF-skjal.</p></div>';
+      '<p class="meta">Prentútgáfa í sama stíl og FG-prófin. Smelltu á „Prenta prófið“ og veldu „Vista sem PDF“ ef þú vilt PDF-skjal.</p></div>';
     h += tabs(exam, 'prenta');
     h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta prófið</button>' +
       '<label><input type="checkbox" id="opt-space" checked> Svarsvæði</label>' +
-      '<label><input type="checkbox" id="opt-formula" checked> Formúlublað aftast</label>' +
-      '<label><input type="checkbox" id="opt-name" checked> Reitir fyrir nafn og einkunn</label></div>';
-    h += '<div class="sheet" id="sheet"><header class="shead">' +
-      '<div class="sschool">' + esc(exam.school || 'Fjölbrautaskólinn í Garðabæ') + (exam.course ? ' · ' + esc(exam.course) : ' · STÆR2fj05') + '</div>' +
-      '<h2 class="stitle">' + esc(exam.title) + '</h2>' +
-      '<div class="sfields"><span>Nafn: <i></i></span><span>Dagsetning: <i class="short"></i></span><span>Einkunn: <i class="short"></i> / ' + (total || '') + '</span></div></header>';
-    if (exam.rules) h += '<p class="srules"><strong>Leiðbeiningar.</strong> ' + inline(exam.rules) + '</p>';
+      '<label><input type="checkbox" id="opt-name" checked> Nafn og kennitala</label></div>';
+
+    h += '<div class="sheet' + (useBoxes ? ' pm' : '') + '" id="sheet">';
+    h += '<div class="pheader"><span>' + esc(ph[0]) + '</span><span>' + esc(ph[1]) + '</span><span>' + esc(ph[2]) + '</span></div>';
+    h += '<div class="pname"><span>Nafn:<i></i></span><span>kt:<i class="kt"></i></span></div>';
+    var rules = exam.rules ? String(exam.rules).match(/[^.!?]+[.!?]+/g) : null;
+    if (rules) {
+      if (!/Gangi/.test(exam.rules)) rules.push('Gangi þér vel!');
+      h += '<ul class="prules">' + rules.map(function (x) { return '<li>' + inline(x.trim()) + '</li>'; }).join('') + '</ul>';
+    }
     exam.questions.forEach(function (q) {
+      var parts = partsOf(q);
       var drawQ = /eikna/i.test(q.q || '');
-      h += '<section class="pq"><div class="pqh"><span class="pqn">' + q.n + '</span><div class="pqt ptext">' + inline(q.q || '') + '</div>' +
-        (q.pts ? '<span class="pqp">' + esc(q.pts) + '</span>' : '') + '</div>';
+      var single = parts.length === 1 && !parts[0].l;
+      h += '<section class="pq"><div class="pqn">' + q.n + '.</div><div class="pqc">';
+      h += '<div class="pqs ptext">' + ptsLabel(q.pts) + inline(q.q || '') + '</div>';
       if (q.fig) h += fig(q.fig);
-      partsOf(q).forEach(function (pt) {
+      parts.forEach(function (pt) {
         var draw = (drawQ || /eikna/i.test(pt.q || '')) && pt.plot && (pt.plot.type === 'graph' || pt.plot.type === 'numline');
-        h += '<div class="pp"><div class="pph">' + (pt.l ? '<span class="ppl">' + esc(pt.l) + ')</span>' : '') +
-          (pt.q ? '<span class="ppt ptext">' + inline(pt.q) + '</span>' : '') + (pt.pts ? '<span class="pqp">' + esc(pt.pts) + '</span>' : '') + '</div>';
+        h += '<div class="pp' + (single ? ' single' : '') + '">';
+        if (pt.l) h += '<div class="ppl">' + esc(pt.l) + '.</div>';
+        h += '<div class="ppc">';
+        if (pt.q || pt.pts) h += '<div class="ppq ptext">' + ptsLabel(pt.pts) + inline(pt.q || '') + '</div>';
         if (pt.fig) h += fig(pt.fig);
         if (draw) h += '<figure class="fig blank">' + blankPlot(pt.plot) + '</figure>';
-        h += printSpace(pt) + '</div>';
+        h += printSpace(pt, draw) + '</div></div>';
       });
-      h += '</section>';
+      h += '</div></section>';
     });
-    h += '<section class="pformulas"><h2>Formúlublað</h2><div class="fgrid">';
-    FORMULAS.forEach(function (f) {
-      h += '<div class="fitem' + (f[1].length > 70 ? ' wide' : '') + '"><div class="flbl">' + inline(f[0]) + '</div>' + katex.renderToString(f[1], { displayMode: true, throwOnError: false }) + '</div>';
-    });
-    h += '</div></section></div>';
+    h += '<div class="pfooter"><span>' + esc(foot) + '</span><span class="pgno"></span></div></div>';
     app.innerHTML = h;
     document.title = exam.title + ' – Prentútgáfa – Stærðfræðiprófin';
+
+    removePrintStyle();
+    var st = document.createElement('style');
+    st.id = 'pm-style';
+    var cs = function (t) { return JSON.stringify(t); };
+    var base = 'font: 10pt Arial, Helvetica, sans-serif; color: #666; ';
+    var topLine = 'background: linear-gradient(#999, #999) no-repeat left calc(100% - 6mm) / 100% .5pt; vertical-align: bottom; padding-bottom: 8.5mm; ';
+    var botLine = 'background: linear-gradient(#999, #999) no-repeat left 6mm / 100% .5pt; vertical-align: top; padding-top: 8.5mm; ';
+    st.textContent = '@page { size: A4; margin: 28mm 18mm 26mm; ' + (useBoxes ?
+      '@top-left { content: ' + cs(ph[0]) + '; ' + base + topLine + '} ' +
+      '@top-center { content: ' + cs(ph[1]) + '; ' + base + topLine + '} ' +
+      '@top-right { content: ' + cs(ph[2]) + '; ' + base + topLine + 'text-align: right; } ' +
+      '@bottom-left { content: ' + cs(foot) + '; ' + base + botLine + '} ' +
+      '@bottom-right { content: "Blaðsíða " counter(page) " af " counter(pages); ' + base + botLine + 'text-align: right; } ' : '') + '}';
+    document.head.appendChild(st);
+
     var sheet = document.getElementById('sheet');
-    [['opt-space', 'nospace'], ['opt-formula', 'noformula'], ['opt-name', 'noname']].forEach(function (o) {
+    [['opt-space', 'nospace'], ['opt-name', 'noname']].forEach(function (o) {
       var cb = document.getElementById(o[0]);
       cb.addEventListener('change', function () { sheet.classList.toggle(o[1], !cb.checked); });
     });
@@ -636,6 +660,7 @@
     var hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
     var parts = hash.split('/');
     window.scrollTo(0, 0);
+    removePrintStyle();
     if (!hash) { renderHome(); return; }
     var gs = document.getElementById('gsearch');
     if (gs && parts[0] !== 'leit') gs.value = '';
