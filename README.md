@@ -39,6 +39,7 @@ Verkefni í prófunum eru brotin saman. Smelltu á verkefni til að opna það, 
 - Lokapróf STÆR2fj05, Fjölbrautaskólanum í Garðabæ: haust 2017, vor 2019, haust 2020, 2021, 2022, 2023, 2024 og 2025.
 - Mengi og ójöfnur (kafli 1–3), Garðaskóli.
 - Próf úr beinni línu (haust 2021), Garðaskóli.
+- Æfingapróf í stíl STÆR2fj05 (samið frá grunni, 14 verkefni, 100 stig, án sannana og án hornafræði).
 
 Lausnirnar eru byggðar á handskrifuðum lausnum kennara og voru allar reiknaðar upp á nýtt.
 Þar sem handskrifuð lausn stangaðist á við rétta niðurstöðu er það merkt með gulum athugasemdareit.
@@ -57,6 +58,7 @@ data/                      próf og lausnir, ein skrá fyrir hvert próf
   helpers.js               hjálparföll (vennmyndir, bilmerki, afritun verkefna)
   mannamal.js              „útskýring á mannamáli“ (aðferðakaflar)
   svor.js                  svarlyklar
+  2026-aefing.js           æfingapróf í stíl lokaprófa (ekki raunverulegt próf)
   glosur.js                uppskrifaðar glósur (hlutar með málsgreinum, formúlum, dæmum og myndum)
 vendor/katex/              KaTeX (stærðfræðiletur), sett upp staðbundið
 .claude/launch.json        stilling til að ræsa þjóninn úr Claude Code

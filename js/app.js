@@ -254,7 +254,7 @@
       if (homeTab === 'lok') {
         x = '<p class="muted">STÆR2fj05 í Fjölbrautaskólanum í Garðabæ, nýjustu prófin fyrst.</p><div class="erows">' + main.map(examRow).join('') + '</div>';
       } else if (homeTab === 'ann') {
-        x = '<p class="muted">Kaflapróf og æfingar úr öðrum áföngum.</p><div class="erows">' + other.map(examRow).join('') + '</div>';
+        x = '<p class="muted">Kaflapróf, æfingar og æfingapróf.</p><div class="erows">' + other.map(examRow).join('') + '</div>';
       } else if (homeTab === 'efni') {
         x = '<p class="muted">Veldu efni til að sjá öll verkefni um það úr öllum prófunum.</p>' +
           '<input class="tagsearch" type="search" placeholder="Leita að efni…" aria-label="Leita að efni" id="tagsearch"><div class="taglist" id="taglist">';
