@@ -5,7 +5,8 @@
   var MODES = {
     prof: 'Prófið',
     lausnir: 'Lausnir',
-    utskyring: 'Ítarleg útskýring'
+    utskyring: 'Ítarleg útskýring',
+    prenta: 'Prenta'
   };
 
   function esc(s) {
@@ -312,14 +313,94 @@
     document.title = 'Svarlyklar – Stærðfræðiprófin';
   }
 
+  /* ---------- Prentútgáfa prófs ---------- */
+  function ptsNum(x) { var m = x ? /^\s*(\d+)/.exec(String(x)) : null; return m ? +m[1] : 0; }
+  function blankPlot(pl) {
+    if (!pl) return '';
+    if (pl.type === 'graph') {
+      return Plots.render({ type: 'graph', xmin: pl.xmin, xmax: pl.xmax, ymin: pl.ymin, ymax: pl.ymax, xstep: pl.xstep, ystep: pl.ystep, w: pl.w, h: pl.h, alt: 'Autt hnitakerfi' });
+    }
+    if (pl.type === 'numline') {
+      var rows = pl.rows ? pl.rows.map(function (r) { return { label: r.label }; }) : undefined;
+      return Plots.render({ type: 'numline', min: pl.min, max: pl.max, rows: rows, ticks: pl.ticks, alt: 'Auð talnalína' });
+    }
+    return '';
+  }
+  function printSpace(p) {
+    var n = (p.steps || []).length;
+    var cm = Math.max(2.5, Math.min(8, 1.1 * n + 1));
+    return '<div class="pspace" style="height:' + cm.toFixed(1) + 'cm"></div>';
+  }
+  var FORMULAS = [
+    ['Fjarlægð milli punkta', 'd=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}'],
+    ['Hallatala', 'h=\\dfrac{y_2-y_1}{x_2-x_1}'],
+    ['Punkthallajafna', 'y-y_1=h(x-x_1)'],
+    ['Skurðhallajafna', 'y=hx+k'],
+    ['Almenn jafna línu', 'Ax+By+C=0,\\quad h=-\\dfrac{A}{B}'],
+    ['Hornréttar línur', 'h_1\\cdot h_2=-1'],
+    ['Lausnarformúla', 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}'],
+    ['Aðgreinir', 'b^2-4ac\\;\\begin{cases}>0 & \\text{tvær lausnir}\\\\ =0 & \\text{ein lausn}\\\\ <0 & \\text{engin lausn}\\end{cases}'],
+    ['Fleygbogi', 'y=ax^2+bx+c:\\quad x=-\\dfrac{b}{2a}\\ \\text{(samhverfuás)},\\quad (0,c)\\ \\text{(y-skurður)}'],
+    ['Leifaregla', 'P(x):(x-k)\\ \\text{gefur afganginn}\\ P(k)'],
+    ['Algildi', '|x|=a\\Leftrightarrow x=a\\ \\text{eða}\\ x=-a,\\qquad |x|<a\\Leftrightarrow -a<x<a'],
+    ['Mengi', 'A\\cap B\\ \\text{(sniðmengi)},\\ A\\cup B\\ \\text{(sammengi)},\\ A\\setminus B\\ \\text{(mismengi)},\\ A\'\\ \\text{(fyllimengi)}']
+  ];
+  function renderPrint(exam) {
+    var total = 0;
+    exam.questions.forEach(function (q) {
+      if (q.pts) total += ptsNum(q.pts);
+      partsOf(q).forEach(function (p) { total += ptsNum(p.pts); });
+    });
+    var h = '<div class="examhead noprint"><a class="back" href="#/">← Öll próf</a><h1>' + esc(exam.title) + '</h1>' +
+      '<p class="meta">Prentútgáfa. Smelltu á „Prenta“ og veldu „Vista sem PDF“ ef þú vilt PDF-skjal.</p></div>';
+    h += tabs(exam, 'prenta');
+    h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta prófið</button>' +
+      '<label><input type="checkbox" id="opt-space" checked> Svarsvæði</label>' +
+      '<label><input type="checkbox" id="opt-formula" checked> Formúlublað aftast</label>' +
+      '<label><input type="checkbox" id="opt-name" checked> Reitir fyrir nafn og einkunn</label></div>';
+    h += '<div class="sheet" id="sheet"><header class="shead">' +
+      '<div class="sschool">' + esc(exam.school || 'Fjölbrautaskólinn í Garðabæ') + (exam.course ? ' · ' + esc(exam.course) : ' · STÆR2fj05') + '</div>' +
+      '<h2 class="stitle">' + esc(exam.title) + '</h2>' +
+      '<div class="sfields"><span>Nafn: <i></i></span><span>Dagsetning: <i class="short"></i></span><span>Einkunn: <i class="short"></i> / ' + (total || '') + '</span></div></header>';
+    if (exam.rules) h += '<p class="srules"><strong>Leiðbeiningar.</strong> ' + inline(exam.rules) + '</p>';
+    exam.questions.forEach(function (q) {
+      var drawQ = /eikna/i.test(q.q || '');
+      h += '<section class="pq"><div class="pqh"><span class="pqn">' + q.n + '</span><div class="pqt ptext">' + inline(q.q || '') + '</div>' +
+        (q.pts ? '<span class="pqp">' + esc(q.pts) + '</span>' : '') + '</div>';
+      if (q.fig) h += fig(q.fig);
+      partsOf(q).forEach(function (pt) {
+        var draw = (drawQ || /eikna/i.test(pt.q || '')) && pt.plot && (pt.plot.type === 'graph' || pt.plot.type === 'numline');
+        h += '<div class="pp"><div class="pph">' + (pt.l ? '<span class="ppl">' + esc(pt.l) + ')</span>' : '') +
+          (pt.q ? '<span class="ppt ptext">' + inline(pt.q) + '</span>' : '') + (pt.pts ? '<span class="pqp">' + esc(pt.pts) + '</span>' : '') + '</div>';
+        if (pt.fig) h += fig(pt.fig);
+        if (draw) h += '<figure class="fig blank">' + blankPlot(pt.plot) + '</figure>';
+        h += printSpace(pt) + '</div>';
+      });
+      h += '</section>';
+    });
+    h += '<section class="pformulas"><h2>Formúlublað</h2><div class="fgrid">';
+    FORMULAS.forEach(function (f) {
+      h += '<div class="fitem' + (f[1].length > 70 ? ' wide' : '') + '"><div class="flbl">' + inline(f[0]) + '</div>' + katex.renderToString(f[1], { displayMode: true, throwOnError: false }) + '</div>';
+    });
+    h += '</div></section></div>';
+    app.innerHTML = h;
+    document.title = exam.title + ' – Prentútgáfa – Stærðfræðiprófin';
+    var sheet = document.getElementById('sheet');
+    [['opt-space', 'nospace'], ['opt-formula', 'noformula'], ['opt-name', 'noname']].forEach(function (o) {
+      var cb = document.getElementById(o[0]);
+      cb.addEventListener('change', function () { sheet.classList.toggle(o[1], !cb.checked); });
+    });
+  }
+
   function renderExam(exam, mode) {
+    if (mode === 'prenta') { renderPrint(exam); return; }
     var h = '<div class="examhead"><a class="back" href="#/">← Öll próf</a>' +
       '<h1>' + esc(exam.title) + '</h1>' +
       '<p class="meta">' + (exam.school ? esc((exam.course ? exam.course + ' · ' : '') + exam.school) : 'STÆR2fj05 · Fjölbrautaskólinn í Garðabæ') + (exam.teacher ? ' · ' + esc(exam.teacher) : '') + '</p></div>';
     h += tabs(exam, mode);
     if (mode === 'prof') {
       if (exam.rules) h += '<div class="callout rules"><strong>Leiðbeiningar.</strong> ' + inline(exam.rules) + '</div>';
-      h += '<button type="button" class="btn print" onclick="window.print()">Prenta prófið</button>';
+      h += '<a class="btn print" href="#/' + exam.id + '/prenta">Prentútgáfa</a>';
     }
     if (exam.note) h += '<p class="callout warn">' + inline(exam.note) + '</p>';
     h += chips(exam);
