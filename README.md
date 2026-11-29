@@ -65,7 +65,8 @@ data/                      próf og lausnir, ein skrá fyrir hvert próf
   mannamal.js              „útskýring á mannamáli“ (aðferðakaflar)
   svor.js                  svarlyklar
   2026-aefing.js           æfingapróf 1 í stíl lokaprófa (ekki raunverulegt próf)
-  2026-aefing-2.js ... -5.js  æfingapróf 2 til 5
+  2026-aefing-2.js ... -5.js  æfingapróf 2 til 5 (búin til með tools/gen_aefing.py)
+tools/gen_aefing.py        forskrift sem býr til æfingapróf með reiknuðum og sannprófuðum svörum
   formulublad.js           formúlublað (listi af dálkum, nú einn)
   glosur.js                uppskrifaðar glósur
   glosur-mannamal.js       útskýring á mannamáli fyrir hvern kafla í glósunum (hlutar með málsgreinum, formúlum, dæmum og myndum)
@@ -109,3 +110,16 @@ Forskriftið setur `css/`, `js/`, `data/` og KaTeX (með leturgerðum) inn í ei
 1. Búðu til nýtt safn (repository) á GitHub og settu allar skrárnar í þessari möppu inn í það.
 2. Á GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, veldu `main` og möppuna `/ (root)`.
 3. Eftir um mínútu er síðan aðgengileg á `https://NOTANDANAFN.github.io/SAFNSHEITI/`. Þá opnast `index.html` sjálfkrafa. Skrána má líka bara hlaða niður og opna beint.
+
+## Búa til fleiri æfingapróf
+
+Prófin 2 til 5 eru búin til með `tools/gen_aefing.py` (Python 3, engar pakkar). Hún reiknar tölur, svör og skref og sannprófar
+hvert verkefni með prufutölum. Sama fræ gefur sömu próf. Úr rót verkefnisins:
+
+```bash
+python3 tools/gen_aefing.py data data/2026-aefing.js 6 7
+```
+
+býr til `data/2026-aefing-6.js` og `data/2026-aefing-7.js` án þess að endurtaka verkefni úr prófum sem fyrir eru. Bættu síðan
+`<script src="data/2026-aefing-6.js"></script>` við í `src.html` (á undan `js/app.js`) og keyrðu `ruby build.rb`.
+
