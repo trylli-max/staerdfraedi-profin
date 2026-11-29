@@ -340,6 +340,33 @@
     var old = document.getElementById('pm-style');
     if (old) old.parentNode.removeChild(old);
   }
+  /* ---------- Formúlublað FG ---------- */
+  function formulaSheetHTML() {
+    var h = '<div class="fsheet"><h2 class="ftitle">Formúlublað</h2><div class="fcols">';
+    (window.FORMULAS || []).forEach(function (col) {
+      h += '<div class="fcol">';
+      col.forEach(function (sec) {
+        h += '<section class="fsec"><h3>' + esc(sec.h) + '</h3>';
+        sec.rows.forEach(function (row) {
+          var one = function (t) { return katex.renderToString(t, { displayMode: true, throwOnError: false }); };
+          h += Array.isArray(row) ?
+            '<div class="frow multi">' + row.map(function (t) { return '<span>' + one(t) + '</span>'; }).join('') + '</div>' :
+            '<div class="frow">' + one(row) + '</div>';
+        });
+        h += '</section>';
+      });
+      h += '</div>';
+    });
+    return h + '</div><p class="fcredit">Formúlublað FG (© Fjölbrautaskólinn í Garðabæ, gjört 2017), uppskrifað á rafrænt form.</p></div>';
+  }
+  function renderFormulaPage() {
+    app.innerHTML = '<div class="examhead noprint"><a class="back" href="#/">← Forsíða</a><h1>Formúlublað</h1>' +
+      '<p class="meta">Formúlublað FG, sem má hafa með í lokaprófum. Smelltu á „Prenta“ til að prenta það (á einni landslagssíðu) eða vista sem PDF.</p></div>' +
+      '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta formúlublaðið</button></div>' +
+      '<div class="sheet fpage">' + formulaSheetHTML() + '</div>';
+    document.title = 'Formúlublað – Stærðfræðiprófin';
+  }
+
   /* Prentútgáfa í sama stíl og lokapróf FG: haus og fótur á hverri síðu, nafn og kennitala, punktaleiðbeiningar,
      verkefni með stigum í sviga og autt pláss fyrir svör. */
   function renderPrint(exam) {
@@ -361,7 +388,9 @@
     h += tabs(exam, 'prenta');
     h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta prófið</button>' +
       '<label><input type="checkbox" id="opt-space" checked> Svarsvæði</label>' +
-      '<label><input type="checkbox" id="opt-name" checked> Nafn og kennitala</label></div>';
+      '<label><input type="checkbox" id="opt-name" checked> Nafn og kennitala</label>' +
+      '<label><input type="checkbox" id="opt-formula" checked> Formúlublað FG aftast</label>' +
+      '<a href="#/formulublad">Opna formúlublaðið</a></div>';
 
     h += '<div class="sheet' + (useBoxes ? ' pm' : '') + '" id="sheet">';
     h += '<div class="pheader"><span>' + esc(ph[0]) + '</span><span>' + esc(ph[1]) + '</span><span>' + esc(ph[2]) + '</span></div>';
@@ -390,6 +419,7 @@
       });
       h += '</div></section>';
     });
+    h += '<section class="pformulas">' + formulaSheetHTML() + '</section>';
     h += '<div class="pfooter"><span>' + esc(foot) + '</span><span class="pgno"></span></div></div>';
     app.innerHTML = h;
     document.title = exam.title + ' – Prentútgáfa – Stærðfræðiprófin';
@@ -401,7 +431,8 @@
     var base = 'font: 10pt Arial, Helvetica, sans-serif; color: #666; ';
     var topLine = 'background: linear-gradient(#999, #999) no-repeat left calc(100% - 6mm) / 100% .5pt; vertical-align: bottom; padding-bottom: 8.5mm; ';
     var botLine = 'background: linear-gradient(#999, #999) no-repeat left 6mm / 100% .5pt; vertical-align: top; padding-top: 8.5mm; ';
-    st.textContent = '@page { size: A4; margin: 28mm 18mm 26mm; ' + (useBoxes ?
+    var noBox = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-right'].map(function (b) { return '@' + b + ' { content: none; background: none; } '; }).join('');
+    st.textContent = '@page formulas { size: A4 landscape; margin: 12mm 14mm; ' + (useBoxes ? noBox : '') + '} @page { size: A4; margin: 28mm 18mm 26mm; ' + (useBoxes ?
       '@top-left { content: ' + cs(ph[0]) + '; ' + base + topLine + '} ' +
       '@top-center { content: ' + cs(ph[1]) + '; ' + base + topLine + '} ' +
       '@top-right { content: ' + cs(ph[2]) + '; ' + base + topLine + 'text-align: right; } ' +
@@ -410,7 +441,7 @@
     document.head.appendChild(st);
 
     var sheet = document.getElementById('sheet');
-    [['opt-space', 'nospace'], ['opt-name', 'noname']].forEach(function (o) {
+    [['opt-space', 'nospace'], ['opt-name', 'noname'], ['opt-formula', 'noformula']].forEach(function (o) {
       var cb = document.getElementById(o[0]);
       cb.addEventListener('change', function () { sheet.classList.toggle(o[1], !cb.checked); });
     });
@@ -667,6 +698,7 @@
     if (parts[0] === 'leit') { var qq = parts.slice(1).join('/'); if (gs) gs.value = qq; renderSearch(qq); return; }
     if (parts[0] === 'svor') { renderKeys(); return; }
     if (parts[0] === 'glosur') { renderNotes(); return; }
+    if (parts[0] === 'formulublad') { renderFormulaPage(); return; }
     if (parts[0] === 'efni') { renderTopic(parts.slice(1).join('/')); return; }
     var exam = findExam(parts[0]);
     var mode = parts[1] || 'prof';
@@ -680,7 +712,7 @@
   }
 
   function markNav() {
-    var cur = /^#\/svor/.test(location.hash) ? 'svor' : /^#\/glosur/.test(location.hash) ? 'glosur' : 'home';
+    var cur = /^#\/svor/.test(location.hash) ? 'svor' : /^#\/glosur/.test(location.hash) ? 'glosur' : /^#\/formulublad/.test(location.hash) ? 'formulublad' : 'home';
     Array.prototype.forEach.call(document.querySelectorAll('.topnav a'), function (a) {
       var on = a.getAttribute('data-nav') === cur;
       a.classList.toggle('on', on);

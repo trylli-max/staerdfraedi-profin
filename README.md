@@ -28,6 +28,7 @@ og opnaðu svo http://localhost:8765.
 | **Ítarleg útskýring** | Hvert skref útskýrt með orðum og stærðfræði. |
 | **Útskýring á mannamáli** | Takki undir hverju verkefni í Lausnir og Ítarleg útskýring: hvað er gert, af hverju það virkar og algengar villur. |
 | **Prentútgáfa** | Flipinn „Prenta“ á hverju prófi: hreint prófblað með nafni og kennitölu, svarsvæði og auðum hnitakerfum og talnalínum fyrir teikniverkefni í sama stíl og FG-prófin (haus og fótur á hverri síðu, nafn og kennitala, leiðbeiningar og autt pláss fyrir svör). Prentað með „Prenta prófið“ eða vistað sem PDF. |
+| **Formúlublað** | Formúlublað FG (© Fjölbrautaskólinn í Garðabæ, gjört 2017) uppskrifað með stærðfræðiletri. Sér síða í valmyndinni og aftast í prentútgáfu allra prófa, á landslagssíðu. |
 | **Leit** | Reiturinn efst (flýtilyklar `/` eða Ctrl/Cmd+K) leitar í öllum prófum og lausnum, eins og Ctrl+F. |
 | **Efni** | Verkefni flokkuð eftir efni, svo hægt er að æfa t.d. bara fleygboga eða ójöfnur. |
 | **Svarlyklar** | Svör við æfingum 2.2 og 2.3 (ójöfnur með biltáknum) úr kennslubók. |
@@ -60,6 +61,7 @@ data/                      próf og lausnir, ein skrá fyrir hvert próf
   mannamal.js              „útskýring á mannamáli“ (aðferðakaflar)
   svor.js                  svarlyklar
   2026-aefing.js           æfingapróf í stíl lokaprófa (ekki raunverulegt próf)
+  formulublad.js           formúlublað FG (þrír dálkar)
   glosur.js                uppskrifaðar glósur (hlutar með málsgreinum, formúlum, dæmum og myndum)
 vendor/katex/              KaTeX (stærðfræðiletur), sett upp staðbundið
 .claude/launch.json        stilling til að ræsa þjóninn úr Claude Code

@@ -589,6 +589,31 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
 .sheet .fig.blank svg { width: min(100%, 11.5cm); max-width: 100%; height: auto; }
 @media (max-width: 640px) { .sheet { padding: 14px 16px; font-size: 11pt; } .pname i { width: 150px; } .pname i.kt { width: 110px; } }
 @page { size: A4; margin: 28mm 18mm 26mm; }
+@page formulas { size: A4 landscape; margin: 12mm 14mm; }
+/* Formúlublað FG */
+.fsheet { font-family: "Cambria", "Times New Roman", Georgia, serif; line-height: 1.3; }
+.ftitle { text-align: center; margin: 0 0 8px; font-size: 1.3rem; font-weight: 700; }
+.fcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 22px; }
+.fcol { min-width: 0; }
+.fsec { margin: 0 0 6px; break-inside: avoid; }
+.fsec h3 { margin: 6px 0 0; font-size: .95rem; font-weight: 700; font-family: inherit; }
+.frow { overflow-x: auto; overflow-y: hidden; }
+.frow .katex-display { margin: .15em 0; }
+.frow.multi { display: flex; justify-content: space-around; gap: 8px; flex-wrap: wrap; }
+.frow.multi > span { flex: none; }
+.fsheet .katex { font-size: 1em; }
+.fcredit { margin: 6px 0 0; font-size: .72rem; color: #555; text-align: right; font-family: Arial, sans-serif; }
+.sheet.fpage { padding: 16px 24px 12px; max-width: 1050px; }
+.pformulas { margin-top: 26px; padding-top: 12px; border-top: 2px solid #111; page: formulas; break-before: page; }
+.sheet.noformula .pformulas { display: none; }
+@media (max-width: 860px) { .fcols { grid-template-columns: 1fr; } }
+@media print {
+  .sheet.fpage { padding: 0; max-width: none; page: formulas; }
+  .fcols { grid-template-columns: repeat(3, 1fr); }
+  .pformulas { border-top: 0; margin: 0; padding: 0; }
+  .fsheet { font-size: 8.6pt; }
+  .fsheet .katex { font-size: .98em; }
+}
 @media print {
   .noprint, .ptools, .tabs, .site, .back, .bottomnav, .btn { display: none !important; }
   html, body { background: #fff !important; }
