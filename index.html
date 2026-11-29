@@ -6185,6 +6185,20 @@ window.PLAIN = {};
     if (p.note) h += '<p class="callout warn">' + inline(p.note) + '</p>';
     return h;
   }
+  function bindQuestionToggles() {
+    Array.prototype.forEach.call(app.querySelectorAll('.qh'), function (hd) {
+      function tog(ev) { if (ev.target.closest('a')) return; hd.parentNode.classList.toggle('open'); }
+      hd.addEventListener('click', tog);
+      hd.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tog(ev); } });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-all]'), function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('data-all') === '1';
+        Array.prototype.forEach.call(app.querySelectorAll('article.q'), function (a) { a.classList.toggle('open', on); });
+      });
+    });
+  }
+  var QTOOLS = '<div class="qtools"><button type="button" class="btn sm" data-all="1">Opna öll</button><button type="button" class="btn sm" data-all="0">Loka öllum</button></div>';
   function renderTimed(exam) {
     clearTimed();
     lockExam(false);
@@ -6216,8 +6230,10 @@ window.PLAIN = {};
       h += '<div class="timerbar" id="timerbar"><span class="tclock" id="tclock">' + fmtClock((ts.end - now) / 1000) + '</span><span class="tlbl">eftir af ' + ts.mins + ' mín</span>' +
         '<span class="tbtns"><button type="button" class="btn sm" id="tm-cancel">Hætta við</button><button type="button" class="btn sm primary" id="tm-submit">Skila prófi</button></span></div>' +
         '<p class="muted lockmsg">Flakk á síðunni er læst á meðan prófið stendur yfir. Skilaðu prófinu eða hættu við til að opna síðuna aftur.</p>';
+      h += QTOOLS;
       exam.questions.forEach(function (q) { h += renderQuestion(exam, q, 'prof'); });
       app.innerHTML = h;
+      bindQuestionToggles();
       document.title = '⏱ ' + exam.title + ' – Stærðfræðiprófin';
       lockExam(true);
       function finish(auto) {
@@ -6248,12 +6264,12 @@ window.PLAIN = {};
     // yfirferð
     ts.marks = ts.marks || {};
     var used = ts.used !== undefined ? ts.used : ts.mins * 60;
-    h += '<div class="scorebox" id="scorebox"></div>';
+    h += '<div class="scorebox" id="scorebox"></div>' + QTOOLS;
     exam.questions.forEach(function (q) {
-      h += '<article class="q open rq" id="q' + q.n + '"><header class="qh"><span class="qn">' + q.n + '</span>';
+      h += '<article class="q open rq" id="q' + q.n + '"><header class="qh" role="button" tabindex="0"><span class="qn">' + q.n + '</span>';
       if (q.pts) h += '<span class="pts">' + esc(q.pts) + '</span>';
       (q.tags || []).forEach(function (t) { h += '<span class="tag" style="--h:' + tagHue(t) + '">' + esc(t) + '</span>'; });
-      h += '<div class="qprev"></div></header><div class="qbody">';
+      h += '<span class="chev" aria-hidden="true">›</span><div class="qprev">' + inline(q.q || (partsOf(q)[0] && partsOf(q)[0].q) || '') + '</div></header><div class="qbody">';
       if (q.q) h += '<div class="qtext">' + inline(q.q) + '</div>';
       h += fig(q.fig);
       h += noteLinks(q.tags);
@@ -6271,6 +6287,7 @@ window.PLAIN = {};
     h += '<p class="saverow"><button type="button" class="btn primary" id="tm-save">Vista niðurstöðu</button> ' +
       '<button type="button" class="btn" id="tm-again">Reyna aftur</button> <span id="tm-saved" class="muted"></span></p>';
     app.innerHTML = h;
+    bindQuestionToggles();
     document.title = exam.title + ' – Yfirferð – Stærðfræðiprófin';
 
     function recompute() {
