@@ -342,8 +342,9 @@
   }
   /* ---------- Formúlublað FG ---------- */
   function formulaSheetHTML() {
-    var h = '<div class="fsheet"><h2 class="ftitle">Formúlublað</h2><div class="fcols">';
-    (window.FORMULAS || []).forEach(function (col) {
+    var cols = (window.FORMULAS || []).filter(function (c) { return c.length; });
+    var h = '<div class="fsheet fn' + cols.length + '"><h2 class="ftitle">Formúlublað</h2><div class="fcols">';
+    cols.forEach(function (col) {
       h += '<div class="fcol">';
       col.forEach(function (sec) {
         h += '<section class="fsec"><h3>' + esc(sec.h) + '</h3>';
@@ -357,13 +358,13 @@
       });
       h += '</div>';
     });
-    return h + '</div><p class="fcredit">Formúlublað FG (© Fjölbrautaskólinn í Garðabæ, gjört 2017), uppskrifað á rafrænt form.</p></div>';
+    return h + '</div><p class="fcredit">Byggt á formúlublaði FG (© Fjölbrautaskólinn í Garðabæ, gjört 2017), stytt og uppskrifað á rafrænt form.</p></div>';
   }
   function renderFormulaPage() {
     app.innerHTML = '<div class="examhead noprint"><a class="back" href="#/">← Forsíða</a><h1>Formúlublað</h1>' +
-      '<p class="meta">Formúlublað FG, sem má hafa með í lokaprófum. Smelltu á „Prenta“ til að prenta það (á einni landslagssíðu) eða vista sem PDF.</p></div>' +
+      '<p class="meta">Formúlublað FG, sem má hafa með í lokaprófum. Smelltu á „Prenta“ til að prenta það eða vista sem PDF.</p></div>' +
       '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta formúlublaðið</button></div>' +
-      '<div class="sheet fpage">' + formulaSheetHTML() + '</div>';
+      '<div class="sheet fpage' + ((window.FORMULAS || []).filter(function (c) { return c.length; }).length > 1 ? '' : ' fsmall') + '">' + formulaSheetHTML() + '</div>';
     document.title = 'Formúlublað – Stærðfræðiprófin';
   }
 
@@ -419,7 +420,7 @@
       });
       h += '</div></section>';
     });
-    h += '<section class="pformulas">' + formulaSheetHTML() + '</section>';
+    h += '<section class="pformulas' + ((window.FORMULAS || []).filter(function (c) { return c.length; }).length > 1 ? '' : ' fsmall') + '">' + formulaSheetHTML() + '</section>';
     h += '<div class="pfooter"><span>' + esc(foot) + '</span><span class="pgno"></span></div></div>';
     app.innerHTML = h;
     document.title = exam.title + ' – Prentútgáfa – Stærðfræðiprófin';
