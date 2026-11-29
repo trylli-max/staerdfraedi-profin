@@ -364,10 +364,22 @@
     });
     return h + '</div><p class="fcredit">Byggt á formúlublaði FG (© Fjölbrautaskólinn í Garðabæ, gjört 2017), stytt og uppskrifað á rafrænt form.</p></div>';
   }
+  /* „Vista sem PDF“: vafrar bjóða PDF-vistun í prentglugganum. Titill síðunnar verður sjálfgefið skráarnafn. */
+  function savePdf(name) {
+    var old = document.title;
+    document.title = name;
+    var restore = function () { document.title = old; window.removeEventListener('afterprint', restore); };
+    window.addEventListener('afterprint', restore);
+    window.print();
+    setTimeout(function () { if (document.title === name) restore(); }, 60000);
+  }
+  window.savePdf = savePdf;
+
   function renderFormulaPage() {
     app.innerHTML = '<div class="examhead noprint"><a class="back" href="#/">← Forsíða</a><h1>Formúlublað</h1>' +
-      '<p class="meta">Formúlublað FG, sem má hafa með í lokaprófum. Smelltu á „Prenta“ til að prenta það eða vista sem PDF.</p></div>' +
-      '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta formúlublaðið</button></div>' +
+      '<p class="meta">Formúlublað FG, sem má hafa með í lokaprófum. Smelltu á „Vista sem PDF“ eða „Prenta“.</p></div>' +
+      '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta formúlublaðið</button>' +
+        '<button type="button" class="btn" onclick="savePdf(\'Formúlublað STÆR2fj05\')">Vista sem PDF</button></div>' +
       '<div class="sheet fpage' + ((window.FORMULAS || []).filter(function (c) { return c.length; }).length > 1 ? '' : ' fsmall') + '">' + formulaSheetHTML() + '</div>';
     document.title = 'Formúlublað – Stærðfræðiprófin';
   }
@@ -397,14 +409,16 @@
     var useBoxes = chromiumVersion() >= 131;  // Chrome/Edge geta sett síðutal í spássíu
 
     var h = '<div class="examhead noprint"><a class="back" href="#/">← Öll próf</a><h1>' + esc(exam.title) + '</h1>' +
-      '<p class="meta">' + (key ? 'Prentaður lausnarlykill' : 'Prentútgáfa í sama stíl og FG-prófin') + '. Smelltu á „Prenta“ og veldu „Vista sem PDF“ ef þú vilt PDF-skjal.</p></div>';
+      '<p class="meta">' + (key ? 'Prentaður lausnarlykill' : 'Prentútgáfa í sama stíl og FG-prófin') + '. Smelltu á „Vista sem PDF“ (eða „Prenta“ og veldu PDF sem prentara) til að fá PDF-skjal.</p></div>';
     h += tabs(exam, 'prenta');
     if (key) {
       h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta lausnarlykilinn</button>' +
+        '<button type="button" class="btn" data-pdf="1">Vista sem PDF</button>' +
         '<label><input type="checkbox" id="opt-nosteps"> Aðeins svör (án skrefa)</label>' +
         '<a href="#/' + exam.id + '/prenta">Prenta prófið sjálft</a></div>';
     } else {
       h += '<div class="ptools noprint"><button type="button" class="btn primary" onclick="window.print()">Prenta prófið</button>' +
+        '<button type="button" class="btn" data-pdf="1">Vista sem PDF</button>' +
         '<label><input type="checkbox" id="opt-space" checked> Svarsvæði</label>' +
         '<label><input type="checkbox" id="opt-name" checked> Nafn og kennitala</label>' +
         '<label><input type="checkbox" id="opt-formula" checked> Formúlublað FG aftast</label>' +
@@ -465,6 +479,8 @@
     document.head.appendChild(st);
 
     var sheet = document.getElementById('sheet');
+    var pdfBtn = app.querySelector('[data-pdf]');
+    if (pdfBtn) pdfBtn.addEventListener('click', function () { savePdf(exam.title + (key ? ' – Lausnir' : '') + ' STÆR2fj05'); });
     [['opt-space', 'nospace'], ['opt-name', 'noname'], ['opt-formula', 'noformula']].concat(key ? [['opt-nosteps', 'nosteps', true]] : []).forEach(function (o) {
       var cb = document.getElementById(o[0]);
       if (cb) cb.addEventListener('change', function () { sheet.classList.toggle(o[1], o[2] ? cb.checked : !cb.checked); });
