@@ -36,7 +36,7 @@ og opnaðu svo http://localhost:8765.
 | **Leit** | Reiturinn efst (flýtilyklar `/` eða Ctrl/Cmd+K) leitar í öllum prófum og lausnum, eins og Ctrl+F. |
 | **Efni** | Verkefni flokkuð eftir efni, svo hægt er að æfa t.d. bara fleygboga eða ójöfnur. |
 | **Svarlyklar** | Svör við æfingum 2.2 og 2.3 (ójöfnur með biltáknum) úr kennslubók. |
-| **Glósur** | Handskrifaðar glósur (bein lína, 2. stigs jöfnur, fleygbogar, margliður, ójöfnur af hærra stigi og sannanir) skrifaðar upp með stærðfræðiletri, með efnisyfirliti efst. |
+| **Glósur** | Handskrifaðar glósur (bein lína, 2. stigs jöfnur, fleygbogar, margliður, ójöfnur af hærra stigi og sannanir) skrifaðar upp með stærðfræðiletri, með efnisyfirliti efst og „útskýringu á mannamáli“ undir hverjum kafla (hvað er gert, af hverju það virkar og algengar villur). |
 
 Verkefni í prófunum eru brotin saman. Smelltu á verkefni til að opna það, eða notaðu „Opna öll“ efst.
 
@@ -66,7 +66,8 @@ data/                      próf og lausnir, ein skrá fyrir hvert próf
   svor.js                  svarlyklar
   2026-aefing.js           æfingapróf í stíl lokaprófa (ekki raunverulegt próf)
   formulublad.js           formúlublað (listi af dálkum, nú einn)
-  glosur.js                uppskrifaðar glósur (hlutar með málsgreinum, formúlum, dæmum og myndum)
+  glosur.js                uppskrifaðar glósur
+  glosur-mannamal.js       útskýring á mannamáli fyrir hvern kafla í glósunum (hlutar með málsgreinum, formúlum, dæmum og myndum)
 vendor/katex/              KaTeX (stærðfræðiletur), sett upp staðbundið
 .claude/launch.json        stilling til að ræsa þjóninn úr Claude Code
 ```

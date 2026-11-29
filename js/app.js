@@ -705,18 +705,30 @@
     var G = window.GLOSUR || [];
     var h = '<div class="examhead"><a class="back" href="#/">← Forsíða</a><h1>Glósur</h1>' +
       '<p class="meta">Handskrifaðar glósur um beina línu, 2. stigs jöfnur, fleygboga og margliður, skrifaðar upp með stærðfræðiletri.</p></div>' +
-      '<nav class="gtoc" aria-label="Efnisyfirlit">';
+      '<p class="gtools"><button type="button" class="btn sm" id="gplain-all" data-on="1">Mannamál: sýna allt</button></p><nav class="gtoc" aria-label="Efnisyfirlit">';
     G.forEach(function (sec) { h += '<button type="button" class="chip" data-g="' + esc(sec.id) + '">' + esc(sec.title) + '</button>'; });
     h += '</nav>';
     G.forEach(function (sec) {
       h += '<section class="card gsec" id="g-' + esc(sec.id) + '"><h2 class="sec">' + esc(sec.title) + '</h2>';
       var nt = noteTags(sec.id);
+      h += plainBlock('glosur:' + sec.id);
       if (nt.length) h += '<p class="gnotesrc">Æfðu þetta efni: ' + nt.map(function (t) { return '<a class="tag" style="--h:' + tagHue(t) + '" href="#/efni/' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join(' ') + '</p>';
       sec.blocks.forEach(function (b) { h += noteBlock(b); });
       h += '</section>';
     });
     app.innerHTML = h;
     document.title = 'Glósur – Stærðfræðiprófin';
+    function setPlainBtn(b, on) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.classList.toggle('on', on); b.nextElementSibling.hidden = !on; }
+    Array.prototype.forEach.call(app.querySelectorAll('.plainbtn'), function (b) {
+      b.addEventListener('click', function () { setPlainBtn(b, b.getAttribute('aria-expanded') !== 'true'); });
+    });
+    var pall = document.getElementById('gplain-all');
+    if (pall) pall.addEventListener('click', function () {
+      var on = pall.getAttribute('data-on') === '1';
+      Array.prototype.forEach.call(app.querySelectorAll('.plainbtn'), function (b) { setPlainBtn(b, on); });
+      pall.setAttribute('data-on', on ? '0' : '1');
+      pall.textContent = on ? 'Mannamál: fela allt' : 'Mannamál: sýna allt';
+    });
     if (openId) setTimeout(function () { var t = document.getElementById('g-' + openId); if (t) { t.scrollIntoView({ block: 'start' }); t.classList.add('flash'); } }, 40);
     Array.prototype.forEach.call(app.querySelectorAll('.gtoc [data-g]'), function (b) {
       b.addEventListener('click', function () {
@@ -1098,6 +1110,11 @@
       if (b.m) out.push(plainText(b.m));
       if (b.steps) b.steps.forEach(function (s2) { out.push(plainText(s2)); });
     });
+    var pl = window.PLAIN && window.PLAIN['glosur:' + sec.id];
+    if (pl) {
+      out.push(plainText(pl.intro));
+      pl.blocks.forEach(function (b) { [].concat(b.h, b.p || [], b.why || [], b.err || []).forEach(function (x) { out.push(plainText(x)); }); });
+    }
     return out.join(' ');
   }
 

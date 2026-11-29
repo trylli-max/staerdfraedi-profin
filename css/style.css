@@ -700,3 +700,6 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
   html { scroll-padding-top: 150px; }
   .timerbar, .scorebox { top: 132px; }
 }
+
+.gtools { margin: 4px 0 0; }
+.gsec .plain { margin: 6px 0 12px; }
