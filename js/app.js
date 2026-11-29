@@ -738,6 +738,28 @@
     });
   }
 
+  /* Staðfestingarrammi á síðunni sjálfri. confirm() getur verið lokað á í sumum vöfrum og þá virðast hnappar gera ekkert. */
+  function askConfirm(msg, okText, onOk, noText) {
+    var ov = document.createElement('div');
+    ov.className = 'modal';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="mbox"><p>' + esc(msg) + '</p><div class="mbtns">' +
+      (noText === null ? '' : '<button type="button" class="btn" data-m="no">' + esc(noText || 'Nei, til baka') + '</button>') +
+      '<button type="button" class="btn primary" data-m="yes">' + esc(okText) + '</button></div></div>';
+    document.body.appendChild(ov);
+    function close() { document.removeEventListener('keydown', key, true); if (ov.parentNode) ov.parentNode.removeChild(ov); }
+    function key(ev) { if (ev.key === 'Escape') { ev.stopPropagation(); close(); } }
+    document.addEventListener('keydown', key, true);
+    ov.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button');
+      if (b && b.getAttribute('data-m') === 'yes') { close(); if (onOk) onOk(); }
+      else if (b || ev.target === ov) close();
+    });
+    var first = ov.querySelector('[data-m="no"]') || ov.querySelector('[data-m="yes"]');
+    if (first) first.focus();
+  }
+
   /* ================= Æfa: prófasmiður, tímapróf og árangur ================= */
   function partCount(q) { return Math.max(1, partsOf(q).length); }
   function qPoints(q) {
@@ -925,7 +947,7 @@
     document.getElementById('pg-none').addEventListener('click', function () { Array.prototype.forEach.call(app.querySelectorAll('.pg-t'), function (c) { c.checked = false; }); });
     document.getElementById('pg-go').addEventListener('click', function () {
       var sel = checked();
-      if (!sel.length) { alert('Veldu að minnsta kosti eitt efni.'); return; }
+      if (!sel.length) { askConfirm('Veldu að minnsta kosti eitt efni.', 'Í lagi', null, null); return; }
       location.hash = '#/' + newGenId(topicsMask(sel), document.getElementById('pg-pts').value) + '/prof';
     });
     Array.prototype.forEach.call(app.querySelectorAll('.pg-one'), function (b) {
@@ -933,7 +955,7 @@
     });
     var clr = document.getElementById('pg-clear');
     if (clr) clr.addEventListener('click', function () {
-      if (confirm('Eyða öllum vistuðum niðurstöðum? Þetta er ekki hægt að taka til baka.')) { var s = storeGet(); delete s.results; storeSet(s); renderPractice(); }
+      askConfirm('Eyða öllum vistuðum niðurstöðum? Þetta er ekki hægt að taka til baka.', 'Já, eyða', function () { var s = storeGet(); delete s.results; storeSet(s); renderPractice(); });
     });
   }
 
@@ -1030,13 +1052,14 @@
         timedPut(exam, s);
         renderTimed(exam);
       }
-      document.getElementById('tm-submit').addEventListener('click', function () { if (confirm('Skila prófinu núna?')) finish(false); });
+      document.getElementById('tm-submit').addEventListener('click', function () { askConfirm('Skila prófinu núna?', 'Já, skila prófi', function () { finish(false); }); });
       document.getElementById('tm-cancel').addEventListener('click', function () {
-        if (!confirm('Hætta við prófið? Tilraunin verður ekki vistuð og tíminn er núllstilltur.')) return;
-        clearTimed();
-        lockExam(false);
-        timedPut(exam, null);
-        renderTimed(exam);
+        askConfirm('Hætta við prófið? Tilraunin verður ekki vistuð og tíminn er núllstilltur.', 'Já, hætta við', function () {
+          clearTimed();
+          lockExam(false);
+          timedPut(exam, null);
+          renderTimed(exam);
+        });
       });
       timedTick = setInterval(function () {
         var left = (ts.end - Date.now()) / 1000;
@@ -1097,7 +1120,7 @@
     });
     recompute();
     document.getElementById('tm-again').addEventListener('click', function () {
-      if (confirm('Byrja upp á nýtt? Merkingar þessarar tilraunar glatast.')) { timedPut(exam, null); renderTimed(exam); }
+      askConfirm('Byrja upp á nýtt? Merkingar þessarar tilraunar glatast.', 'Já, byrja aftur', function () { timedPut(exam, null); renderTimed(exam); });
     });
     document.getElementById('tm-save').addEventListener('click', function () {
       var sc = recompute(), tags = {};
