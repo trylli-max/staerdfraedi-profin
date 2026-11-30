@@ -873,3 +873,59 @@ input[type=search], input[type=text], input[type=number], select, textarea { bac
 .timerbar, .scorebox { background: #fff; border-color: var(--line); }
 .mbox { background: #fff; }
 .katex { color: #3a2412; }
+
+/* ================= Veggspjaldsstíll: feitt letur, stórar tölur, rauð borði ================= */
+:root { --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif; }
+body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; }
+h1, .sec, .examhead h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; color: var(--ink); }
+.examhead h1 { font-size: 2.4rem; line-height: 1.05; color: var(--red); }
+.sec { font-size: 1.7rem; color: var(--accent); }
+
+/* haus: hvítur með feitum brúnum tenglum */
+.site { border-bottom: 1px solid var(--line); box-shadow: none; }
+.site .brand { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; letter-spacing: .02em; color: var(--accent); }
+.site .brand .logo { display: none; }
+.topnav a { font-weight: 800; color: var(--ink); border-radius: 4px; }
+.topnav a.on, .topnav a[aria-current] { background: none; color: var(--accent); box-shadow: inset 0 -3px 0 var(--red); border-radius: 0; }
+
+/* forsíða */
+.hero { background: none; border-radius: 0; margin: -18px -18px 20px; color: var(--ink); }
+.heroband { background: var(--red); color: #fff; text-align: center; padding: 26px 18px 22px; }
+.herokick { font-family: var(--display); text-transform: uppercase; font-size: 1.5rem; letter-spacing: .02em; opacity: .95; }
+.hero h1 { font-family: var(--display); text-transform: uppercase; font-size: 3.6rem; line-height: .95; margin: 2px 0 0; color: #fff; }
+.hero h1 em { color: #fff; font-style: normal; font-weight: 400; }
+.herobody { padding: 20px 18px 8px; text-align: center; }
+.bigstats { display: flex; justify-content: center; gap: 26px 34px; flex-wrap: wrap; }
+.bs { line-height: .9; }
+.bs b { display: block; font-family: var(--display); font-weight: 400; font-size: 4.6rem; color: var(--accent); text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(0,120,215,.25); }
+.bs span { display: block; font-family: var(--display); text-transform: uppercase; font-size: 1.5rem; color: var(--red); margin-top: 4px; }
+.herosmall { margin: 14px 0 12px; color: var(--ink); font-weight: 600; }
+.herobtns { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0; }
+.hero .btn.primary, .hero .btn.primary.lg { background: var(--accent); color: #fff; border-color: var(--accent); font-size: 1.05rem; padding: 11px 22px; border-radius: 4px; font-weight: 800; }
+.hero .btn.primary:hover { background: #0a68b8; color: #fff; border-color: #0a68b8; }
+.hstat { display: none; }
+
+/* flipar og kort */
+.htabs { gap: 2px; }
+.htabs button { font-weight: 800; font-size: 1rem; }
+.htabs button.on { color: var(--red); border-bottom-width: 3px; border-bottom-color: var(--red); }
+.erow { border-radius: 6px; border: 1px solid var(--line); }
+.yr, .erow .yr { border-radius: 4px; background: var(--accent); }
+.yr b { font-family: var(--display); font-weight: 400; letter-spacing: .02em; }
+.btn { border-radius: 4px; font-weight: 700; }
+.btn.primary { border-radius: 4px; }
+.qn { border-radius: 4px; font-family: var(--display); font-weight: 400; }
+
+/* fótur */
+.sitefoot { border-top: 1px solid var(--line); background: #fff; padding: 18px; text-align: center; }
+.sitefoot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; }
+.sitefoot a { color: var(--ink); font-weight: 800; text-decoration: none; }
+.sitefoot a:hover { color: var(--accent); }
+.sitefoot p { margin: 10px 0 0; color: var(--muted); font-size: .85rem; }
+@media print { .sitefoot { display: none; } }
+@media (max-width: 560px) {
+  .hero h1 { font-size: 2.7rem; }
+  .bs b { font-size: 3.6rem; }
+  .bigstats { gap: 16px 22px; }
+}
+@media (min-width: 941px) { .hero { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); } }
