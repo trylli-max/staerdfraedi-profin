@@ -729,33 +729,33 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
 
 /* ================= Dökkt og stílhreint ================= */
 :root, :root:not([x]) {
-  --bg: #0d1013; --surface: #14181c; --ink: #e9edef; --muted: #8b979f; --line: #232a30;
-  --accent: #3ddc97; --accent-soft: #14271f; --accent-ink: #06130d;
+  --bg: #121314; --surface: #181a1c; --ink: #e6e4df; --muted: #8e8c86; --line: #2a2c2e;
+  --accent: #a9bdd6; --accent-soft: #212325; --accent-ink: #151617;
   --hero-a: #14181c; --hero-b: #14181c;
-  --curve0: #3ddc97; --curve1: #ff9a5c; --curve2: #8ab4ff; --sol: #ffc857;
+  --curve0: #a9bdd6; --curve1: #ff9a5c; --curve2: #8ab4ff; --sol: #ffc857;
   --grid: transparent;
   --warn-bg: #2b2512; --warn-line: #6b5a1c;
   --idea-bg: #172236; --idea-line: #35507f;
-  --tip-bg: #14271f; --tip-line: #2a6247;
+  --tip-bg: #1d2220; --tip-line: #3d4f46;
 }
 html { color-scheme: dark; }
 body { background: var(--bg); background-image: none; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.005em; }
 h1, h2, h3 { font-family: inherit; letter-spacing: -.02em; }
-.site { background: rgba(13,16,19,.92); border-bottom: 1px solid var(--line); }
+.site { background: rgba(18,19,20,.94); border-bottom: 1px solid var(--line); }
 .site a.brand, .brand { color: var(--ink); }
-.topnav a.on, .topnav a[aria-current] { background: var(--accent-soft); color: var(--accent); }
+.topnav a.on, .topnav a[aria-current] { background: #242628; color: var(--ink); }
 
 .hero { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); overflow: hidden; }
 .hero::before, .hero::after, .mathbits { display: none; }
 .heroin { padding: 30px 28px 24px; }
 .hero h1 { font-size: 2.6rem; letter-spacing: -.035em; color: var(--ink); }
-.hero h1 em { font-style: normal; font-family: inherit; font-weight: 800; color: var(--accent); background: none; }
+.hero h1 em { font-style: normal; font-family: inherit; font-weight: 400; color: var(--muted); background: none; }
 .hero .lead { color: var(--muted); opacity: 1; }
 .hstat { color: var(--muted); opacity: 1; }
-.hstat b { color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-.hero .btn.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.hero .btn.primary:hover, .btn.primary:hover { background: #6af0b6; border-color: #6af0b6; }
-.btn { background: transparent; border-color: #2e373e; color: var(--ink); border-radius: 7px; }
+.hstat b { color: var(--ink); }
+.hero .btn.primary, .btn.primary { background: #e6e4df; color: #151617; border-color: #e6e4df; font-weight: 600; }
+.hero .btn.primary:hover, .btn.primary:hover { background: #fff; border-color: #fff; }
+.btn { background: transparent; border-color: #3a3c3e; color: var(--ink); border-radius: 6px; }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn.primary:hover { color: var(--accent-ink); }
 
@@ -763,24 +763,24 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -.02em; }
 .htabs button { border-radius: 0; background: none; color: var(--muted); border-bottom: 2px solid transparent; flex: none; padding: 10px 16px; }
 .htabs button:hover { color: var(--ink); }
 .htabs button.on { background: none; color: var(--ink); box-shadow: none; border-bottom-color: var(--accent); }
-.htabs button i, .htabs button.on i { background: none; color: var(--muted); font-family: ui-monospace, Menlo, monospace; padding: 0; }
+.htabs button i, .htabs button.on i { background: none; color: var(--muted); padding: 0; }
 
 .card, .erow, .way, .q, .ecard, .callout { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
 .erow:hover, .ecard:hover { transform: none; box-shadow: none; border-color: var(--accent); }
-.yr, .erow .yr, .keycard .yr, .erow .yr.keyb { background: var(--accent-soft); color: var(--accent); border: 1px solid #1f3a2f; border-radius: 6px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.yr, .erow .yr, .keycard .yr, .erow .yr.keyb { background: #212325; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; }
 .yr b { font-family: inherit; }
-.qn { background: var(--accent); color: var(--accent-ink); border-radius: 6px; transform: none; box-shadow: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-.qh:hover { background: #1a2025; }
+.qn { background: #2a2c2e; color: var(--ink); border: 1px solid #3a3c3e; border-radius: 5px; transform: none; box-shadow: none; }
+.qh:hover { background: #1d1f21; }
 .chev { color: var(--accent); }
-.chip { background: transparent; border-color: #2e373e; color: var(--ink); border-radius: 6px; font-family: ui-monospace, Menlo, monospace; }
-.chip:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.tag { background: #1b2228 !important; color: var(--muted) !important; border: 1px solid var(--line); border-radius: 5px; }
+.chip { background: transparent; border-color: #3a3c3e; color: var(--ink); border-radius: 5px; }
+.chip:hover { background: #e6e4df; color: #151617; border-color: #e6e4df; }
+.tag { background: #202224 !important; color: var(--muted) !important; border: 1px solid var(--line); border-radius: 5px; }
 .tag:hover { color: var(--accent) !important; border-color: var(--accent); }
 .tab { color: var(--muted); }
 .tab.on { color: var(--ink); background: var(--surface); border-color: var(--line); }
-.answer { background: var(--accent-soft); border-color: #1f3a2f; color: var(--ink); }
+.answer { background: #1e2022; border-color: #34363a; color: var(--ink); }
 .tgrid .topt, .topt { background: var(--surface); border-color: var(--line); }
-input[type=search], input[type=text], input[type=number], select, textarea { background: #0f1317; color: var(--ink); border-color: #2e373e; }
+input[type=search], input[type=text], input[type=number], select, textarea { background: #121314; color: var(--ink); border-color: #3a3c3e; }
 .mbox { background: var(--surface); }
 .timerbar, .scorebox { background: var(--surface); border-color: var(--line); }
 
