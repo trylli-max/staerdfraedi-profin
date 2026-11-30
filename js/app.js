@@ -229,15 +229,16 @@
     var other = exams.filter(function (e) { return e.group === 'annad'; });
     var tagNames = Object.keys(tags).sort(function (a, b) { return a.localeCompare(b, 'is'); });
 
-    var h = '<section class="hero"><div class="heroband"><div class="herokick">Gömul próf með lausnum</div>' +
-      '<h1>Stærðfræði<em>prófin</em></h1></div>' +
-      '<div class="herobody"><div class="bigstats">' +
-      '<div class="bs"><b>' + nq + '</b><span>verkefni</span></div>' +
-      '<div class="bs"><b>' + np + '</b><span>liðir</span></div>' +
-      '<div class="bs"><b>' + exams.length + '</b><span>próf</span></div></div>' +
-      '<p class="herosmall">Lausn og útskýring á hverju skrefi.</p>' +
-      '<div class="herobtns"><a class="btn primary lg" href="#" data-act="rand">Slembiverkefni</a>' +
-      '<a class="btn primary lg" href="#/aefa">Búa til próf</a></div></div></section>';
+    var h = '<section class="hero"><div class="mathbits" aria-hidden="true">' +
+      '<span style="left:4%;top:14%">π</span><span style="left:20%;top:70%">∑</span><span style="left:46%;top:10%">√</span>' +
+      '<span style="left:63%;top:66%">∞</span><span style="left:80%;top:12%">x²</span><span style="left:92%;top:60%">∫</span>' +
+      '<span style="left:34%;top:78%">≈</span><span style="left:72%;top:36%">%</span></div>' +
+      '<div class="heroin"><h1>Stærðfræði<em>prófin</em></h1>' +
+      '<p class="lead">Gömul próf með lausnum og útskýringu á hverju skrefi.</p>' +
+      '<div class="herobtns"><a class="btn primary lg" href="#" data-act="rand">' + ICON.dice + 'Slembiverkefni</a>' +
+      '<a class="btn primary lg" href="#/aefa">Búa til próf</a>' +
+      '<span class="hstat"><b>' + exams.length + '</b> próf</span><span class="hstat"><b>' + nq + '</b> verkefni</span><span class="hstat"><b>' + np + '</b> liðir</span></div>' +
+      '</div></section>';
 
     h += '<nav class="htabs" role="tablist" aria-label="Flokkar">' +
       '<button type="button" role="tab" data-tab="lok">Lokapróf <i>' + main.length + '</i></button>' +
