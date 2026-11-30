@@ -726,27 +726,3 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
 .mbtns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 .mbtns .btn { min-height: 44px; flex: 1 1 140px; }
 @media print { .modal { display: none !important; } }
-
-/* ================= Slétt og látlaust útlit (lokayfirferð) ================= */
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background-image: none; }
-h1, h2, h3, .qn, .yr b { font-family: inherit; }
-.site { backdrop-filter: none; }
-.homehead { padding: 18px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
-.homehead h1 { font-size: 1.9rem; margin: 0 0 4px; letter-spacing: 0; }
-.homehead .lead { margin: 0 0 12px; color: var(--muted); }
-.homelinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
-.homelinks .hstat { margin-left: 8px; color: var(--muted); font-size: .92rem; }
-.hero, .mathbits { display: none; }
-.htabs { padding: 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 0; }
-.htabs button { border-radius: 0; flex: none; padding: 9px 16px; font-weight: 600; border-bottom: 2px solid transparent; }
-.htabs button.on { background: none; color: var(--ink); box-shadow: none; border-bottom-color: var(--accent); }
-.htabs button i, .htabs button.on i { background: none; color: var(--muted); padding: 0; font-weight: 400; }
-.erow, .card, .way, .q, .ecard { border-radius: 6px; }
-.erow:hover, .ecard:hover { transform: none; box-shadow: none; }
-.yr, .erow .yr, .keycard .yr, .erow .yr.keyb { background: var(--accent-soft); color: var(--ink); border-radius: 4px; border: 1px solid var(--line); }
-.yr span { opacity: .7; }
-.qn { transform: none; box-shadow: none; border-radius: 4px; }
-.btn, .btn.sm, .answer { border-radius: 5px; }
-.chip { border-radius: 4px; }
-.tag, .tag.big { border-radius: 4px; }
-.tag.big:hover { transform: none; }

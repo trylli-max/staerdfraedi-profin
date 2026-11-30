@@ -229,11 +229,16 @@
     var other = exams.filter(function (e) { return e.group === 'annad'; });
     var tagNames = Object.keys(tags).sort(function (a, b) { return a.localeCompare(b, 'is'); });
 
-    var h = '<header class="homehead"><h1>Stærðfræðiprófin</h1>' +
-      '<p class="lead">Gömul próf í STÆR2fj05 með lausnum og skýringum á hverju skrefi.</p>' +
-      '<p class="homelinks"><a class="btn primary" href="#" data-act="rand">Slembiverkefni</a> ' +
-      '<a class="btn" href="#/aefa">Búa til próf</a>' +
-      '<span class="hstat">' + exams.length + ' próf, ' + nq + ' verkefni, ' + np + ' liðir</span></p></header>';
+    var h = '<section class="hero"><div class="mathbits" aria-hidden="true">' +
+      '<span style="left:4%;top:14%">π</span><span style="left:20%;top:70%">∑</span><span style="left:46%;top:10%">√</span>' +
+      '<span style="left:63%;top:66%">∞</span><span style="left:80%;top:12%">x²</span><span style="left:92%;top:60%">∫</span>' +
+      '<span style="left:34%;top:78%">≈</span><span style="left:72%;top:36%">%</span></div>' +
+      '<div class="heroin"><h1>Stærðfræði<em>prófin</em></h1>' +
+      '<p class="lead">Gömul próf með lausnum og útskýringu á hverju skrefi.</p>' +
+      '<div class="herobtns"><a class="btn primary lg" href="#" data-act="rand">' + ICON.dice + 'Slembiverkefni</a>' +
+      '<a class="btn primary lg" href="#/aefa">Búa til próf</a>' +
+      '<span class="hstat"><b>' + exams.length + '</b> próf</span><span class="hstat"><b>' + nq + '</b> verkefni</span><span class="hstat"><b>' + np + '</b> liðir</span></div>' +
+      '</div></section>';
 
     h += '<nav class="htabs" role="tablist" aria-label="Flokkar">' +
       '<button type="button" role="tab" data-tab="lok">Lokapróf <i>' + main.length + '</i></button>' +
@@ -241,7 +246,7 @@
       '<button type="button" role="tab" data-tab="efni">Efni <i>' + tagNames.length + '</i></button>' +
       '<button type="button" role="tab" data-tab="svor">Svarlyklar</button></nav>';
     h += '<div id="hpanel"></div>';
-    h += '<p class="footnote">Lausnirnar byggja á handskrifuðum lausnum kennara og eru allar reiknaðar upp á nýtt. Villur í handskrifuðu lausnunum eru merktar með gulum reit. <span class="how">Prófið = spurningar án lausna · Lausnir = svör · Útskýring = hvert skref skýrt.</span></p>';
+    h += '<p class="footnote">Lausnirnar eru byggðar á handskrifuðum lausnum kennara og voru allar reiknaðar upp á nýtt. Villur í handskrifuðu lausnunum eru merktar með gulum reit. <span class="how">Prófið = spurningar án lausna · Lausnir = svör · Útskýring = hvert skref skýrt.</span></p>';
     app.innerHTML = h;
     document.title = 'Stærðfræðiprófin – gömul próf með ítarlegum lausnum';
 
