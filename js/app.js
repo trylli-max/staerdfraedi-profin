@@ -235,15 +235,6 @@
       '<a class="btn" href="#/aefa">Búa til próf</a>' +
       '<span class="hstat">' + exams.length + ' próf, ' + nq + ' verkefni, ' + np + ' liðir</span></p></header>';
 
-    var allQ = [];
-    main.forEach(function (e) { e.questions.forEach(function (q) { if (q.q && q.q.length > 25) allQ.push([e, q]); }); });
-    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-    var dq = allQ[(day * 7919) % allQ.length];
-    if (dq) {
-      var txt = String(dq[1].q); if (txt.length > 170) txt = txt.slice(0, 170).replace(/\s+\S*$/, '') + '…';
-      h += '<a class="dagsins" href="#" data-act="daily"><span class="dl">Dæmi dagsins</span><span class="dt">' + inline(txt) + '</span>' +
-        '<span class="dm">' + esc(dq[0].title) + ', verkefni ' + dq[1].n + ' →</span></a>';
-    }
     h += '<nav class="htabs" role="tablist" aria-label="Flokkar">' +
       '<button type="button" role="tab" data-tab="lok">Lokapróf <i>' + main.length + '</i></button>' +
       '<button type="button" role="tab" data-tab="ann">Önnur próf <i>' + other.length + '</i></button>' +
@@ -290,12 +281,6 @@
     });
     panel();
 
-    var dl = app.querySelector('[data-act="daily"]');
-    if (dl) dl.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      pendingJump = String(dq[1].n);
-      location.hash = '#/' + dq[0].id + '/prof';
-    });
     app.querySelector('[data-act="rand"]').addEventListener('click', function (ev) {
       ev.preventDefault();
       var all = [];

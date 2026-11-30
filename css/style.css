@@ -750,21 +750,3 @@ h1, h2, h3, .qn, .yr b { font-family: inherit; }
 .chip { border-radius: 4px; }
 .tag, .tag.big { border-radius: 4px; }
 .tag.big:hover { transform: none; }
-
-/* ================= Aðeins meiri persónuleiki ================= */
-:root { --bg: #f7f4ec; --line: #e0dacb; --hl: #f6d94c; --accent-soft: #efeadb; }
-@media (prefers-color-scheme: dark) { :root { --bg: #15171a; --hl: #8a7416; --accent-soft: #23262b; } }
-h1, h2, .examhead h1, .homehead h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 700; }
-.homehead h1 { font-size: 2.3rem; display: inline; background: linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 92%, transparent 92%); padding: 0 4px; margin-left: -4px; }
-.homehead .lead { margin-top: 12px; }
-.sec { font-family: Georgia, "Iowan Old Style", serif; }
-.dagsins { display: block; margin: 0 0 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--hl); border-radius: 4px; color: var(--ink); text-decoration: none; transform: rotate(-.4deg); }
-.dagsins:hover { border-color: var(--accent); border-left-color: var(--hl); }
-.dagsins .dl { display: block; font: italic 700 .95rem Georgia, serif; color: var(--muted); margin-bottom: 4px; }
-.dagsins .dt { display: block; }
-.dagsins .dm { display: block; margin-top: 6px; font-size: .88rem; color: var(--accent); font-weight: 600; }
-.htabs button.on { border-bottom-color: var(--hl); border-bottom-width: 3px; }
-.btn.primary { box-shadow: 2px 2px 0 rgba(0,0,0,.18); }
-.btn.primary:active { box-shadow: none; transform: translate(2px, 2px); }
-.erow:hover { border-color: var(--hl); background: var(--accent-soft); }
-.qn { background: var(--hl); color: #2b2500; }

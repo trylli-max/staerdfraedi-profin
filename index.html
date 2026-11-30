@@ -762,24 +762,6 @@ h1, h2, h3, .qn, .yr b { font-family: inherit; }
 .tag, .tag.big { border-radius: 4px; }
 .tag.big:hover { transform: none; }
 
-/* ================= Aðeins meiri persónuleiki ================= */
-:root { --bg: #f7f4ec; --line: #e0dacb; --hl: #f6d94c; --accent-soft: #efeadb; }
-@media (prefers-color-scheme: dark) { :root { --bg: #15171a; --hl: #8a7416; --accent-soft: #23262b; } }
-h1, h2, .examhead h1, .homehead h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 700; }
-.homehead h1 { font-size: 2.3rem; display: inline; background: linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 92%, transparent 92%); padding: 0 4px; margin-left: -4px; }
-.homehead .lead { margin-top: 12px; }
-.sec { font-family: Georgia, "Iowan Old Style", serif; }
-.dagsins { display: block; margin: 0 0 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--hl); border-radius: 4px; color: var(--ink); text-decoration: none; transform: rotate(-.4deg); }
-.dagsins:hover { border-color: var(--accent); border-left-color: var(--hl); }
-.dagsins .dl { display: block; font: italic 700 .95rem Georgia, serif; color: var(--muted); margin-bottom: 4px; }
-.dagsins .dt { display: block; }
-.dagsins .dm { display: block; margin-top: 6px; font-size: .88rem; color: var(--accent); font-weight: 600; }
-.htabs button.on { border-bottom-color: var(--hl); border-bottom-width: 3px; }
-.btn.primary { box-shadow: 2px 2px 0 rgba(0,0,0,.18); }
-.btn.primary:active { box-shadow: none; transform: translate(2px, 2px); }
-.erow:hover { border-color: var(--hl); background: var(--accent-soft); }
-.qn { background: var(--hl); color: #2b2500; }
-
 </style>
 </head>
 <body>
@@ -7122,15 +7104,6 @@ window.PLAIN = {};
       '<a class="btn" href="#/aefa">Búa til próf</a>' +
       '<span class="hstat">' + exams.length + ' próf, ' + nq + ' verkefni, ' + np + ' liðir</span></p></header>';
 
-    var allQ = [];
-    main.forEach(function (e) { e.questions.forEach(function (q) { if (q.q && q.q.length > 25) allQ.push([e, q]); }); });
-    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-    var dq = allQ[(day * 7919) % allQ.length];
-    if (dq) {
-      var txt = String(dq[1].q); if (txt.length > 170) txt = txt.slice(0, 170).replace(/\s+\S*$/, '') + '…';
-      h += '<a class="dagsins" href="#" data-act="daily"><span class="dl">Dæmi dagsins</span><span class="dt">' + inline(txt) + '</span>' +
-        '<span class="dm">' + esc(dq[0].title) + ', verkefni ' + dq[1].n + ' →</span></a>';
-    }
     h += '<nav class="htabs" role="tablist" aria-label="Flokkar">' +
       '<button type="button" role="tab" data-tab="lok">Lokapróf <i>' + main.length + '</i></button>' +
       '<button type="button" role="tab" data-tab="ann">Önnur próf <i>' + other.length + '</i></button>' +
@@ -7177,12 +7150,6 @@ window.PLAIN = {};
     });
     panel();
 
-    var dl = app.querySelector('[data-act="daily"]');
-    if (dl) dl.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      pendingJump = String(dq[1].n);
-      location.hash = '#/' + dq[0].id + '/prof';
-    });
     app.querySelector('[data-act="rand"]').addEventListener('click', function (ev) {
       ev.preventDefault();
       var all = [];
