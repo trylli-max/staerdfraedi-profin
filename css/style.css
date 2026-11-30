@@ -792,3 +792,33 @@ input[type=search], input[type=text], input[type=number], select, textarea { bac
   html { color-scheme: light; }
   body { background: #fff; color: #000; }
 }
+
+/* ================= Hlýrra: sótgrár grunnur með kóralrauðum áherslulit ================= */
+:root, :root:not([x]) {
+  --bg: #1a1816; --surface: #231f1c; --ink: #f1ebe3; --muted: #a79d92; --line: #3a332d;
+  --accent: #f0905f; --accent-soft: #33261e; --accent-ink: #1f1209;
+  --curve0: #f0905f; --curve1: #7fb7d9; --curve2: #c9b6e4; --sol: #f2c46d;
+  --tip-bg: #26301f; --tip-line: #566b44;
+  --idea-bg: #1f2a33; --idea-line: #4b6a80;
+}
+.site { background: rgba(26,24,22,.94); }
+.site .brand .logo { color: var(--accent); }
+.topnav a.on, .topnav a[aria-current] { background: var(--accent-soft); color: var(--accent); }
+.hero { background: #231f1c; border-color: #3a332d; border-top: 3px solid var(--accent); }
+.hero h1 em { color: var(--accent); font-weight: 700; }
+.hero .btn.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.hero .btn.primary:hover, .btn.primary:hover { background: #f5a47a; border-color: #f5a47a; color: var(--accent-ink); }
+.btn { border-color: #4a413a; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.htabs button.on { border-bottom-color: var(--accent); }
+.yr, .erow .yr, .keycard .yr, .erow .yr.keyb { background: var(--accent-soft); color: var(--accent); border-color: #4a3426; }
+.qn { background: var(--accent); color: var(--accent-ink); border: 0; }
+.chip { border-color: #4a413a; }
+.chip:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tag { background: #2e2823 !important; color: #d9cfc3 !important; }
+.tag:hover { color: var(--accent) !important; border-color: var(--accent); }
+.answer { background: #2b2420; border-color: #4a3426; }
+.erow:hover, .ecard:hover { border-color: #6a4d39; }
+.qh:hover { background: #2a2521; }
+input[type=search], input[type=text], input[type=number], select, textarea { background: #1a1816; border-color: #4a413a; }
+.chev { color: var(--accent); }
