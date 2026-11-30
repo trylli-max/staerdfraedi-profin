@@ -726,3 +726,69 @@ mark { background: #fde68a; color: #1c1b00; border-radius: 3px; padding: 0 2px; 
 .mbtns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 .mbtns .btn { min-height: 44px; flex: 1 1 140px; }
 @media print { .modal { display: none !important; } }
+
+/* ================= Dökkt og stílhreint ================= */
+:root, :root:not([x]) {
+  --bg: #0d1013; --surface: #14181c; --ink: #e9edef; --muted: #8b979f; --line: #232a30;
+  --accent: #3ddc97; --accent-soft: #14271f; --accent-ink: #06130d;
+  --hero-a: #14181c; --hero-b: #14181c;
+  --curve0: #3ddc97; --curve1: #ff9a5c; --curve2: #8ab4ff; --sol: #ffc857;
+  --grid: transparent;
+  --warn-bg: #2b2512; --warn-line: #6b5a1c;
+  --idea-bg: #172236; --idea-line: #35507f;
+  --tip-bg: #14271f; --tip-line: #2a6247;
+}
+html { color-scheme: dark; }
+body { background: var(--bg); background-image: none; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.005em; }
+h1, h2, h3 { font-family: inherit; letter-spacing: -.02em; }
+.site { background: rgba(13,16,19,.92); border-bottom: 1px solid var(--line); }
+.site a.brand, .brand { color: var(--ink); }
+.topnav a.on, .topnav a[aria-current] { background: var(--accent-soft); color: var(--accent); }
+
+.hero { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); overflow: hidden; }
+.hero::before, .hero::after, .mathbits { display: none; }
+.heroin { padding: 30px 28px 24px; }
+.hero h1 { font-size: 2.6rem; letter-spacing: -.035em; color: var(--ink); }
+.hero h1 em { font-style: normal; font-family: inherit; font-weight: 800; color: var(--accent); background: none; }
+.hero .lead { color: var(--muted); opacity: 1; }
+.hstat { color: var(--muted); opacity: 1; }
+.hstat b { color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.hero .btn.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.hero .btn.primary:hover, .btn.primary:hover { background: #6af0b6; border-color: #6af0b6; }
+.btn { background: transparent; border-color: #2e373e; color: var(--ink); border-radius: 7px; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary:hover { color: var(--accent-ink); }
+
+.htabs { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0; gap: 4px; }
+.htabs button { border-radius: 0; background: none; color: var(--muted); border-bottom: 2px solid transparent; flex: none; padding: 10px 16px; }
+.htabs button:hover { color: var(--ink); }
+.htabs button.on { background: none; color: var(--ink); box-shadow: none; border-bottom-color: var(--accent); }
+.htabs button i, .htabs button.on i { background: none; color: var(--muted); font-family: ui-monospace, Menlo, monospace; padding: 0; }
+
+.card, .erow, .way, .q, .ecard, .callout { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
+.erow:hover, .ecard:hover { transform: none; box-shadow: none; border-color: var(--accent); }
+.yr, .erow .yr, .keycard .yr, .erow .yr.keyb { background: var(--accent-soft); color: var(--accent); border: 1px solid #1f3a2f; border-radius: 6px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.yr b { font-family: inherit; }
+.qn { background: var(--accent); color: var(--accent-ink); border-radius: 6px; transform: none; box-shadow: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.qh:hover { background: #1a2025; }
+.chev { color: var(--accent); }
+.chip { background: transparent; border-color: #2e373e; color: var(--ink); border-radius: 6px; font-family: ui-monospace, Menlo, monospace; }
+.chip:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tag { background: #1b2228 !important; color: var(--muted) !important; border: 1px solid var(--line); border-radius: 5px; }
+.tag:hover { color: var(--accent) !important; border-color: var(--accent); }
+.tab { color: var(--muted); }
+.tab.on { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.answer { background: var(--accent-soft); border-color: #1f3a2f; color: var(--ink); }
+.tgrid .topt, .topt { background: var(--surface); border-color: var(--line); }
+input[type=search], input[type=text], input[type=number], select, textarea { background: #0f1317; color: var(--ink); border-color: #2e373e; }
+.mbox { background: var(--surface); }
+.timerbar, .scorebox { background: var(--surface); border-color: var(--line); }
+
+/* Prentútgáfan er alltaf hvítur pappír */
+.sheet { background: #fff; color: #111; --ink: #111; --muted: #555; --line: #ccc; --surface: #fff; --bg: #fff; border-radius: 3px; }
+.sheet .katex { color: #111; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #444; --line: #ccc; }
+  html { color-scheme: light; }
+  body { background: #fff; color: #000; }
+}
